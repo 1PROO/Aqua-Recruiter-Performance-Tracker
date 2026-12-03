@@ -1,7 +1,7 @@
 # PROGRESS.md — Living state (edited by the orchestrator only)
 
 ## Current phase
-Phase 1 — MVP (`C-05` done, `105/105` tests passing; Wave 8 `D-03` & `C-01` in progress)
+Phase 1 — MVP COMPLETE (released as `v0.1.0`; `25` test files, `128/128` Vitest tests passing)
 
 ## Decisions log
 - 2026-12-03: Internal tool for Aqua Technology International; single company, not multi-tenant.
@@ -15,6 +15,7 @@ Phase 1 — MVP (`C-05` done, `105/105` tests passing; Wave 8 `D-03` & `C-01` in
 - 2026-12-03: Installed `ui-ux-pro-max` skill in `.agents/skills/ui-ux-pro-max/` and sampled exact Aqua Technology International brand colors (`#0B50A2`, `#0067B2`, `#27B3E7`, `#7BC247`) from `public/brand/aqua-logo.png`, updating `DESIGN_SYSTEM.md` with WCAG-AA verified tokens.
 - 2026-12-03: Using Tailwind CSS v4 CSS-first `@theme inline` tokens in `src/app/globals.css` (no `tailwind.config.*`), Next.js 16 `src/proxy.ts` convention instead of deprecated `middleware.ts`, and `typescript@5.9.3` (required `<6.1.0` by `eslint-config-next@16.5.0`).
 - 2026-12-03: Configured `.npmrc` (`network-concurrency=4`, `prefer-offline=true`) and `pnpm-workspace.yaml` (`allowBuilds` for `@parcel/watcher`, `@swc/core`) for fast local/worktree installs.
+- 2026-12-04: Retired persistent Swarm in favor of quota-efficient ephemeral Flash subagents (`aqua_worker` / `aqua_qa` via `Model: "flash"`), installed Graphify (`3391` nodes, `6259` edges), and updated `AGENTS.md`.
 
 ## Open assumptions (see PRD §12)
 Attendance entry for recruiter-track, 14-day claim window, behavior rating cadence, leaderboard visibility, week start Saturday.
@@ -47,9 +48,10 @@ Attendance entry for recruiter-track, 14-day claim window, behavior rating caden
 
 ## Release tags
 - `v0.0.1`: Phase 0 initial Next.js 16 + Tailwind v4 + Vitest + CI scaffold and verified design system (`2026-12-03`).
+- `v0.1.0`: Phase 1 MVP complete — Auth & AppShell (`B-01`..`B-02`), Supabase schema/RLS/RPCs/demo seed (`A-01`..`A-05`), UI primitives (`F-01`..`F-02`), Admin recruiters/requests/audit/pending queue & confirmations (`D-01`..`D-05`, merge `b221a98`), Recruiter quick-add/candidates/detail/interviews/open requests/home (`C-01`..`C-06`, merge `679b228`), Graphify & Flash subagent workflow (`083432d`, graph sync `b7b127f`) (`2026-12-04`).
 
 ## Known issues
 (none)
 
 ## Notes for next session
-Run Phase 0 tasks `F-01`, `A-01`, and `B-01` in parallel on separate lanes via Swarm (`gemini-4-hydrogen-high`), verify, and merge into `develop`.
+Start Phase 2 — Scoring, Profiles & Leaderboard: run `A-06` (views `v_recruiter_funnel`, `v_team_leaderboard`, `behavior_ratings` + RLS) and `F-03` (UI primitives batch 2) in parallel using ephemeral `aqua_worker` subagents on `Model: "flash"` in isolated `.worktrees/wt-<TASK-ID>` worktrees.

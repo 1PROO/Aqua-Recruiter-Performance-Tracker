@@ -1,0 +1,320 @@
+{
+  "candidates": {
+    "quickAdd": {
+      "triggerButton": "إضافة مرشح",
+      "title": "إضافة مرشح سريع",
+      "description": "سجّل بيانات المرشح الأساسية خلال ثوانٍ.",
+      "phoneLabel": "رقم الموبايل",
+      "phonePlaceholder": "01012345678",
+      "requestLabel": "طلب التوظيف",
+      "requestPlaceholder": "اختر طلب التوظيف المفتوح",
+      "sourceLabel": "مصدر المرشح",
+      "sourcePlaceholder": "اختر مصدر المرشح",
+      "fullNameLabel": "الاسم بالكامل (اختياري)",
+      "fullNamePlaceholder": "مثال: محمد أحمد علي",
+      "fullNameHint": "يمكنك إضافته لاحقاً أثناء المكالمة",
+      "submit": "تسجيل المرشح",
+      "submitting": "جاري التسجيل...",
+      "successToast": "تم تسجيل المرشح بنجاح",
+      "viewOwnCandidate": "فتح ملف المرشح",
+      "noOpenRequests": "لا توجد طلبات توظيف مفتوحة حالياً.",
+      "noActiveSources": "لا توجد مصادر نشطة متاحة حالياً."
+    },
+    "errors": {
+      "phoneRequired": "يرجى إدخال رقم الموبايل",
+      "phoneInvalid": "رقم الموبايل المصري غير صحيح",
+      "requestRequired": "يرجى اختيار طلب التوظيف",
+      "sourceRequired": "يرجى اختيار مصدر المرشح",
+      "fullNameTooLong": "الاسم بالكامل يجب ألا يتجاوز 120 حرفاً",
+      "duplicateClaimed": "هذا الرقم مسجل بالفعل لدى أخصائي توظيف آخر ضمن فترة الحماية النشطة.",
+      "duplicateOwn": "هذا المرشح مسجل لديك بالفعل على نفس طلب التوظيف.",
+      "requestNotOpen": "طلب التوظيف المحدد لم يعد مفتوحاً، اختر طلباً آخر.",
+      "sourceInactive": "المصدر المحدد غير نشط حالياً، اختر مصدراً آخر.",
+      "unauthorized": "ليست لديك صلاحية لتسجيل المرشحين.",
+      "serviceUnavailable": "الخدمة غير متاحة حالياً، تحقق من الاتصال.",
+      "unexpected": "تعذر تسجيل المرشح، يرجى المحاولة مرة أخرى."
+    },
+    "list": {
+      "title": "المرشحون",
+      "subtitle": "متابعة المرشحين عبر مراحل التوظيف وتصفية النتائج بسهولة.",
+      "totalCount": "{count} مرشح",
+      "viewToggleLabel": "طريقة العرض",
+      "listView": "قائمة",
+      "kanbanView": "كانبان",
+      "searchLabel": "بحث",
+      "searchPlaceholder": "ابحث بالاسم أو رقم الموبايل...",
+      "searchNameOnlyPlaceholder": "ابحث باسم المرشح...",
+      "stageFilterLabel": "المرحلة",
+      "allStages": "كل المراحل",
+      "requestFilterLabel": "طلب التوظيف",
+      "allRequests": "كل الطلبات",
+      "sourceFilterLabel": "المصدر",
+      "allSources": "كل المصادر",
+      "clearFilters": "مسح التصفية",
+      "unnamed": "بدون اسم",
+      "viewDetails": "عرض الملف",
+      "columns": {
+        "candidate": "المرشح",
+        "phone": "رقم الموبايل",
+        "job": "الوظيفة والقسم",
+        "source": "المصدر",
+        "stage": "المرحلة",
+        "owner": "المسؤول",
+        "updatedAt": "آخر تحديث",
+        "actions": "التفاصيل"
+      },
+      "emptyTitle": "لا يوجد مرشحون بعد",
+      "emptyDescription": "ابدأ بتسجيل أول مرشح على أحد طلبات التوظيف المفتوحة.",
+      "emptyFilteredTitle": "لا توجد نتائج مطابقة",
+      "emptyFilteredDescription": "جرّب تعديل معايير البحث أو مسح التصفية لعرض جميع المرشحين.",
+      "loadError": "تعذر تحميل قائمة المرشحين، يرجى المحاولة مرة أخرى.",
+      "retry": "إعادة المحاولة",
+      "previousPage": "السابق",
+      "nextPage": "التالي",
+      "pageOf": "صفحة {page} من {totalPages}"
+    },
+    "kanban": {
+      "emptyColumn": "لا يوجد مرشحون في هذه المرحلة",
+      "terminalBucket": "حالات منتهية / مستبعدة",
+      "showTerminal": "عرض الحالات المنتهية ({count})",
+      "hideTerminal": "إخفاء الحالات المنتهية ({count})"
+    },
+    "detail": {
+      "backToList": "العودة إلى المرشحين",
+      "unnamed": "بدون اسم",
+      "editName": "تعديل الاسم",
+      "namePlaceholder": "أدخل اسم المرشح",
+      "saveName": "حفظ الاسم",
+      "nameSaved": "تم تحديث اسم المرشح",
+      "nameError": "تعذر تحديث الاسم، يرجى المحاولة مرة أخرى.",
+      "tracks": {
+        "recruiter": "مسار أخصائي التوظيف",
+        "manager": "مسار مدير القسم"
+      },
+      "meta": {
+        "phone": "رقم الموبايل",
+        "source": "المصدر",
+        "request": "طلب التوظيف",
+        "owner": "المسؤول",
+        "registeredAt": "تاريخ التسجيل",
+        "family": "مجموعة الوظائف"
+      },
+      "actions": {
+        "call": "اتصال",
+        "whatsapp": "واتساب",
+        "logCall": "تسجيل نتيجة المكالمة",
+        "postCallPrompt": "هل انتهيت من المكالمة؟ سجّل النتيجة الآن لتحديث المرحلة.",
+        "quickStagesTitle": "تحديث المرحلة سريعاً",
+        "transitionSuccess": "تم تحديث مرحلة المرشح",
+        "transitionError": "تعذر تحديث المرحلة، يرجى المحاولة مرة أخرى."
+      },
+      "interviewsSectionTitle": "المقابلات والتوظيف",
+      "interviewsPlaceholder": "لا توجد مقابلات مسجلة بعد.",
+      "interviewType": {
+        "recruiter": "مقابلة أخصائي التوظيف",
+        "dept_manager": "مقابلة مدير القسم"
+      },
+      "interviewDecision": {
+        "pending": "قيد الانتظار",
+        "accepted": "مقبول",
+        "rejected": "مرفوض"
+      },
+      "employment": {
+        "title": "مؤشرات التعاقد والتعيين",
+        "contractSigned": "توقيع العقد",
+        "trainingStatus": "التدريب",
+        "workStarted": "بدء العمل",
+        "retentionStatus": "استمرارية 30 يوم",
+        "training": {
+          "pending": "قيد الانتظار",
+          "attended": "حضر التدريب",
+          "not_attended": "لم يحضر"
+        },
+        "retention": {
+          "pending": "قيد المتابعة",
+          "retained": "مستمر بعد 30 يوم",
+          "left": "ترك قبل 30 يوم"
+        }
+      }
+    },
+    "calls": {
+      "drawerTitle": "تسجيل نتيجة المكالمة",
+      "drawerDescription": "اختر نتيجة المكالمة وحدد موعد المتابعة القادم إن وجد.",
+      "outcomeLabel": "نتيجة المكالمة",
+      "outcomeRequired": "يرجى اختيار نتيجة المكالمة",
+      "outcomes": {
+        "answered_interested": "رد — مهتم",
+        "answered_not_interested": "رد — غير مهتم",
+        "no_answer": "لم يرد",
+        "wrong_number": "رقم خاطئ",
+        "call_back_later": "إعادة الاتصال لاحقاً",
+        "busy": "مشغول"
+      },
+      "noteLabel": "ملاحظات (اختياري)",
+      "notePlaceholder": "ملخص سريع للمكالمة أو أي تفاصيل مهمة...",
+      "noteTooLong": "الملاحظة يجب ألا تتجاوز 500 حرف",
+      "followupLabel": "موعد المتابعة القادم",
+      "followupPresets": {
+        "today": "اليوم",
+        "tomorrow": "غداً",
+        "in_3_days": "بعد 3 أيام",
+        "none": "بلا متابعة",
+        "custom": "تاريخ مخصص"
+      },
+      "customDateLabel": "اختر تاريخ المتابعة",
+      "submit": "حفظ نتيجة المكالمة",
+      "submitting": "جاري الحفظ...",
+      "successToast": "تم تسجيل المكالمة بنجاح",
+      "errorToast": "تعذر حفظ نتيجة المكالمة، يرجى المحاولة مرة أخرى."
+    },
+    "timeline": {
+      "title": "السجل الزمني للمرشح",
+      "empty": "لا توجد مكالمات أو تحولات مسجلة بعد.",
+      "callEntry": "مكالمة هاتفية",
+      "eventEntry": "تحديث المرحلة",
+      "registeredEntry": "تم تسجيل المرشح",
+      "nextFollowup": "متابعة قادمة: {date}",
+      "paperRef": "مرجع ورقي: {ref}",
+      "byActor": "بواسطة: {name}"
+    },
+    "interviews": {
+      "scheduleButton": "تحديد موعد مقابلة",
+      "drawerTitle": "تحديد موعد مقابلة",
+      "drawerDescription": "حدد تاريخ ووقت المقابلة بتوقيت القاهرة.",
+      "scheduledAtLabel": "موعد المقابلة",
+      "scheduledAtInvalid": "يرجى إدخال تاريخ ووقت صحيحين للمقابلة",
+      "managerNameLabel": "اسم مدير الإدارة (اختياري)",
+      "managerNamePlaceholder": "مثال: أ. طارق عبد الله",
+      "noteLabel": "ملاحظات المقابلة (اختياري)",
+      "notePlaceholder": "تفاصيل المكان أو أي تعليمات للمقابلة...",
+      "submitSchedule": "حفظ الموعد",
+      "submittingSchedule": "جاري الحفظ...",
+      "scheduleSuccess": "تم تحديد موعد المقابلة بنجاح",
+      "scheduleError": "تعذر تحديد موعد المقابلة، يرجى المحاولة مرة أخرى.",
+      "attendanceTitle": "تسجيل حضور المقابلة",
+      "markAttended": "حضر المقابلة",
+      "markNoShow": "لم يحضر (No-Show)",
+      "attendanceSuccess": "تم تحديث حالة حضور المقابلة",
+      "attendanceError": "تعذر تحديث حضور المقابلة، يرجى المحاولة مرة أخرى.",
+      "recruiterDecisionTitle": "قرار أخصائي التوظيف",
+      "decisionNoteLabel": "ملاحظة القرار (اختياري)",
+      "decisionNotePlaceholder": "سبب القبول أو الرفض...",
+      "acceptButton": "قبول المرشح",
+      "rejectButton": "رفض المرشح",
+      "decisionSuccess": "تم تسجيل قرار المقابلة بنجاح",
+      "decisionError": "تعذر تسجيل قرار المقابلة، يرجى المحاولة مرة أخرى.",
+      "sendToManagerButton": "إرسال لمدير الإدارة",
+      "sendToManagerNotePlaceholder": "ملاحظة لمدير الإدارة (اختياري)...",
+      "sendToManagerSuccess": "تم إرسال المرشح لمدير الإدارة للمراجعة",
+      "sendToManagerError": "تعذر إرسال المرشح لمدير الإدارة، يرجى المحاولة مرة أخرى.",
+      "awaitingManagerBanner": "بانتظار قرار مدير الإدارة — يُسجَّل من قِبل الإدارة."
+    },
+    "requests": {
+      "title": "طلبات التوظيف المفتوحة",
+      "subtitle": "تصفّح احتياجات التوظيف النشطة وسجّل المرشحين مباشرة على الطلب المناسب.",
+      "openCount": "{count} طلب مفتوح",
+      "totalShown": "عرض {count} طلب",
+      "backToRequests": "العودة إلى طلبات التوظيف",
+      "searchLabel": "بحث في الطلبات",
+      "searchPlaceholder": "ابحث بالوظيفة أو القسم أو المجموعة أو الملاحظات...",
+      "priorityLabel": "الأولوية",
+      "allPriorities": "كل الأولويات",
+      "showClosedToggle": "عرض الطلبات المغلقة والملغاة",
+      "clearFilters": "مسح التصفية",
+      "loadError": "تعذر تحميل طلبات التوظيف، يرجى المحاولة مرة أخرى.",
+      "emptyTitle": "لا توجد طلبات توظيف مفتوحة حالياً",
+      "emptyDescription": "سيظهر أي طلب توظيف يفتحه مسؤول النظام هنا تلقائياً.",
+      "emptyFilteredTitle": "لا توجد طلبات مطابقة",
+      "emptyFilteredDescription": "جرّب تعديل كلمات البحث أو تغيير تصفية الأولوية والحالة.",
+      "status": {
+        "open": "مفتوح",
+        "closed": "مغلق",
+        "cancelled": "ملغى"
+      },
+      "priority": {
+        "urgent": "عاجلة",
+        "high": "مرتفعة",
+        "normal": "عادية",
+        "low": "منخفضة"
+      },
+      "track": {
+        "recruiter": "مسار أخصائي التوظيف",
+        "manager": "مسار مدير القسم"
+      },
+      "volume": {
+        "bulk": "توظيف جماعي",
+        "single": "تعيين فردي"
+      },
+      "level": {
+        "employee": "موظف",
+        "team_lead": "قائد فريق",
+        "manager": "مدير"
+      },
+      "progress": {
+        "label": "استيفاء العدد المطلوب",
+        "hiredRatio": "{hired} / {headcount}",
+        "pipelineCount": "نشط في المسار: {count}",
+        "targetDate": "الموعد المستهدف: {date}",
+        "noTargetDate": "بدون موعد محدد",
+        "openedAt": "تاريخ الفتح: {date}"
+      },
+      "actions": {
+        "viewDetails": "تفاصيل الطلب"
+      },
+      "detail": {
+        "summaryTitle": "ملخص طلب التوظيف",
+        "department": "القسم",
+        "family": "مجموعة الوظائف",
+        "level": "المستوى الوظيفي",
+        "notes": "ملاحظات الطلب",
+        "noNotes": "لا توجد ملاحظات إضافية على هذا الطلب.",
+        "candidatesTitle": "المرشحون المسجلون على الطلب",
+        "candidatesCount": "{count} مرشح",
+        "emptyCandidatesTitle": "لا يوجد مرشحون على هذا الطلب بعد",
+        "emptyCandidatesDescription": "ابدأ بتسجيل أول مرشح مناسب لهذا الطلب.",
+        "candidatesLoadError": "تعذر تحميل قائمة المرشحين لهذا الطلب، يرجى المحاولة مرة أخرى.",
+        "unnamed": "بدون اسم",
+        "viewCandidate": "فتح الملف",
+        "columns": {
+          "candidate": "المرشح",
+          "phone": "رقم الموبايل",
+          "source": "المصدر",
+          "stage": "المرحلة",
+          "owner": "المسؤول",
+          "updatedAt": "آخر تحديث",
+          "actions": "التفاصيل"
+        }
+      }
+    },
+    "home": {
+      "title": "مرحباً، {name}",
+      "subtitle": "ملخص أدائك هذا الشهر ومتابعات اليوم المستحقة.",
+      "viewRequests": "طلبات التوظيف المفتوحة",
+      "viewCandidates": "قائمة المرشحين",
+      "kpisTitle": "أرقامك هذا الشهر",
+      "kpis": {
+        "registered": "مرشحون مسجلون",
+        "calls": "مكالمات مسجلة",
+        "interviews": "مقابلات مجدولة / محضورة",
+        "conversions": "قبول وتعيين"
+      },
+      "followupsTitle": "المتابعات المستحقة اليوم والمتأخرة",
+      "followupsCount": "{count} متابعة",
+      "overdueCount": "{count} متأخرة",
+      "badges": {
+        "overdue": "متأخرة",
+        "today": "اليوم"
+      },
+      "followupAt": "موعد المتابعة: {date}",
+      "unnamed": "بدون اسم",
+      "actions": {
+        "call": "اتصال",
+        "whatsapp": "واتساب",
+        "openCandidate": "فتح الملف"
+      },
+      "emptyFollowupsTitle": "لا توجد متابعات مستحقة اليوم",
+      "emptyFollowupsDescription": "جميع متابعاتك منجزة حتى الآن. أضف مرشحاً جديداً أو راجع خط التوظيف.",
+      "loadError": "تعذر تحميل بعض بيانات الصفحة الرئيسية، قد تكون الأرقام غير مكتملة."
+    }
+  }
+}

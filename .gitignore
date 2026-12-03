@@ -25,3 +25,11 @@ supabase/.branches
 # os / editor
 .DS_Store
 .vercel
+
+# local swarm worktrees
+/.worktrees/
+
+# graphify temp & cache files (keep graph.json, GRAPH_REPORT.md, manifest.json tracked)
+graphify-out/.graphify_*
+graphify-out/cache/
+graphify-out/graph.html

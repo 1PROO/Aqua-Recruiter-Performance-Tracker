@@ -1,0 +1,22 @@
+{
+  "auth": {
+    "loginTitle": "Sign In",
+    "loginSubtitle": "Enter your username and PIN to continue",
+    "loginBrandTagline": "Recruiter Performance Tracking Platform",
+    "loginStubNote": "Full PIN login form and lockout flow will be added in the next task.",
+    "usernameLabel": "Username",
+    "usernamePlaceholder": "e.g. ahmed",
+    "usernameRequired": "Please enter your username",
+    "pinLabel": "PIN (minimum 6 digits)",
+    "pinPlaceholder": "••••••",
+    "pinInvalid": "PIN must be at least 6 digits",
+    "signInButton": "Sign in",
+    "signingIn": "Signing in...",
+    "signOutButton": "Sign out",
+    "invalidCredentials": "Invalid username or PIN",
+    "accountLocked": "Too many failed attempts. Try again in 15 minutes.",
+    "accountInactive": "This account is inactive. Please contact the admin.",
+    "sessionExpired": "Your session has expired. Please sign in again.",
+    "serviceUnavailable": "Sign-in service is currently unavailable. Check connection settings."
+  }
+}

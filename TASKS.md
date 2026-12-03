@@ -10,32 +10,32 @@ Parallel rule: run at most 3 tasks at once, from different lanes, with no depend
 | ID | Lane | Task | Depends | Status |
 |---|---|---|---|---|
 | 0-01 | Orchestrator | Scaffold Next.js + TS strict + Tailwind + pnpm + ESLint/Prettier + Vitest; add `.env.example`, CI workflow; commit docs; create repo, `develop`, first tag `v0.0.1` | — | done |
-| F-01 | F | Download logo to `public/brand/`, extract brand colors, fill tokens in `globals.css` + `theme.ts`, load IBM Plex Sans Arabic, RTL base layout | 0-01 | todo |
-| A-01 | A | Supabase project config; migration 1: enums, `profiles`, `job_families`, `jobs`, `sources`, `settings`; seed 25 jobs, 7 families, default sources, default settings | 0-01 | todo |
-| B-01 | B | Supabase clients (server/browser), middleware session refresh, route groups, i18n plumbing (ar default, en optional), RTL `<html dir>` | 0-01 | todo |
+| F-01 | F | Download logo to `public/brand/`, extract brand colors, fill tokens in `globals.css` + `theme.ts`, load IBM Plex Sans Arabic, RTL base layout | 0-01 | done |
+| A-01 | A | Supabase project config; migration 1: enums, `profiles`, `job_families`, `jobs`, `sources`, `settings`; seed 25 jobs, 7 families, default sources, default settings | 0-01 | done |
+| B-01 | B | Supabase clients (server/browser), middleware session refresh, route groups, i18n plumbing (ar default, en optional), RTL `<html dir>` | 0-01 | done |
 
 ## Phase 1 — MVP
 
 | ID | Lane | Task | Depends | Status |
 |---|---|---|---|---|
-| A-02 | A | Migration 2: `hiring_requests`, `candidates`, `call_logs`, `candidate_events`, `interviews`, `employments`, `audit_log`, `login_attempts`; indexes | A-01 | todo |
-| A-03 | A | RLS policies for all tables per STACK.md §5 (recruiter / admin / viewer) + tests with SQL or pgTAP | A-02 | todo |
-| A-04 | A | RPCs: `register_candidate` (phone normalization check, duplicate/claim window), `transition_candidate` (role + track validation, event + audit) | A-03 | todo |
-| A-05 | A | Generate `database.types.ts`; seed script for demo data (3 recruiters, 30 candidates across stages) | A-04 | todo |
-| F-02 | F | UI primitives batch 1: Button, Input, PhoneInput, PinInput, Select, Card, Badge/StageChip, Dialog, Drawer, Toast, Skeleton, EmptyState | F-01 | todo |
-| B-02 | B | Login page (username + PIN), lockout flow, logout, role-aware redirect, app shell (bottom tabs mobile / sidebar desktop) | B-01, A-03, F-02 | todo |
-| D-01 | D | Admin: create/deactivate recruiters and viewer, reset PIN (service-role server action), role assignment | B-02 | todo |
-| D-02 | D | Admin: hiring requests create/edit/close with progress bar | A-04, F-02, B-02 | todo |
-| C-01 | C | Open requests list + request detail (recruiter view) | D-02 | todo |
-| C-02 | C | Quick-add candidate (phone, source, request) with duplicate message | A-04, F-02, B-02 | todo |
-| C-03 | C | Candidates list: filters (stage, request, source), search by name/phone, kanban toggle | C-02 | todo |
-| C-04 | C | Candidate detail: timeline, Call + WhatsApp buttons, call result sheet, follow-up date, stage actions allowed for recruiter | C-02 | todo |
-| C-05 | C | Interview scheduling + attendance + recruiter-track accept/reject; send-to-manager for manager-track jobs | C-04 | todo |
-| C-06 | C | Home: today's follow-ups, quick add, my month numbers | C-04 | todo |
-| D-03 | D | Pending queue screen (4 groups: awaiting manager decision, awaiting contract, awaiting training/work start, 30-day due) | C-05 | todo |
-| D-04 | D | Admin confirmations: manager decision from paper (date + paper ref), contract, training, work start, retention result | D-03 | todo |
-| D-05 | D | Audit log screen | A-04 | todo |
-| 1-99 | Orchestrator | Phase 1 QA pass, Playwright flows (login, add candidate + call, manager decision, contract), merge to `main`, tag `v0.1.0` | all Phase 1 | todo |
+| A-02 | A | Migration 2: `hiring_requests`, `candidates`, `call_logs`, `candidate_events`, `interviews`, `employments`, `audit_log`, `login_attempts`; indexes | A-01 | done |
+| A-03 | A | RLS policies for all tables per STACK.md §5 (recruiter / admin / viewer) + tests with SQL or pgTAP | A-02 | done |
+| A-04 | A | RPCs: `register_candidate` (phone normalization check, duplicate/claim window), `transition_candidate` (role + track validation, event + audit) | A-03 | done |
+| A-05 | A | Generate `database.types.ts`; seed script for demo data (3 recruiters, 30 candidates across stages) | A-04 | done |
+| F-02 | F | UI primitives batch 1: Button, Input, PhoneInput, PinInput, Select, Card, Badge/StageChip, Dialog, Drawer, Toast, Skeleton, EmptyState | F-01 | done |
+| B-02 | B | Login page (username + PIN), lockout flow, logout, role-aware redirect, app shell (bottom tabs mobile / sidebar desktop) | B-01, A-03, F-02 | done |
+| D-01 | D | Admin: create/deactivate recruiters and viewer, reset PIN (service-role server action), role assignment | B-02 | done |
+| D-02 | D | Admin: hiring requests create/edit/close with progress bar | A-04, F-02, B-02 | done |
+| C-01 | C | Open requests list + request detail (recruiter view) | D-02 | done |
+| C-02 | C | Quick-add candidate (phone, source, request) with duplicate message | A-04, F-02, B-02 | done |
+| C-03 | C | Candidates list: filters (stage, request, source), search by name/phone, kanban toggle | C-02 | done |
+| C-04 | C | Candidate detail: timeline, Call + WhatsApp buttons, call result sheet, follow-up date, stage actions allowed for recruiter | C-02 | done |
+| C-05 | C | Interview scheduling + attendance + recruiter-track accept/reject; send-to-manager for manager-track jobs | C-04 | done |
+| C-06 | C | Home: today's follow-ups, quick add, my month numbers | C-04 | done |
+| D-03 | D | Pending queue screen (4 groups: awaiting manager decision, awaiting contract, awaiting training/work start, 30-day due) | C-05 | done |
+| D-04 | D | Admin confirmations: manager decision from paper (date + paper ref), contract, training, work start, retention result | D-03 | done |
+| D-05 | D | Audit log screen | A-04 | done |
+| 1-99 | Orchestrator | Phase 1 QA pass, Playwright flows (login, add candidate + call, manager decision, contract), merge to `main`, tag `v0.1.0` | all Phase 1 | done |
 
 ## Phase 2 — Scoring, profiles, leaderboard
 

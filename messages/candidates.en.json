@@ -1,0 +1,320 @@
+{
+  "candidates": {
+    "quickAdd": {
+      "triggerButton": "Add Candidate",
+      "title": "Quick-Add Candidate",
+      "description": "Register a candidate's core details in seconds.",
+      "phoneLabel": "Mobile Number",
+      "phonePlaceholder": "01012345678",
+      "requestLabel": "Hiring Request",
+      "requestPlaceholder": "Select an open hiring request",
+      "sourceLabel": "Candidate Source",
+      "sourcePlaceholder": "Select candidate source",
+      "fullNameLabel": "Full Name (optional)",
+      "fullNamePlaceholder": "e.g. Mohamed Ahmed Ali",
+      "fullNameHint": "You can add this later during the call",
+      "submit": "Register Candidate",
+      "submitting": "Registering...",
+      "successToast": "Candidate registered successfully",
+      "viewOwnCandidate": "Open candidate profile",
+      "noOpenRequests": "There are no open hiring requests right now.",
+      "noActiveSources": "There are no active sources available right now."
+    },
+    "errors": {
+      "phoneRequired": "Please enter a mobile number",
+      "phoneInvalid": "Invalid Egyptian mobile number",
+      "requestRequired": "Please select a hiring request",
+      "sourceRequired": "Please select a candidate source",
+      "fullNameTooLong": "Full name must be 120 characters or fewer",
+      "duplicateClaimed": "This number is already registered by another recruiter within the active claim window.",
+      "duplicateOwn": "You already have an active candidate with this number on the same hiring request.",
+      "requestNotOpen": "The selected hiring request is no longer open. Please choose another.",
+      "sourceInactive": "The selected source is inactive. Please choose another.",
+      "unauthorized": "You do not have permission to register candidates.",
+      "serviceUnavailable": "Service is currently unavailable. Please check your connection.",
+      "unexpected": "Could not register candidate. Please try again."
+    },
+    "list": {
+      "title": "Candidates",
+      "subtitle": "Track candidates across hiring stages and filter results fast.",
+      "totalCount": "{count} candidates",
+      "viewToggleLabel": "View mode",
+      "listView": "List",
+      "kanbanView": "Kanban",
+      "searchLabel": "Search",
+      "searchPlaceholder": "Search by name or mobile number...",
+      "searchNameOnlyPlaceholder": "Search by candidate name...",
+      "stageFilterLabel": "Stage",
+      "allStages": "All stages",
+      "requestFilterLabel": "Hiring Request",
+      "allRequests": "All requests",
+      "sourceFilterLabel": "Source",
+      "allSources": "All sources",
+      "clearFilters": "Clear filters",
+      "unnamed": "Unnamed",
+      "viewDetails": "View profile",
+      "columns": {
+        "candidate": "Candidate",
+        "phone": "Mobile",
+        "job": "Job & Department",
+        "source": "Source",
+        "stage": "Stage",
+        "owner": "Owner",
+        "updatedAt": "Updated",
+        "actions": "Details"
+      },
+      "emptyTitle": "No candidates yet",
+      "emptyDescription": "Start by registering your first candidate on an open hiring request.",
+      "emptyFilteredTitle": "No matching candidates",
+      "emptyFilteredDescription": "Try adjusting your search or clearing filters to view all candidates.",
+      "loadError": "Could not load candidates. Please try again.",
+      "retry": "Retry",
+      "previousPage": "Previous",
+      "nextPage": "Next",
+      "pageOf": "Page {page} of {totalPages}"
+    },
+    "kanban": {
+      "emptyColumn": "No candidates in this stage",
+      "terminalBucket": "Closed / Negative outcomes",
+      "showTerminal": "Show closed outcomes ({count})",
+      "hideTerminal": "Hide closed outcomes ({count})"
+    },
+    "detail": {
+      "backToList": "Back to candidates",
+      "unnamed": "Unnamed",
+      "editName": "Edit name",
+      "namePlaceholder": "Enter candidate name",
+      "saveName": "Save name",
+      "nameSaved": "Candidate name updated",
+      "nameError": "Could not update name. Please try again.",
+      "tracks": {
+        "recruiter": "Recruiter Track",
+        "manager": "Manager Track"
+      },
+      "meta": {
+        "phone": "Mobile",
+        "source": "Source",
+        "request": "Hiring Request",
+        "owner": "Owner",
+        "registeredAt": "Registered",
+        "family": "Job Family"
+      },
+      "actions": {
+        "call": "Call",
+        "whatsapp": "WhatsApp",
+        "logCall": "Log Call Result",
+        "postCallPrompt": "Finished your call? Log the outcome now to update the pipeline.",
+        "quickStagesTitle": "Quick stage actions",
+        "transitionSuccess": "Candidate stage updated",
+        "transitionError": "Could not update stage. Please try again."
+      },
+      "interviewsSectionTitle": "Interviews & Onboarding",
+      "interviewsPlaceholder": "No interviews scheduled yet.",
+      "interviewType": {
+        "recruiter": "Recruiter Interview",
+        "dept_manager": "Department Manager Interview"
+      },
+      "interviewDecision": {
+        "pending": "Pending",
+        "accepted": "Accepted",
+        "rejected": "Rejected"
+      },
+      "employment": {
+        "title": "Contract & Onboarding Milestones",
+        "contractSigned": "Contract Signed",
+        "trainingStatus": "Training",
+        "workStarted": "Work Started",
+        "retentionStatus": "30-Day Retention",
+        "training": {
+          "pending": "Pending",
+          "attended": "Attended",
+          "not_attended": "Did Not Attend"
+        },
+        "retention": {
+          "pending": "Pending",
+          "retained": "Retained 30d",
+          "left": "Left Before 30d"
+        }
+      }
+    },
+    "calls": {
+      "drawerTitle": "Log Call Result",
+      "drawerDescription": "Pick the call outcome and schedule a follow-up if needed.",
+      "outcomeLabel": "Call Outcome",
+      "outcomeRequired": "Please select a call outcome",
+      "outcomes": {
+        "answered_interested": "Answered — Interested",
+        "answered_not_interested": "Answered — Not Interested",
+        "no_answer": "No Answer",
+        "wrong_number": "Wrong Number",
+        "call_back_later": "Call Back Later",
+        "busy": "Busy"
+      },
+      "noteLabel": "Notes (optional)",
+      "notePlaceholder": "Quick call summary or important details...",
+      "noteTooLong": "Notes must be 500 characters or fewer",
+      "followupLabel": "Next Follow-up",
+      "followupPresets": {
+        "today": "Today",
+        "tomorrow": "Tomorrow",
+        "in_3_days": "In 3 days",
+        "none": "No follow-up",
+        "custom": "Custom date"
+      },
+      "customDateLabel": "Select follow-up date",
+      "submit": "Save Call Result",
+      "submitting": "Saving...",
+      "successToast": "Call logged successfully",
+      "errorToast": "Could not save call result. Please try again."
+    },
+    "timeline": {
+      "title": "Candidate Timeline",
+      "empty": "No calls or stage updates recorded yet.",
+      "callEntry": "Phone Call",
+      "eventEntry": "Stage Update",
+      "registeredEntry": "Candidate Registered",
+      "nextFollowup": "Next follow-up: {date}",
+      "paperRef": "Paper ref: {ref}",
+      "byActor": "By: {name}"
+    },
+    "interviews": {
+      "scheduleButton": "Schedule Interview",
+      "drawerTitle": "Schedule Interview",
+      "drawerDescription": "Set the interview date and time in Africa/Cairo timezone.",
+      "scheduledAtLabel": "Interview Date & Time",
+      "scheduledAtInvalid": "Please enter a valid interview date and time",
+      "managerNameLabel": "Department Manager Name (optional)",
+      "managerNamePlaceholder": "e.g. Tarek Abdallah",
+      "noteLabel": "Interview Notes (optional)",
+      "notePlaceholder": "Location details or interview instructions...",
+      "submitSchedule": "Save Schedule",
+      "submittingSchedule": "Saving...",
+      "scheduleSuccess": "Interview scheduled successfully",
+      "scheduleError": "Could not schedule interview. Please try again.",
+      "attendanceTitle": "Record Interview Attendance",
+      "markAttended": "Attended Interview",
+      "markNoShow": "No-Show",
+      "attendanceSuccess": "Interview attendance recorded",
+      "attendanceError": "Could not update interview attendance. Please try again.",
+      "recruiterDecisionTitle": "Recruiter Decision",
+      "decisionNoteLabel": "Decision Note (optional)",
+      "decisionNotePlaceholder": "Reason for acceptance or rejection...",
+      "acceptButton": "Accept Candidate",
+      "rejectButton": "Reject Candidate",
+      "decisionSuccess": "Interview decision recorded successfully",
+      "decisionError": "Could not record decision. Please try again.",
+      "sendToManagerButton": "Send to Department Manager",
+      "sendToManagerNotePlaceholder": "Note for the department manager (optional)...",
+      "sendToManagerSuccess": "Candidate sent to department manager",
+      "sendToManagerError": "Could not send candidate to department manager. Please try again.",
+      "awaitingManagerBanner": "Awaiting department manager decision — recorded by Admin."
+    },
+    "requests": {
+      "title": "Open Hiring Requests",
+      "subtitle": "Browse active hiring needs and register candidates directly onto the right request.",
+      "openCount": "{count} open requests",
+      "totalShown": "Showing {count} requests",
+      "backToRequests": "Back to hiring requests",
+      "searchLabel": "Search requests",
+      "searchPlaceholder": "Search by job title, department, family, or notes...",
+      "priorityLabel": "Priority",
+      "allPriorities": "All priorities",
+      "showClosedToggle": "Show closed & cancelled requests",
+      "clearFilters": "Clear filters",
+      "loadError": "Could not load hiring requests. Please try again.",
+      "emptyTitle": "No open hiring requests right now",
+      "emptyDescription": "Requests opened by an admin will appear here automatically.",
+      "emptyFilteredTitle": "No matching requests",
+      "emptyFilteredDescription": "Try adjusting your search keywords or priority/status filters.",
+      "status": {
+        "open": "Open",
+        "closed": "Closed",
+        "cancelled": "Cancelled"
+      },
+      "priority": {
+        "urgent": "Urgent",
+        "high": "High",
+        "normal": "Normal",
+        "low": "Low"
+      },
+      "track": {
+        "recruiter": "Recruiter track",
+        "manager": "Manager track"
+      },
+      "volume": {
+        "bulk": "Bulk",
+        "single": "Single"
+      },
+      "level": {
+        "employee": "Employee",
+        "team_lead": "Team Lead",
+        "manager": "Manager"
+      },
+      "progress": {
+        "label": "Headcount progress",
+        "hiredRatio": "{hired} / {headcount}",
+        "pipelineCount": "In pipeline: {count}",
+        "targetDate": "Target: {date}",
+        "noTargetDate": "No target date",
+        "openedAt": "Opened: {date}"
+      },
+      "actions": {
+        "viewDetails": "Request details"
+      },
+      "detail": {
+        "summaryTitle": "Hiring Request Summary",
+        "department": "Department",
+        "family": "Job Family",
+        "level": "Level",
+        "notes": "Request Notes",
+        "noNotes": "No additional notes on this request.",
+        "candidatesTitle": "Candidates on This Request",
+        "candidatesCount": "{count} candidates",
+        "emptyCandidatesTitle": "No candidates on this request yet",
+        "emptyCandidatesDescription": "Register the first candidate for this hiring request.",
+        "candidatesLoadError": "Could not load candidates for this request. Please try again.",
+        "unnamed": "Unnamed",
+        "viewCandidate": "Open profile",
+        "columns": {
+          "candidate": "Candidate",
+          "phone": "Mobile",
+          "source": "Source",
+          "stage": "Stage",
+          "owner": "Owner",
+          "updatedAt": "Updated",
+          "actions": "Details"
+        }
+      }
+    },
+    "home": {
+      "title": "Welcome, {name}",
+      "subtitle": "Your monthly performance summary and due follow-ups for today.",
+      "viewRequests": "Open Hiring Requests",
+      "viewCandidates": "Candidates List",
+      "kpisTitle": "Your Numbers This Month",
+      "kpis": {
+        "registered": "Candidates Registered",
+        "calls": "Calls Logged",
+        "interviews": "Interviews Scheduled / Attended",
+        "conversions": "Accepted & Hired"
+      },
+      "followupsTitle": "Today's & Overdue Follow-ups",
+      "followupsCount": "{count} follow-ups",
+      "overdueCount": "{count} overdue",
+      "badges": {
+        "overdue": "Overdue",
+        "today": "Today"
+      },
+      "followupAt": "Follow-up: {date}",
+      "unnamed": "Unnamed",
+      "actions": {
+        "call": "Call",
+        "whatsapp": "WhatsApp",
+        "openCandidate": "Open profile"
+      },
+      "emptyFollowupsTitle": "No follow-ups due today",
+      "emptyFollowupsDescription": "You are all caught up! Add a new candidate or review your pipeline.",
+      "loadError": "Some home dashboard data could not be loaded; counts may be incomplete."
+    }
+  }
+}

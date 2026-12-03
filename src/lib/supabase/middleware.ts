@@ -1,0 +1,108 @@
+import { createServerClient } from "@supabase/ssr";
+import { NextResponse, type NextRequest } from "next/server";
+import type { Database } from "@/types/database.types";
+
+const PUBLIC_ROUTES = ["/login"] as const;
+
+export function isValidSupabaseConfig(
+  url: string | undefined,
+  anonKey: string | undefined,
+): url is string {
+  if (!url || !anonKey) {
+    return false;
+  }
+
+  const trimmedUrl = url.trim();
+  const trimmedKey = anonKey.trim();
+
+  if (!trimmedUrl || !trimmedKey) {
+    return false;
+  }
+
+  if (trimmedUrl.includes("placeholder") || trimmedKey === "placeholder") {
+    return false;
+  }
+
+  try {
+    const parsed = new URL(trimmedUrl);
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Returns true when public Supabase environment variables are configured
+ * (and not build-time placeholder values).
+ */
+export function isSupabaseConfigured(): boolean {
+  return isValidSupabaseConfig(
+    process.env.NEXT_PUBLIC_SUPABASE_URL,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+  );
+}
+
+function isPublicRoute(pathname: string): boolean {
+  return PUBLIC_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`));
+}
+
+/**
+ * Refreshes the Supabase auth session on incoming requests and enforces
+ * route-level redirects between public (/login) and protected routes.
+ */
+export async function updateSession(request: NextRequest): Promise<NextResponse> {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (!isValidSupabaseConfig(supabaseUrl, supabaseAnonKey) || !supabaseAnonKey) {
+    return NextResponse.next({ request });
+  }
+
+  let supabaseResponse = NextResponse.next({ request });
+
+  const supabase = createServerClient<Database>(supabaseUrl, supabaseAnonKey, {
+    cookies: {
+      getAll() {
+        return request.cookies.getAll();
+      },
+      setAll(cookiesToSet) {
+        cookiesToSet.forEach(({ name, value }) => {
+          request.cookies.set(name, value);
+        });
+        supabaseResponse = NextResponse.next({ request });
+        cookiesToSet.forEach(({ name, value, options }) => {
+          supabaseResponse.cookies.set(name, value, options);
+        });
+      },
+    },
+  });
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const { pathname } = request.nextUrl;
+  const publicRoute = isPublicRoute(pathname);
+
+  if (!user && !publicRoute) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/login";
+    const redirectResponse = NextResponse.redirect(url);
+    supabaseResponse.cookies.getAll().forEach((cookie) => {
+      redirectResponse.cookies.set(cookie);
+    });
+    return redirectResponse;
+  }
+
+  if (user && publicRoute) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/";
+    const redirectResponse = NextResponse.redirect(url);
+    supabaseResponse.cookies.getAll().forEach((cookie) => {
+      redirectResponse.cookies.set(cookie);
+    });
+    return redirectResponse;
+  }
+
+  return supabaseResponse;
+}

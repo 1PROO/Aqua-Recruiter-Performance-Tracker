@@ -1,0 +1,27 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# testing & coverage
+/coverage
+/playwright-report/
+/test-results/
+
+# env
+.env*
+!.env.example
+
+# supabase local
+supabase/.temp
+supabase/.branches
+
+# os / editor
+.DS_Store
+.vercel

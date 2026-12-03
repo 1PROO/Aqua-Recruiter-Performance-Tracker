@@ -1,0 +1,9 @@
+allowBuilds:
+  "@parcel/watcher": true
+  "@swc/core": true
+minimumReleaseAgeExclude:
+  - "@eloqnt/format-json@0.1.2"
+  - libphonenumber-js@1.13.18
+  - lucide-react@1.87.0
+  - next-intl@4.16.3
+  - prettier@3.10.2

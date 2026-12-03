@@ -19,6 +19,7 @@ const eslintConfig = defineConfig([
     ".worktrees/**",
     "playwright-report/**",
     "test-results/**",
+    "graphify-out/**",
   ]),
 ]);
 

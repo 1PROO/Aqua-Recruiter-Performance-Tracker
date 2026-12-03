@@ -10,3 +10,4 @@ supabase/.temp
 .worktrees
 pnpm-lock.yaml
 next-env.d.ts
+graphify-out

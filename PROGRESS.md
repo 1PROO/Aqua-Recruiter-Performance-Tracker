@@ -1,7 +1,7 @@
 # PROGRESS.md — Living state (edited by the orchestrator only)
 
 ## Current phase
-Phase 0 — Foundation (`0-01` done; starting `F-01`, `A-01`, `B-01` in parallel)
+Phase 0 → Phase 1 overlap (`F-01` & `A-01` merged; `B-01` finishing; `F-02` & `A-02` started)
 
 ## Decisions log
 - 2026-12-03: Internal tool for Aqua Technology International; single company, not multi-tenant.

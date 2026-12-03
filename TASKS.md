@@ -24,11 +24,11 @@ Parallel rule: run at most 3 tasks at once, from different lanes, with no depend
 | A-05 | A | Generate `database.types.ts`; seed script for demo data (3 recruiters, 30 candidates across stages) | A-04 | done |
 | F-02 | F | UI primitives batch 1: Button, Input, PhoneInput, PinInput, Select, Card, Badge/StageChip, Dialog, Drawer, Toast, Skeleton, EmptyState | F-01 | done |
 | B-02 | B | Login page (username + PIN), lockout flow, logout, role-aware redirect, app shell (bottom tabs mobile / sidebar desktop) | B-01, A-03, F-02 | done |
-| D-01 | D | Admin: create/deactivate recruiters and viewer, reset PIN (service-role server action), role assignment | B-02 | doing |
-| D-02 | D | Admin: hiring requests create/edit/close with progress bar | A-04, F-02, B-02 | todo |
+| D-01 | D | Admin: create/deactivate recruiters and viewer, reset PIN (service-role server action), role assignment | B-02 | done |
+| D-02 | D | Admin: hiring requests create/edit/close with progress bar | A-04, F-02, B-02 | doing |
 | C-01 | C | Open requests list + request detail (recruiter view) | D-02 | todo |
-| C-02 | C | Quick-add candidate (phone, source, request) with duplicate message | A-04, F-02, B-02 | doing |
-| C-03 | C | Candidates list: filters (stage, request, source), search by name/phone, kanban toggle | C-02 | todo |
+| C-02 | C | Quick-add candidate (phone, source, request) with duplicate message | A-04, F-02, B-02 | done |
+| C-03 | C | Candidates list: filters (stage, request, source), search by name/phone, kanban toggle | C-02 | doing |
 | C-04 | C | Candidate detail: timeline, Call + WhatsApp buttons, call result sheet, follow-up date, stage actions allowed for recruiter | C-02 | todo |
 | C-05 | C | Interview scheduling + attendance + recruiter-track accept/reject; send-to-manager for manager-track jobs | C-04 | todo |
 | C-06 | C | Home: today's follow-ups, quick add, my month numbers | C-04 | todo |

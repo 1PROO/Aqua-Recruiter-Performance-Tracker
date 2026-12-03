@@ -106,7 +106,7 @@ export async function registerCandidateAction(
     p_phone_e164: normalizedPhone.e164,
     p_phone_raw: parsed.data.phoneRaw,
     p_source_id: parsed.data.sourceId,
-    p_full_name: parsed.data.fullName ?? null,
+    p_full_name: parsed.data.fullName ?? undefined,
   });
 
   if (rpcError) {

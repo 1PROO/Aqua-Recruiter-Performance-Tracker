@@ -208,6 +208,113 @@
       "sendToManagerSuccess": "Candidate sent to department manager",
       "sendToManagerError": "Could not send candidate to department manager. Please try again.",
       "awaitingManagerBanner": "Awaiting department manager decision — recorded by Admin."
+    },
+    "requests": {
+      "title": "Open Hiring Requests",
+      "subtitle": "Browse active hiring needs and register candidates directly onto the right request.",
+      "openCount": "{count} open requests",
+      "totalShown": "Showing {count} requests",
+      "backToRequests": "Back to hiring requests",
+      "searchLabel": "Search requests",
+      "searchPlaceholder": "Search by job title, department, family, or notes...",
+      "priorityLabel": "Priority",
+      "allPriorities": "All priorities",
+      "showClosedToggle": "Show closed & cancelled requests",
+      "clearFilters": "Clear filters",
+      "loadError": "Could not load hiring requests. Please try again.",
+      "emptyTitle": "No open hiring requests right now",
+      "emptyDescription": "Requests opened by an admin will appear here automatically.",
+      "emptyFilteredTitle": "No matching requests",
+      "emptyFilteredDescription": "Try adjusting your search keywords or priority/status filters.",
+      "status": {
+        "open": "Open",
+        "closed": "Closed",
+        "cancelled": "Cancelled"
+      },
+      "priority": {
+        "urgent": "Urgent",
+        "high": "High",
+        "normal": "Normal",
+        "low": "Low"
+      },
+      "track": {
+        "recruiter": "Recruiter track",
+        "manager": "Manager track"
+      },
+      "volume": {
+        "bulk": "Bulk",
+        "single": "Single"
+      },
+      "level": {
+        "employee": "Employee",
+        "team_lead": "Team Lead",
+        "manager": "Manager"
+      },
+      "progress": {
+        "label": "Headcount progress",
+        "hiredRatio": "{hired} / {headcount}",
+        "pipelineCount": "In pipeline: {count}",
+        "targetDate": "Target: {date}",
+        "noTargetDate": "No target date",
+        "openedAt": "Opened: {date}"
+      },
+      "actions": {
+        "viewDetails": "Request details"
+      },
+      "detail": {
+        "summaryTitle": "Hiring Request Summary",
+        "department": "Department",
+        "family": "Job Family",
+        "level": "Level",
+        "notes": "Request Notes",
+        "noNotes": "No additional notes on this request.",
+        "candidatesTitle": "Candidates on This Request",
+        "candidatesCount": "{count} candidates",
+        "emptyCandidatesTitle": "No candidates on this request yet",
+        "emptyCandidatesDescription": "Register the first candidate for this hiring request.",
+        "candidatesLoadError": "Could not load candidates for this request. Please try again.",
+        "unnamed": "Unnamed",
+        "viewCandidate": "Open profile",
+        "columns": {
+          "candidate": "Candidate",
+          "phone": "Mobile",
+          "source": "Source",
+          "stage": "Stage",
+          "owner": "Owner",
+          "updatedAt": "Updated",
+          "actions": "Details"
+        }
+      }
+    },
+    "home": {
+      "title": "Welcome, {name}",
+      "subtitle": "Your monthly performance summary and due follow-ups for today.",
+      "viewRequests": "Open Hiring Requests",
+      "viewCandidates": "Candidates List",
+      "kpisTitle": "Your Numbers This Month",
+      "kpis": {
+        "registered": "Candidates Registered",
+        "calls": "Calls Logged",
+        "interviews": "Interviews Scheduled / Attended",
+        "conversions": "Accepted & Hired"
+      },
+      "followupsTitle": "Today's & Overdue Follow-ups",
+      "followupsCount": "{count} follow-ups",
+      "overdueCount": "{count} overdue",
+      "badges": {
+        "overdue": "Overdue",
+        "today": "Today"
+      },
+      "followupAt": "Follow-up: {date}",
+      "unnamed": "Unnamed",
+      "actions": {
+        "call": "Call",
+        "whatsapp": "WhatsApp",
+        "openCandidate": "Open profile"
+      },
+      "emptyFollowupsTitle": "No follow-ups due today",
+      "emptyFollowupsDescription": "You are all caught up! Add a new candidate or review your pipeline.",
+      "loadError": "Some home dashboard data could not be loaded; counts may be incomplete."
     }
   }
 }

@@ -26,13 +26,13 @@ Parallel rule: run at most 3 tasks at once, from different lanes, with no depend
 | B-02 | B | Login page (username + PIN), lockout flow, logout, role-aware redirect, app shell (bottom tabs mobile / sidebar desktop) | B-01, A-03, F-02 | done |
 | D-01 | D | Admin: create/deactivate recruiters and viewer, reset PIN (service-role server action), role assignment | B-02 | done |
 | D-02 | D | Admin: hiring requests create/edit/close with progress bar | A-04, F-02, B-02 | done |
-| C-01 | C | Open requests list + request detail (recruiter view) | D-02 | todo |
+| C-01 | C | Open requests list + request detail (recruiter view) | D-02 | doing |
 | C-02 | C | Quick-add candidate (phone, source, request) with duplicate message | A-04, F-02, B-02 | done |
 | C-03 | C | Candidates list: filters (stage, request, source), search by name/phone, kanban toggle | C-02 | done |
 | C-04 | C | Candidate detail: timeline, Call + WhatsApp buttons, call result sheet, follow-up date, stage actions allowed for recruiter | C-02 | done |
-| C-05 | C | Interview scheduling + attendance + recruiter-track accept/reject; send-to-manager for manager-track jobs | C-04 | doing |
+| C-05 | C | Interview scheduling + attendance + recruiter-track accept/reject; send-to-manager for manager-track jobs | C-04 | done |
 | C-06 | C | Home: today's follow-ups, quick add, my month numbers | C-04 | todo |
-| D-03 | D | Pending queue screen (4 groups: awaiting manager decision, awaiting contract, awaiting training/work start, 30-day due) | C-05 | todo |
+| D-03 | D | Pending queue screen (4 groups: awaiting manager decision, awaiting contract, awaiting training/work start, 30-day due) | C-05 | doing |
 | D-04 | D | Admin confirmations: manager decision from paper (date + paper ref), contract, training, work start, retention result | D-03 | todo |
 | D-05 | D | Audit log screen | A-04 | done |
 | 1-99 | Orchestrator | Phase 1 QA pass, Playwright flows (login, add candidate + call, manager decision, contract), merge to `main`, tag `v0.1.0` | all Phase 1 | todo |

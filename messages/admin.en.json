@@ -295,6 +295,120 @@
         "serviceUnavailable": "Audit log service is not configured",
         "fetchFailed": "Could not load audit log records"
       }
+    },
+    "pending": {
+      "title": "Pending Confirmations",
+      "subtitle": "Review candidates awaiting manager decisions, contracts, training, work start, or 30-day retention checks.",
+      "stats": {
+        "awaitingManager": "Manager decision",
+        "awaitingContract": "Contract signing",
+        "awaitingTrainingWork": "Training & work start",
+        "retentionDue": "30-day retention due"
+      },
+      "tabs": {
+        "tablistLabel": "Pending queue groups",
+        "awaiting_manager": "Awaiting Manager",
+        "awaiting_contract": "Awaiting Contract",
+        "awaiting_training_work": "Training & Work Start",
+        "retention_due": "30-Day Retention Due"
+      },
+      "filters": {
+        "searchLabel": "Search active queue",
+        "searchPlaceholder": "Search by candidate name, job title, department, or recruiter...",
+        "clear": "Clear search",
+        "showingCount": "Showing {shown} of {total}"
+      },
+      "bulk": {
+        "selectAll": "Select all ({count})",
+        "selectItem": "Select {name}",
+        "selectedCount": "{count} selected",
+        "clearSelection": "Clear selection",
+        "mixedNote": "Actions compatible with all selected items:"
+      },
+      "card": {
+        "unnamedCandidate": "Unnamed candidate",
+        "viewProfile": "View profile",
+        "recruiterOwner": "Owner: {name}",
+        "unknownOwner": "Unassigned",
+        "waitingDays": "Waiting {days}d",
+        "waitingToday": "Today (0d)",
+        "overdueDays": "{days}d overdue",
+        "dueToday": "Due today (0d)",
+        "sentToManagerAt": "Sent to manager: {date}",
+        "acceptedAt": "Accepted: {date}",
+        "contractSignedAt": "Contract signed: {date}",
+        "trainingAttendedAt": "Training attended: {date}",
+        "workStartedAt": "Work started: {date}",
+        "retentionDueAt": "30-day retention due: {date}"
+      },
+      "actions": {
+        "manager_accepted": "Confirm Manager Accepted",
+        "manager_rejected": "Confirm Manager Rejected",
+        "contract_signed": "Confirm Contract Signed",
+        "did_not_start": "Did Not Start",
+        "training_attended": "Confirm Training Attended",
+        "training_not_attended": "Training Not Attended",
+        "work_started": "Confirm Work Started",
+        "retained_30d": "Confirm Retained 30d",
+        "left_before_30d": "Left Before 30d"
+      },
+      "drawer": {
+        "singleTitle": "{action}",
+        "bulkTitle": "Bulk Confirm: {action}",
+        "singleDescription": "{name} — {job} ({department})",
+        "bulkDescription": "This confirmation will be applied to {count} selected candidates.",
+        "selectedListLabel": "Selected candidates:",
+        "occurredAtLabel": "Actual event date (Africa/Cairo)",
+        "occurredAtHelper": "Used for SLA and performance metrics in Cairo timezone.",
+        "paperRefLabel": "Paper reference (optional)",
+        "paperRefManagerLabel": "Manager paper reference (recommended)",
+        "paperRefPlaceholder": "e.g. Sheet #104 or form ref",
+        "paperRefManagerHelper": "Record the manager paper reference for audit traceability.",
+        "noteLabel": "Note (optional)",
+        "notePlaceholder": "Optional notes on the decision, rejection reason, or status...",
+        "submitSingle": "Confirm & Save",
+        "submitBulk": "Confirm ({count})",
+        "submitting": "Saving..."
+      },
+      "empty": {
+        "awaiting_manager_title": "No candidates awaiting manager decision",
+        "awaiting_manager_description": "Candidates sent to department managers by recruiters will appear here.",
+        "awaiting_contract_title": "No candidates awaiting contract signing",
+        "awaiting_contract_description": "Accepted candidates without confirmed contracts will appear here.",
+        "awaiting_training_work_title": "No candidates awaiting training or work start",
+        "awaiting_training_work_description": "Contracted or trained candidates who have not started work yet will appear here.",
+        "retention_due_title": "No 30-day retention checks due right now",
+        "retention_due_description": "Employees who reach 30 days after work start will appear here for retention confirmation.",
+        "filteredTitle": "No matching candidates",
+        "filteredDescription": "Try adjusting or clearing your search query."
+      },
+      "loadError": {
+        "title": "Could not load pending queue",
+        "description": "Please check your connection and try again.",
+        "retry": "Retry"
+      },
+      "validation": {
+        "summaryTitle": "Please review the following fields:",
+        "candidateIdInvalid": "Invalid candidate identifier",
+        "candidateIdsInvalid": "Please select at least one candidate",
+        "toStageInvalid": "Invalid target stage",
+        "occurredAtInvalid": "Please enter a valid event date",
+        "paperRefTooLong": "Paper reference must not exceed 100 characters",
+        "noteTooLong": "Note must not exceed 1000 characters"
+      },
+      "toasts": {
+        "confirmedSingle": "Confirmed \"{action}\" for {name}",
+        "confirmedBulk": "Confirmed \"{action}\" for {count} candidates",
+        "partialBulk": "Confirmed {confirmed} candidates; {failed} could not be updated because their stage changed"
+      },
+      "errors": {
+        "unauthorized": "You are not authorized to perform this action",
+        "serviceUnavailable": "Confirmation service is not configured",
+        "candidateNotFound": "Candidate not found",
+        "staleTransition": "Candidate stage was already updated. Please refresh.",
+        "confirmFailed": "Could not save confirmation. Please try again.",
+        "bulkFailed": "Could not complete bulk confirmation for selected candidates"
+      }
     }
   }
 }

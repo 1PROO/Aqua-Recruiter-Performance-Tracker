@@ -11,10 +11,21 @@ import {
   type RecruiterTransitionInput,
   type UpdateCandidateNameInput,
 } from "@/components/features/calls/call-schemas";
+import {
+  recordInterviewAttendanceSchema,
+  recordRecruiterDecisionSchema,
+  scheduleInterviewSchema,
+  sendToManagerSchema,
+  type RecordInterviewAttendanceInput,
+  type RecordRecruiterDecisionInput,
+  type ScheduleInterviewInput,
+  type SendToManagerInput,
+} from "@/components/features/candidates/interview-schemas";
 import { canMutate, isAdmin } from "@/lib/permissions";
 import { isSupabaseConfigured } from "@/lib/supabase/middleware";
 import { createClient } from "@/lib/supabase/server";
 import type { CandidateStage } from "@/lib/theme/theme";
+import type { Enums } from "@/types/database.types";
 
 export type CandidateMutationResult =
   | { status: "ok"; nextStage?: CandidateStage | null; fullName?: string | null }
@@ -249,4 +260,308 @@ export async function updateCandidateNameAction(
   revalidatePath("/home");
 
   return { status: "ok", fullName };
+}
+
+async function fetchCandidateWithTrack(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  candidateId: string,
+): Promise<{
+  id: string;
+  ownerId: string;
+  decisionTrack: Enums<"decision_track">;
+} | null> {
+  const { data, error } = await supabase
+    .from("candidates")
+    .select("id, owner_id, jobs(decision_track)")
+    .eq("id", candidateId)
+    .maybeSingle();
+
+  if (error || !data) {
+    return null;
+  }
+
+  const jobRecord = Array.isArray(data.jobs) ? data.jobs[0] : data.jobs;
+  if (!jobRecord) {
+    return null;
+  }
+
+  return {
+    id: data.id,
+    ownerId: data.owner_id,
+    decisionTrack: jobRecord.decision_track,
+  };
+}
+
+function isRpcOk(payload: unknown): boolean {
+  return (
+    typeof payload === "object" &&
+    payload !== null &&
+    !Array.isArray(payload) &&
+    (payload as Record<string, unknown>).ok === true
+  );
+}
+
+/**
+ * Schedules a recruiter or department-manager interview and transitions the
+ * candidate to `interview_scheduled`.
+ */
+export async function scheduleInterviewAction(
+  input: ScheduleInterviewInput,
+): Promise<CandidateMutationResult> {
+  const tCandidates = await getTranslations("candidates");
+  const ctx = await getAuthorizedMutatingClient();
+
+  if ("error" in ctx) {
+    return {
+      status: ctx.error === "service" ? "error" : "unauthorized",
+      message:
+        ctx.error === "service"
+          ? tCandidates("errors.serviceUnavailable")
+          : tCandidates("errors.unauthorized"),
+    };
+  }
+
+  const parsed = scheduleInterviewSchema.safeParse(input);
+  if (!parsed.success) {
+    const issue = parsed.error.issues[0];
+    const message =
+      issue?.message === "invalidScheduleDate"
+        ? tCandidates("interviews.scheduledAtInvalid")
+        : tCandidates("interviews.scheduleError");
+    return { status: "validation_error", message };
+  }
+
+  const { supabase, user, profile } = ctx;
+  const { candidateId, scheduledAt, managerName, note } = parsed.data;
+
+  const candidate = await fetchCandidateWithTrack(supabase, candidateId);
+  if (!candidate) {
+    return { status: "error", message: tCandidates("interviews.scheduleError") };
+  }
+
+  if (!isAdmin(profile.role) && candidate.ownerId !== user.id) {
+    return { status: "unauthorized", message: tCandidates("errors.unauthorized") };
+  }
+
+  const interviewerType: Enums<"interviewer_type"> =
+    candidate.decisionTrack === "recruiter" ? "recruiter" : "dept_manager";
+
+  const { error: insertError } = await supabase.from("interviews").insert({
+    candidate_id: candidate.id,
+    scheduled_at: scheduledAt,
+    interviewer_type: interviewerType,
+    decision: "pending",
+    attended: null,
+    manager_name: interviewerType === "dept_manager" ? (managerName ?? null) : null,
+  });
+
+  if (insertError) {
+    return { status: "error", message: tCandidates("interviews.scheduleError") };
+  }
+
+  const { data: rpcPayload, error: rpcError } = await supabase.rpc("transition_candidate", {
+    p_candidate_id: candidate.id,
+    p_to_stage: "interview_scheduled",
+    p_occurred_at: scheduledAt,
+    p_note: note ?? undefined,
+  });
+
+  if (rpcError || !isRpcOk(rpcPayload)) {
+    return { status: "error", message: tCandidates("interviews.scheduleError") };
+  }
+
+  revalidatePath("/candidates");
+  revalidatePath(`/candidates/${candidate.id}`);
+  revalidatePath("/home");
+
+  return { status: "ok", nextStage: "interview_scheduled" };
+}
+
+/**
+ * Records whether a candidate attended a scheduled interview (recruiter track
+ * or admin override) and transitions to `interview_attended` or `no_show`.
+ */
+export async function recordInterviewAttendanceAction(
+  input: RecordInterviewAttendanceInput,
+): Promise<CandidateMutationResult> {
+  const tCandidates = await getTranslations("candidates");
+  const ctx = await getAuthorizedMutatingClient();
+
+  if ("error" in ctx) {
+    return {
+      status: ctx.error === "service" ? "error" : "unauthorized",
+      message:
+        ctx.error === "service"
+          ? tCandidates("errors.serviceUnavailable")
+          : tCandidates("errors.unauthorized"),
+    };
+  }
+
+  const parsed = recordInterviewAttendanceSchema.safeParse(input);
+  if (!parsed.success) {
+    return { status: "validation_error", message: tCandidates("interviews.attendanceError") };
+  }
+
+  const { supabase, user, profile } = ctx;
+  const { candidateId, interviewId, attended, note } = parsed.data;
+  const adminUser = isAdmin(profile.role);
+
+  const candidate = await fetchCandidateWithTrack(supabase, candidateId);
+  if (!candidate) {
+    return { status: "error", message: tCandidates("interviews.attendanceError") };
+  }
+
+  if (!adminUser && (candidate.ownerId !== user.id || candidate.decisionTrack !== "recruiter")) {
+    return { status: "unauthorized", message: tCandidates("errors.unauthorized") };
+  }
+
+  const { error: updateError } = await supabase
+    .from("interviews")
+    .update({ attended })
+    .eq("id", interviewId)
+    .eq("candidate_id", candidate.id);
+
+  if (updateError) {
+    return { status: "error", message: tCandidates("interviews.attendanceError") };
+  }
+
+  const nextStage: CandidateStage = attended ? "interview_attended" : "no_show";
+
+  const { data: rpcPayload, error: rpcError } = await supabase.rpc("transition_candidate", {
+    p_candidate_id: candidate.id,
+    p_to_stage: nextStage,
+    p_note: note ?? undefined,
+  });
+
+  if (rpcError || !isRpcOk(rpcPayload)) {
+    return { status: "error", message: tCandidates("interviews.attendanceError") };
+  }
+
+  revalidatePath("/candidates");
+  revalidatePath(`/candidates/${candidate.id}`);
+  revalidatePath("/home");
+
+  return { status: "ok", nextStage };
+}
+
+/**
+ * Records recruiter-track accept/reject decision (or admin override) via
+ * `transition_candidate`, which atomically syncs the pending interview row.
+ */
+export async function recordRecruiterDecisionAction(
+  input: RecordRecruiterDecisionInput,
+): Promise<CandidateMutationResult> {
+  const tCandidates = await getTranslations("candidates");
+  const ctx = await getAuthorizedMutatingClient();
+
+  if ("error" in ctx) {
+    return {
+      status: ctx.error === "service" ? "error" : "unauthorized",
+      message:
+        ctx.error === "service"
+          ? tCandidates("errors.serviceUnavailable")
+          : tCandidates("errors.unauthorized"),
+    };
+  }
+
+  const parsed = recordRecruiterDecisionSchema.safeParse(input);
+  if (!parsed.success) {
+    return { status: "validation_error", message: tCandidates("interviews.decisionError") };
+  }
+
+  const { supabase, user, profile } = ctx;
+  const { candidateId, decision, note } = parsed.data;
+  const adminUser = isAdmin(profile.role);
+
+  const candidate = await fetchCandidateWithTrack(supabase, candidateId);
+  if (!candidate) {
+    return { status: "error", message: tCandidates("interviews.decisionError") };
+  }
+
+  if (!adminUser && (candidate.ownerId !== user.id || candidate.decisionTrack !== "recruiter")) {
+    return { status: "unauthorized", message: tCandidates("errors.unauthorized") };
+  }
+
+  const { data: rpcPayload, error: rpcError } = await supabase.rpc("transition_candidate", {
+    p_candidate_id: candidate.id,
+    p_to_stage: decision,
+    p_note: note ?? undefined,
+  });
+
+  if (rpcError) {
+    if (rpcError.code === "42501") {
+      return { status: "unauthorized", message: tCandidates("errors.unauthorized") };
+    }
+    return { status: "error", message: tCandidates("interviews.decisionError") };
+  }
+
+  if (!isRpcOk(rpcPayload)) {
+    return { status: "error", message: tCandidates("interviews.decisionError") };
+  }
+
+  revalidatePath("/candidates");
+  revalidatePath(`/candidates/${candidate.id}`);
+  revalidatePath("/home");
+  revalidatePath("/admin/pending");
+
+  return { status: "ok", nextStage: decision };
+}
+
+/**
+ * Transitions a manager-track candidate to `sent_to_manager` for offline
+ * department-manager evaluation and admin pending-queue confirmation.
+ */
+export async function sendToManagerAction(
+  input: SendToManagerInput,
+): Promise<CandidateMutationResult> {
+  const tCandidates = await getTranslations("candidates");
+  const ctx = await getAuthorizedMutatingClient();
+
+  if ("error" in ctx) {
+    return {
+      status: ctx.error === "service" ? "error" : "unauthorized",
+      message:
+        ctx.error === "service"
+          ? tCandidates("errors.serviceUnavailable")
+          : tCandidates("errors.unauthorized"),
+    };
+  }
+
+  const parsed = sendToManagerSchema.safeParse(input);
+  if (!parsed.success) {
+    return { status: "validation_error", message: tCandidates("interviews.sendToManagerError") };
+  }
+
+  const { supabase, user, profile } = ctx;
+  const { candidateId, note } = parsed.data;
+
+  const candidate = await fetchCandidateWithTrack(supabase, candidateId);
+  if (!candidate) {
+    return { status: "error", message: tCandidates("interviews.sendToManagerError") };
+  }
+
+  if (!isAdmin(profile.role) && candidate.ownerId !== user.id) {
+    return { status: "unauthorized", message: tCandidates("errors.unauthorized") };
+  }
+
+  if (candidate.decisionTrack !== "manager") {
+    return { status: "validation_error", message: tCandidates("interviews.sendToManagerError") };
+  }
+
+  const { data: rpcPayload, error: rpcError } = await supabase.rpc("transition_candidate", {
+    p_candidate_id: candidate.id,
+    p_to_stage: "sent_to_manager",
+    p_note: note ?? undefined,
+  });
+
+  if (rpcError || !isRpcOk(rpcPayload)) {
+    return { status: "error", message: tCandidates("interviews.sendToManagerError") };
+  }
+
+  revalidatePath("/candidates");
+  revalidatePath(`/candidates/${candidate.id}`);
+  revalidatePath("/home");
+  revalidatePath("/admin/pending");
+
+  return { status: "ok", nextStage: "sent_to_manager" };
 }

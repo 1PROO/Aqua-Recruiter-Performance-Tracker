@@ -218,6 +218,83 @@
         "updateFailed": "تعذر تحديث طلب التوظيف",
         "statusChangeFailed": "تعذر تغيير حالة الطلب"
       }
+    },
+    "audit": {
+      "title": "سجل المراجعة",
+      "subtitle": "متابعة جميع العمليات الإدارية وتغييرات الحسابات والطلبات ومراحل المرشحين.",
+      "filters": {
+        "entityLabel": "الكيان",
+        "entityAll": "كل الكيانات",
+        "actionLabel": "الإجراء",
+        "actionPlaceholder": "ابحث برمز الإجراء (مثل request. أو user.)...",
+        "actorLabel": "المنفّذ",
+        "actorAll": "كل المستخدمين",
+        "clear": "مسح التصفية",
+        "showingCount": "إجمالي السجلات: {total}"
+      },
+      "entities": {
+        "candidates": "المرشحون",
+        "hiring_requests": "طلبات التوظيف",
+        "profiles": "المستخدمون",
+        "interviews": "المقابلات",
+        "employments": "التعيينات",
+        "settings": "الإعدادات",
+        "jobs": "الوظائف",
+        "job_families": "عائلات الوظائف",
+        "sources": "المصادر"
+      },
+      "actionsMap": {
+        "user_create": "إنشاء حساب مستخدم",
+        "user_toggle_active": "تغيير حالة تفعيل مستخدم",
+        "user_reset_pin": "إعادة تعيين الرمز السري",
+        "request_create": "فتح طلب توظيف",
+        "request_update": "تعديل طلب توظيف",
+        "request_status_change": "تغيير حالة طلب توظيف",
+        "candidate_register": "تسجيل مرشح جديد",
+        "candidate_transition": "تغيير مرحلة مرشح"
+      },
+      "table": {
+        "timestamp": "التوقيت",
+        "actor": "المنفّذ",
+        "action": "الإجراء والكيان",
+        "entityId": "معرّف السجل",
+        "details": "التفاصيل"
+      },
+      "systemActor": "النظام",
+      "viewDetails": "عرض التفاصيل",
+      "drawer": {
+        "title": "تفاصيل سجل المراجعة",
+        "description": "مراجعة البيانات قبل التعديل وبعده للعملية المسجلة.",
+        "action": "الإجراء",
+        "entity": "الكيان",
+        "entityId": "معرّف السجل",
+        "actor": "المنفّذ",
+        "timestamp": "التوقيت (القاهرة)",
+        "before": "البيانات قبل التعديل",
+        "after": "البيانات بعد التعديل",
+        "noPayload": "لا توجد بيانات مسجلة"
+      },
+      "pagination": {
+        "previous": "السابق",
+        "next": "التالي",
+        "pageOf": "صفحة {page} من {totalPages}"
+      },
+      "empty": {
+        "title": "لا توجد سجلات مراجعة بعد",
+        "description": "ستظهر هنا جميع الإجراءات الإدارية وتغييرات المراحل فور حدوثها.",
+        "filteredTitle": "لا توجد سجلات مطابقة",
+        "filteredDescription": "جرّب تعديل عوامل التصفية أو مسح البحث."
+      },
+      "loadError": {
+        "title": "تعذر تحميل سجل المراجعة",
+        "description": "تحقق من الاتصال وحاول مرة أخرى.",
+        "retry": "إعادة المحاولة"
+      },
+      "errors": {
+        "unauthorized": "غير مصرح لك عرض سجل المراجعة",
+        "serviceUnavailable": "خدمة سجل المراجعة غير متاحة حالياً",
+        "fetchFailed": "تعذر جلب سجلات المراجعة"
+      }
     }
   }
 }

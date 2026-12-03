@@ -22,7 +22,7 @@ Parallel rule: run at most 3 tasks at once, from different lanes, with no depend
 | A-03 | A | RLS policies for all tables per STACK.md §5 (recruiter / admin / viewer) + tests with SQL or pgTAP | A-02 | doing |
 | A-04 | A | RPCs: `register_candidate` (phone normalization check, duplicate/claim window), `transition_candidate` (role + track validation, event + audit) | A-03 | todo |
 | A-05 | A | Generate `database.types.ts`; seed script for demo data (3 recruiters, 30 candidates across stages) | A-04 | todo |
-| F-02 | F | UI primitives batch 1: Button, Input, PhoneInput, PinInput, Select, Card, Badge/StageChip, Dialog, Drawer, Toast, Skeleton, EmptyState | F-01 | doing |
+| F-02 | F | UI primitives batch 1: Button, Input, PhoneInput, PinInput, Select, Card, Badge/StageChip, Dialog, Drawer, Toast, Skeleton, EmptyState | F-01 | done |
 | B-02 | B | Login page (username + PIN), lockout flow, logout, role-aware redirect, app shell (bottom tabs mobile / sidebar desktop) | B-01, A-03, F-02 | todo |
 | D-01 | D | Admin: create/deactivate recruiters and viewer, reset PIN (service-role server action), role assignment | B-02 | todo |
 | D-02 | D | Admin: hiring requests create/edit/close with progress bar | A-04, F-02, B-02 | todo |

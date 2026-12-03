@@ -176,6 +176,38 @@
       "nextFollowup": "متابعة قادمة: {date}",
       "paperRef": "مرجع ورقي: {ref}",
       "byActor": "بواسطة: {name}"
+    },
+    "interviews": {
+      "scheduleButton": "تحديد موعد مقابلة",
+      "drawerTitle": "تحديد موعد مقابلة",
+      "drawerDescription": "حدد تاريخ ووقت المقابلة بتوقيت القاهرة.",
+      "scheduledAtLabel": "موعد المقابلة",
+      "scheduledAtInvalid": "يرجى إدخال تاريخ ووقت صحيحين للمقابلة",
+      "managerNameLabel": "اسم مدير الإدارة (اختياري)",
+      "managerNamePlaceholder": "مثال: أ. طارق عبد الله",
+      "noteLabel": "ملاحظات المقابلة (اختياري)",
+      "notePlaceholder": "تفاصيل المكان أو أي تعليمات للمقابلة...",
+      "submitSchedule": "حفظ الموعد",
+      "submittingSchedule": "جاري الحفظ...",
+      "scheduleSuccess": "تم تحديد موعد المقابلة بنجاح",
+      "scheduleError": "تعذر تحديد موعد المقابلة، يرجى المحاولة مرة أخرى.",
+      "attendanceTitle": "تسجيل حضور المقابلة",
+      "markAttended": "حضر المقابلة",
+      "markNoShow": "لم يحضر (No-Show)",
+      "attendanceSuccess": "تم تحديث حالة حضور المقابلة",
+      "attendanceError": "تعذر تحديث حضور المقابلة، يرجى المحاولة مرة أخرى.",
+      "recruiterDecisionTitle": "قرار أخصائي التوظيف",
+      "decisionNoteLabel": "ملاحظة القرار (اختياري)",
+      "decisionNotePlaceholder": "سبب القبول أو الرفض...",
+      "acceptButton": "قبول المرشح",
+      "rejectButton": "رفض المرشح",
+      "decisionSuccess": "تم تسجيل قرار المقابلة بنجاح",
+      "decisionError": "تعذر تسجيل قرار المقابلة، يرجى المحاولة مرة أخرى.",
+      "sendToManagerButton": "إرسال لمدير الإدارة",
+      "sendToManagerNotePlaceholder": "ملاحظة لمدير الإدارة (اختياري)...",
+      "sendToManagerSuccess": "تم إرسال المرشح لمدير الإدارة للمراجعة",
+      "sendToManagerError": "تعذر إرسال المرشح لمدير الإدارة، يرجى المحاولة مرة أخرى.",
+      "awaitingManagerBanner": "بانتظار قرار مدير الإدارة — يُسجَّل من قِبل الإدارة."
     }
   }
 }

@@ -218,6 +218,83 @@
         "updateFailed": "Could not update hiring request",
         "statusChangeFailed": "Could not change request status"
       }
+    },
+    "audit": {
+      "title": "Audit Log",
+      "subtitle": "Review administrative actions, account changes, hiring requests, and candidate transitions.",
+      "filters": {
+        "entityLabel": "Entity",
+        "entityAll": "All entities",
+        "actionLabel": "Action",
+        "actionPlaceholder": "Filter by action code (e.g. request. or user.)...",
+        "actorLabel": "Actor",
+        "actorAll": "All users",
+        "clear": "Clear filters",
+        "showingCount": "Total records: {total}"
+      },
+      "entities": {
+        "candidates": "Candidates",
+        "hiring_requests": "Hiring Requests",
+        "profiles": "Users",
+        "interviews": "Interviews",
+        "employments": "Employments",
+        "settings": "Settings",
+        "jobs": "Jobs",
+        "job_families": "Job Families",
+        "sources": "Sources"
+      },
+      "actionsMap": {
+        "user_create": "User Account Created",
+        "user_toggle_active": "User Status Changed",
+        "user_reset_pin": "User PIN Reset",
+        "request_create": "Hiring Request Opened",
+        "request_update": "Hiring Request Updated",
+        "request_status_change": "Hiring Request Status Changed",
+        "candidate_register": "Candidate Registered",
+        "candidate_transition": "Candidate Stage Changed"
+      },
+      "table": {
+        "timestamp": "Timestamp",
+        "actor": "Actor",
+        "action": "Action & Entity",
+        "entityId": "Entity ID",
+        "details": "Details"
+      },
+      "systemActor": "System",
+      "viewDetails": "Details",
+      "drawer": {
+        "title": "Audit Entry Details",
+        "description": "Inspect the recorded before and after payloads for this event.",
+        "action": "Action",
+        "entity": "Entity",
+        "entityId": "Entity ID",
+        "actor": "Actor",
+        "timestamp": "Timestamp (Cairo)",
+        "before": "Before payload",
+        "after": "After payload",
+        "noPayload": "No payload recorded"
+      },
+      "pagination": {
+        "previous": "Previous",
+        "next": "Next",
+        "pageOf": "Page {page} of {totalPages}"
+      },
+      "empty": {
+        "title": "No audit entries yet",
+        "description": "Administrative actions and candidate transitions will appear here once recorded.",
+        "filteredTitle": "No matching audit entries",
+        "filteredDescription": "Try adjusting your filters or clearing the action search."
+      },
+      "loadError": {
+        "title": "Could not load audit log",
+        "description": "Please check your connection and try again.",
+        "retry": "Retry"
+      },
+      "errors": {
+        "unauthorized": "You are not authorized to view the audit log",
+        "serviceUnavailable": "Audit log service is not configured",
+        "fetchFailed": "Could not load audit log records"
+      }
     }
   }
 }

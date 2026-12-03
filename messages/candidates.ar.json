@@ -33,6 +33,51 @@
       "unauthorized": "ليست لديك صلاحية لتسجيل المرشحين.",
       "serviceUnavailable": "الخدمة غير متاحة حالياً، تحقق من الاتصال.",
       "unexpected": "تعذر تسجيل المرشح، يرجى المحاولة مرة أخرى."
+    },
+    "list": {
+      "title": "المرشحون",
+      "subtitle": "متابعة المرشحين عبر مراحل التوظيف وتصفية النتائج بسهولة.",
+      "totalCount": "{count} مرشح",
+      "viewToggleLabel": "طريقة العرض",
+      "listView": "قائمة",
+      "kanbanView": "كانبان",
+      "searchLabel": "بحث",
+      "searchPlaceholder": "ابحث بالاسم أو رقم الموبايل...",
+      "searchNameOnlyPlaceholder": "ابحث باسم المرشح...",
+      "stageFilterLabel": "المرحلة",
+      "allStages": "كل المراحل",
+      "requestFilterLabel": "طلب التوظيف",
+      "allRequests": "كل الطلبات",
+      "sourceFilterLabel": "المصدر",
+      "allSources": "كل المصادر",
+      "clearFilters": "مسح التصفية",
+      "unnamed": "بدون اسم",
+      "viewDetails": "عرض الملف",
+      "columns": {
+        "candidate": "المرشح",
+        "phone": "رقم الموبايل",
+        "job": "الوظيفة والقسم",
+        "source": "المصدر",
+        "stage": "المرحلة",
+        "owner": "المسؤول",
+        "updatedAt": "آخر تحديث",
+        "actions": "التفاصيل"
+      },
+      "emptyTitle": "لا يوجد مرشحون بعد",
+      "emptyDescription": "ابدأ بتسجيل أول مرشح على أحد طلبات التوظيف المفتوحة.",
+      "emptyFilteredTitle": "لا توجد نتائج مطابقة",
+      "emptyFilteredDescription": "جرّب تعديل معايير البحث أو مسح التصفية لعرض جميع المرشحين.",
+      "loadError": "تعذر تحميل قائمة المرشحين، يرجى المحاولة مرة أخرى.",
+      "retry": "إعادة المحاولة",
+      "previousPage": "السابق",
+      "nextPage": "التالي",
+      "pageOf": "صفحة {page} من {totalPages}"
+    },
+    "kanban": {
+      "emptyColumn": "لا يوجد مرشحون في هذه المرحلة",
+      "terminalBucket": "حالات منتهية / مستبعدة",
+      "showTerminal": "عرض الحالات المنتهية ({count})",
+      "hideTerminal": "إخفاء الحالات المنتهية ({count})"
     }
   }
 }

@@ -33,6 +33,51 @@
       "unauthorized": "You do not have permission to register candidates.",
       "serviceUnavailable": "Service is currently unavailable. Please check your connection.",
       "unexpected": "Could not register candidate. Please try again."
+    },
+    "list": {
+      "title": "Candidates",
+      "subtitle": "Track candidates across hiring stages and filter results fast.",
+      "totalCount": "{count} candidates",
+      "viewToggleLabel": "View mode",
+      "listView": "List",
+      "kanbanView": "Kanban",
+      "searchLabel": "Search",
+      "searchPlaceholder": "Search by name or mobile number...",
+      "searchNameOnlyPlaceholder": "Search by candidate name...",
+      "stageFilterLabel": "Stage",
+      "allStages": "All stages",
+      "requestFilterLabel": "Hiring Request",
+      "allRequests": "All requests",
+      "sourceFilterLabel": "Source",
+      "allSources": "All sources",
+      "clearFilters": "Clear filters",
+      "unnamed": "Unnamed",
+      "viewDetails": "View profile",
+      "columns": {
+        "candidate": "Candidate",
+        "phone": "Mobile",
+        "job": "Job & Department",
+        "source": "Source",
+        "stage": "Stage",
+        "owner": "Owner",
+        "updatedAt": "Updated",
+        "actions": "Details"
+      },
+      "emptyTitle": "No candidates yet",
+      "emptyDescription": "Start by registering your first candidate on an open hiring request.",
+      "emptyFilteredTitle": "No matching candidates",
+      "emptyFilteredDescription": "Try adjusting your search or clearing filters to view all candidates.",
+      "loadError": "Could not load candidates. Please try again.",
+      "retry": "Retry",
+      "previousPage": "Previous",
+      "nextPage": "Next",
+      "pageOf": "Page {page} of {totalPages}"
+    },
+    "kanban": {
+      "emptyColumn": "No candidates in this stage",
+      "terminalBucket": "Closed / Negative outcomes",
+      "showTerminal": "Show closed outcomes ({count})",
+      "hideTerminal": "Hide closed outcomes ({count})"
     }
   }
 }

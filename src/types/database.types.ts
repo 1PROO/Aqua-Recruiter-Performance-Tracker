@@ -1,6 +1,26 @@
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type Database = {
+  graphql_public: {
+    Tables: {
+      [_ in never]: never;
+    };
+    Views: {
+      [_ in never]: never;
+    };
+    Functions: {
+      graphql: {
+        Args: { extensions?: Json; operationName?: string; query?: string; variables?: Json };
+        Returns: Json;
+      };
+    };
+    Enums: {
+      [_ in never]: never;
+    };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
+  };
   public: {
     Tables: {
       audit_log: {
@@ -14,6 +34,7 @@ export type Database = {
           entity_id: string | null;
           id: string;
         };
+        ComputedFields: never;
         Insert: {
           action: string;
           actor_id?: string | null;
@@ -55,6 +76,7 @@ export type Database = {
           outcome: Database["public"]["Enums"]["call_outcome"];
           recruiter_id: string;
         };
+        ComputedFields: never;
         Insert: {
           called_at?: string;
           candidate_id: string;
@@ -84,6 +106,13 @@ export type Database = {
             referencedColumns: ["id"];
           },
           {
+            foreignKeyName: "call_logs_candidate_id_fkey";
+            columns: ["candidate_id"];
+            isOneToOne: false;
+            referencedRelation: "v_candidates_safe";
+            referencedColumns: ["id"];
+          },
+          {
             foreignKeyName: "call_logs_recruiter_id_fkey";
             columns: ["recruiter_id"];
             isOneToOne: false;
@@ -106,6 +135,7 @@ export type Database = {
           recorded_at: string;
           to_stage: Database["public"]["Enums"]["candidate_stage"] | null;
         };
+        ComputedFields: never;
         Insert: {
           actor_id: string;
           candidate_id: string;
@@ -147,6 +177,13 @@ export type Database = {
             referencedRelation: "candidates";
             referencedColumns: ["id"];
           },
+          {
+            foreignKeyName: "candidate_events_candidate_id_fkey";
+            columns: ["candidate_id"];
+            isOneToOne: false;
+            referencedRelation: "v_candidates_safe";
+            referencedColumns: ["id"];
+          },
         ];
       };
       candidates: {
@@ -163,6 +200,7 @@ export type Database = {
           stage: Database["public"]["Enums"]["candidate_stage"];
           stage_changed_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           full_name?: string | null;
@@ -233,6 +271,7 @@ export type Database = {
           training_status: Database["public"]["Enums"]["training_status"];
           work_started_at: string | null;
         };
+        ComputedFields: never;
         Insert: {
           candidate_id: string;
           contract_signed_at?: string | null;
@@ -265,6 +304,13 @@ export type Database = {
             referencedRelation: "candidates";
             referencedColumns: ["id"];
           },
+          {
+            foreignKeyName: "employments_candidate_id_fkey";
+            columns: ["candidate_id"];
+            isOneToOne: true;
+            referencedRelation: "v_candidates_safe";
+            referencedColumns: ["id"];
+          },
         ];
       };
       hiring_requests: {
@@ -281,6 +327,7 @@ export type Database = {
           status: Database["public"]["Enums"]["request_status"];
           target_date: string | null;
         };
+        ComputedFields: never;
         Insert: {
           closed_at?: string | null;
           created_at?: string;
@@ -337,6 +384,7 @@ export type Database = {
           manager_name: string | null;
           scheduled_at: string;
         };
+        ComputedFields: never;
         Insert: {
           attended?: boolean | null;
           candidate_id: string;
@@ -370,6 +418,13 @@ export type Database = {
             referencedColumns: ["id"];
           },
           {
+            foreignKeyName: "interviews_candidate_id_fkey";
+            columns: ["candidate_id"];
+            isOneToOne: false;
+            referencedRelation: "v_candidates_safe";
+            referencedColumns: ["id"];
+          },
+          {
             foreignKeyName: "interviews_decided_recorded_by_fkey";
             columns: ["decided_recorded_by"];
             isOneToOne: false;
@@ -386,6 +441,7 @@ export type Database = {
           name_en: string;
           sort_order: number;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: string;
@@ -414,6 +470,7 @@ export type Database = {
           title_en: string;
           volume_type: Database["public"]["Enums"]["volume_type"];
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           decision_track: Database["public"]["Enums"]["decision_track"];
@@ -454,6 +511,7 @@ export type Database = {
           success: boolean;
           username: string;
         };
+        ComputedFields: never;
         Insert: {
           attempted_at?: string;
           created_at?: string;
@@ -480,6 +538,7 @@ export type Database = {
           role: Database["public"]["Enums"]["user_role"];
           username: string;
         };
+        ComputedFields: never;
         Insert: {
           avatar_url?: string | null;
           created_at?: string;
@@ -506,21 +565,22 @@ export type Database = {
           id: string;
           key: string;
           updated_at: string;
-          value: Json;
+          value: NonNullable<Json>;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: string;
           key: string;
           updated_at?: string;
-          value: Json;
+          value: NonNullable<Json>;
         };
         Update: {
           created_at?: string;
           id?: string;
           key?: string;
           updated_at?: string;
-          value?: Json;
+          value?: NonNullable<Json>;
         };
         Relationships: [];
       };
@@ -532,6 +592,7 @@ export type Database = {
           name_ar: string;
           name_en: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: string;
@@ -561,6 +622,29 @@ export type Database = {
           source_id: string;
           stage: Database["public"]["Enums"]["candidate_stage"];
           stage_changed_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string | null;
+          full_name?: string | null;
+          id?: string | null;
+          job_id?: string | null;
+          owner_id?: string | null;
+          request_id?: string | null;
+          source_id?: string | null;
+          stage?: Database["public"]["Enums"]["candidate_stage"] | null;
+          stage_changed_at?: string | null;
+        };
+        Update: {
+          created_at?: string | null;
+          full_name?: string | null;
+          id?: string | null;
+          job_id?: string | null;
+          owner_id?: string | null;
+          request_id?: string | null;
+          source_id?: string | null;
+          stage?: Database["public"]["Enums"]["candidate_stage"] | null;
+          stage_changed_at?: string | null;
         };
         Relationships: [
           {
@@ -596,28 +680,16 @@ export type Database = {
     };
     Functions: {
       get_my_role: {
-        Args: Record<string, never>;
+        Args: Record<PropertyKey, never>;
         Returns: Database["public"]["Enums"]["user_role"];
       };
-      is_active_user: {
-        Args: Record<string, never>;
-        Returns: boolean;
-      };
-      is_admin: {
-        Args: Record<string, never>;
-        Returns: boolean;
-      };
-      is_recruiter: {
-        Args: Record<string, never>;
-        Returns: boolean;
-      };
-      is_viewer: {
-        Args: Record<string, never>;
-        Returns: boolean;
-      };
+      is_active_user: { Args: Record<PropertyKey, never>; Returns: boolean };
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
+      is_recruiter: { Args: Record<PropertyKey, never>; Returns: boolean };
+      is_viewer: { Args: Record<PropertyKey, never>; Returns: boolean };
       register_candidate: {
         Args: {
-          p_full_name?: string | null;
+          p_full_name?: string;
           p_phone_e164: string;
           p_phone_raw: string;
           p_request_id: string;
@@ -629,9 +701,9 @@ export type Database = {
         Args: {
           p_candidate_id: string;
           p_metadata?: Json;
-          p_note?: string | null;
+          p_note?: string;
           p_occurred_at?: string;
-          p_paper_ref?: string | null;
+          p_paper_ref?: string;
           p_to_stage: Database["public"]["Enums"]["candidate_stage"];
         };
         Returns: Json;
@@ -675,18 +747,157 @@ export type Database = {
       user_role: "admin" | "viewer" | "recruiter";
       volume_type: "bulk" | "single";
     };
-    CompositeTypes: Record<string, never>;
+    CompositeTypes: {
+      [_ in never]: never;
+    };
   };
 };
 
-type PublicSchema = Database["public"];
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">;
 
-export type Tables<T extends keyof PublicSchema["Tables"]> = PublicSchema["Tables"][T]["Row"];
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">];
 
-export type TablesInsert<T extends keyof PublicSchema["Tables"]> =
-  PublicSchema["Tables"][T]["Insert"];
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R;
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] & DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R;
+      }
+      ? R
+      : never
+    : never;
 
-export type TablesUpdate<T extends keyof PublicSchema["Tables"]> =
-  PublicSchema["Tables"][T]["Update"];
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I;
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I;
+      }
+      ? I
+      : never
+    : never;
 
-export type Enums<T extends keyof PublicSchema["Enums"]> = PublicSchema["Enums"][T];
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U;
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U;
+      }
+      ? U
+      : never
+    : never;
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    keyof DefaultSchema["Enums"] | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never) = never,
+> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+    : never;
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    keyof DefaultSchema["CompositeTypes"] | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never) = never,
+> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never;
+
+export const Constants = {
+  graphql_public: {
+    Enums: {},
+  },
+  public: {
+    Enums: {
+      call_outcome: [
+        "answered_interested",
+        "answered_not_interested",
+        "no_answer",
+        "wrong_number",
+        "call_back_later",
+        "busy",
+      ],
+      candidate_stage: [
+        "new",
+        "contacted",
+        "interested",
+        "interview_scheduled",
+        "interview_attended",
+        "sent_to_manager",
+        "accepted",
+        "contract_signed",
+        "training_attended",
+        "working",
+        "retained_30d",
+        "not_interested",
+        "unreachable",
+        "wrong_number",
+        "no_show",
+        "rejected",
+        "did_not_start",
+        "left_before_30d",
+      ],
+      decision_track: ["recruiter", "manager"],
+      interview_decision: ["pending", "accepted", "rejected"],
+      interviewer_type: ["recruiter", "dept_manager"],
+      job_level: ["employee", "team_lead", "manager"],
+      request_priority: ["low", "normal", "high", "urgent"],
+      request_status: ["open", "closed", "cancelled"],
+      retention_status: ["pending", "retained", "left"],
+      training_status: ["pending", "attended", "not_attended"],
+      user_role: ["admin", "viewer", "recruiter"],
+      volume_type: ["bulk", "single"],
+    },
+  },
+} as const;

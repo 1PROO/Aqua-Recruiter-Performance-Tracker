@@ -34,7 +34,7 @@ Parallel rule: run at most 3 tasks at once, from different lanes, with no depend
 | C-06 | C | Home: today's follow-ups, quick add, my month numbers | C-04 | todo |
 | D-03 | D | Pending queue screen (4 groups: awaiting manager decision, awaiting contract, awaiting training/work start, 30-day due) | C-05 | todo |
 | D-04 | D | Admin confirmations: manager decision from paper (date + paper ref), contract, training, work start, retention result | D-03 | todo |
-| D-05 | D | Audit log screen | A-04 | doing |
+| D-05 | D | Audit log screen | A-04 | done |
 | 1-99 | Orchestrator | Phase 1 QA pass, Playwright flows (login, add candidate + call, manager decision, contract), merge to `main`, tag `v0.1.0` | all Phase 1 | todo |
 
 ## Phase 2 — Scoring, profiles, leaderboard

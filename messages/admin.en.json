@@ -99,6 +99,125 @@
         "userNotFound": "User not found",
         "resetPinFailed": "Could not reset PIN"
       }
+    },
+    "requests": {
+      "title": "Manage Hiring Requests",
+      "subtitle": "Open hiring requests, track headcount fulfillment, and update priorities or status.",
+      "createButton": "New Request",
+      "stats": {
+        "total": "Total requests",
+        "open": "Open requests",
+        "needed": "Headcount needed",
+        "hired": "Hired"
+      },
+      "filters": {
+        "statusTablist": "Filter by request status",
+        "all": "All",
+        "open": "Open",
+        "closed": "Closed",
+        "cancelled": "Cancelled",
+        "searchLabel": "Search requests",
+        "searchPlaceholder": "Search by job title, department, or notes...",
+        "clear": "Clear filters",
+        "showingCount": "Showing {shown} of {total}"
+      },
+      "status": {
+        "open": "Open",
+        "closed": "Closed",
+        "cancelled": "Cancelled"
+      },
+      "priority": {
+        "low": "Low",
+        "normal": "Normal",
+        "high": "High",
+        "urgent": "Urgent"
+      },
+      "track": {
+        "recruiter": "Recruiter track",
+        "manager": "Manager track"
+      },
+      "volume": {
+        "bulk": "Bulk",
+        "single": "Single"
+      },
+      "progress": {
+        "label": "Headcount progress",
+        "hiredRatio": "{hired} / {headcount}",
+        "pipelineCount": "In pipeline: {count}",
+        "targetDate": "Target: {date}",
+        "noTargetDate": "No target date",
+        "createdAt": "Opened {date}"
+      },
+      "actions": {
+        "edit": "Edit",
+        "close": "Close",
+        "reopen": "Reopen",
+        "cancelRequest": "Cancel"
+      },
+      "cancelDialog": {
+        "title": "Confirm Request Cancellation",
+        "description": "Are you sure you want to cancel the \"{job}\" request for \"{department}\"? It will no longer appear as open for new candidates.",
+        "confirm": "Yes, cancel request",
+        "submitting": "Cancelling..."
+      },
+      "drawer": {
+        "createTitle": "Open Hiring Request",
+        "createDescription": "Choose the job, department, and headcount needed. All recruiters can register candidates for open requests.",
+        "editTitle": "Edit Hiring Request",
+        "editDescription": "Update the job, headcount target, priority, or notes for this request.",
+        "jobLabel": "Job title",
+        "jobPlaceholder": "Select job...",
+        "departmentLabel": "Department",
+        "departmentPlaceholder": "e.g. Maintenance or Sales",
+        "headcountLabel": "Headcount needed",
+        "headcountPlaceholder": "e.g. 5",
+        "headcountHelper": "Number of hires needed (1 to 500)",
+        "priorityLabel": "Priority",
+        "targetDateLabel": "Target date (optional)",
+        "notesLabel": "Notes (optional)",
+        "notesPlaceholder": "Additional requirements or shift details...",
+        "createSubmit": "Open request",
+        "editSubmit": "Save changes",
+        "submitting": "Saving..."
+      },
+      "empty": {
+        "title": "No hiring requests yet",
+        "description": "Open your first hiring request so recruiters can start registering candidates.",
+        "filteredTitle": "No matching requests",
+        "filteredDescription": "Try switching status filters or clearing your search query."
+      },
+      "loadError": {
+        "title": "Could not load hiring requests",
+        "description": "Please check your connection and try again.",
+        "retry": "Retry"
+      },
+      "validation": {
+        "summaryTitle": "Please review the following fields:",
+        "requestIdInvalid": "Invalid request identifier",
+        "jobIdInvalid": "Please select a valid job",
+        "departmentInvalid": "Department must be between 2 and 100 characters",
+        "headcountInvalid": "Headcount must be a whole number between 1 and 500",
+        "priorityInvalid": "Please select a valid priority",
+        "targetDateInvalid": "Invalid target date format",
+        "notesInvalid": "Notes must not exceed 1000 characters",
+        "statusInvalid": "Invalid request status"
+      },
+      "toasts": {
+        "created": "Opened request for \"{job}\"",
+        "updated": "Updated request for \"{job}\"",
+        "closed": "Closed request for \"{job}\"",
+        "reopened": "Reopened request for \"{job}\"",
+        "cancelled": "Cancelled request for \"{job}\""
+      },
+      "errors": {
+        "unauthorized": "You are not authorized to perform this action",
+        "serviceUnavailable": "Request management service is not configured",
+        "jobNotFound": "Selected job was not found or is inactive",
+        "notFound": "Hiring request not found",
+        "createFailed": "Could not open hiring request. Please try again.",
+        "updateFailed": "Could not update hiring request",
+        "statusChangeFailed": "Could not change request status"
+      }
     }
   }
 }

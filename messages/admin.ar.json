@@ -99,6 +99,125 @@
         "userNotFound": "المستخدم غير موجود",
         "resetPinFailed": "تعذر إعادة تعيين الرمز السري"
       }
+    },
+    "requests": {
+      "title": "إدارة طلبات التوظيف",
+      "subtitle": "فتح طلبات التوظيف ومتابعة استيفاء الأعداد المطلوبة وتحديث الأولويات والحالة.",
+      "createButton": "فتح طلب توظيف",
+      "stats": {
+        "total": "إجمالي الطلبات",
+        "open": "طلبات مفتوحة",
+        "needed": "العدد المطلوب",
+        "hired": "تم التعيين"
+      },
+      "filters": {
+        "statusTablist": "تصفية حسب حالة الطلب",
+        "all": "الكل",
+        "open": "مفتوح",
+        "closed": "مغلق",
+        "cancelled": "ملغى",
+        "searchLabel": "بحث في الطلبات",
+        "searchPlaceholder": "ابحث بالمسمى الوظيفي أو القسم أو الملاحظات...",
+        "clear": "مسح التصفية",
+        "showingCount": "عرض {shown} من {total}"
+      },
+      "status": {
+        "open": "مفتوح",
+        "closed": "مغلق",
+        "cancelled": "ملغى"
+      },
+      "priority": {
+        "low": "منخفضة",
+        "normal": "عادية",
+        "high": "مرتفعة",
+        "urgent": "عاجلة"
+      },
+      "track": {
+        "recruiter": "مسار أخصائي التوظيف",
+        "manager": "مسار مدير القسم"
+      },
+      "volume": {
+        "bulk": "توظيف جماعي",
+        "single": "تعيين فردي"
+      },
+      "progress": {
+        "label": "اكتمال العدد",
+        "hiredRatio": "{hired} / {headcount}",
+        "pipelineCount": "في المسار: {count}",
+        "targetDate": "الموعد المستهدف: {date}",
+        "noTargetDate": "بدون موعد محدد",
+        "createdAt": "أُنشئ في {date}"
+      },
+      "actions": {
+        "edit": "تعديل",
+        "close": "إغلاق",
+        "reopen": "إعادة فتح",
+        "cancelRequest": "إلغاء الطلب"
+      },
+      "cancelDialog": {
+        "title": "تأكيد إلغاء طلب التوظيف",
+        "description": "هل أنت متأكد من إلغاء طلب \"{job}\" لقسم \"{department}\"؟ لن يظهر الطلب كطلب مفتوح للمرشحين الجدد.",
+        "confirm": "نعم، إلغاء الطلب",
+        "submitting": "جاري الإلغاء..."
+      },
+      "drawer": {
+        "createTitle": "فتح طلب توظيف جديد",
+        "createDescription": "حدد الوظيفة والقسم والعدد المطلوب؛ وسيكون الطلب متاحاً لجميع أخصائيي التوظيف.",
+        "editTitle": "تعديل طلب التوظيف",
+        "editDescription": "تحديث بيانات الطلب أو تعديل العدد المطلوب والأولوية.",
+        "jobLabel": "الوظيفة",
+        "jobPlaceholder": "اختر الوظيفة...",
+        "departmentLabel": "القسم / الإدارة",
+        "departmentPlaceholder": "مثال: الصيانة أو المبيعات",
+        "headcountLabel": "العدد المطلوب",
+        "headcountPlaceholder": "مثال: 5",
+        "headcountHelper": "عدد الموظفين المطلوب تعيينهم (من 1 إلى 500)",
+        "priorityLabel": "الأولوية",
+        "targetDateLabel": "الموعد المستهدف (اختياري)",
+        "notesLabel": "ملاحظات (اختياري)",
+        "notesPlaceholder": "تفاصيل إضافية عن الخبرة أو مواعيد العمل...",
+        "createSubmit": "فتح الطلب",
+        "editSubmit": "حفظ التعديلات",
+        "submitting": "جاري الحفظ..."
+      },
+      "empty": {
+        "title": "لا توجد طلبات توظيف بعد",
+        "description": "افتح أول طلب توظيف ليتمكن الفريق من تسجيل المرشحين عليه.",
+        "filteredTitle": "لا توجد طلبات مطابقة",
+        "filteredDescription": "جرّب تغيير حالة الطلب أو مسح كلمات البحث."
+      },
+      "loadError": {
+        "title": "تعذر تحميل طلبات التوظيف",
+        "description": "تحقق من الاتصال وحاول مرة أخرى.",
+        "retry": "إعادة المحاولة"
+      },
+      "validation": {
+        "summaryTitle": "يرجى مراجعة الحقول التالية:",
+        "requestIdInvalid": "معرّف الطلب غير صالح",
+        "jobIdInvalid": "يرجى اختيار وظيفة صحيحة",
+        "departmentInvalid": "اسم القسم يجب أن يكون بين حرفين و100 حرف",
+        "headcountInvalid": "العدد المطلوب يجب أن يكون رقماً صحيحاً بين 1 و500",
+        "priorityInvalid": "يرجى اختيار أولوية صحيحة",
+        "targetDateInvalid": "صيغة التاريخ المستهدف غير صحيحة",
+        "notesInvalid": "الملاحظات يجب ألا تتجاوز 1000 حرف",
+        "statusInvalid": "حالة الطلب غير صالحة"
+      },
+      "toasts": {
+        "created": "تم فتح طلب \"{job}\" بنجاح",
+        "updated": "تم تحديث طلب \"{job}\"",
+        "closed": "تم إغلاق طلب \"{job}\"",
+        "reopened": "تمت إعادة فتح طلب \"{job}\"",
+        "cancelled": "تم إلغاء طلب \"{job}\""
+      },
+      "errors": {
+        "unauthorized": "غير مصرح لك تنفيذ هذا الإجراء",
+        "serviceUnavailable": "خدمة إدارة الطلبات غير مهيأة حالياً",
+        "jobNotFound": "الوظيفة المختارة غير موجودة أو غير مفعّلة",
+        "notFound": "طلب التوظيف غير موجود",
+        "createFailed": "تعذر فتح طلب التوظيف، يرجى المحاولة مرة أخرى",
+        "updateFailed": "تعذر تحديث طلب التوظيف",
+        "statusChangeFailed": "تعذر تغيير حالة الطلب"
+      }
     }
   }
 }

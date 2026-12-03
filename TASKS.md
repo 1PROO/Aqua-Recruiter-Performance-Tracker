@@ -12,7 +12,7 @@ Parallel rule: run at most 3 tasks at once, from different lanes, with no depend
 | 0-01 | Orchestrator | Scaffold Next.js + TS strict + Tailwind + pnpm + ESLint/Prettier + Vitest; add `.env.example`, CI workflow; commit docs; create repo, `develop`, first tag `v0.0.1` | — | done |
 | F-01 | F | Download logo to `public/brand/`, extract brand colors, fill tokens in `globals.css` + `theme.ts`, load IBM Plex Sans Arabic, RTL base layout | 0-01 | done |
 | A-01 | A | Supabase project config; migration 1: enums, `profiles`, `job_families`, `jobs`, `sources`, `settings`; seed 25 jobs, 7 families, default sources, default settings | 0-01 | done |
-| B-01 | B | Supabase clients (server/browser), middleware session refresh, route groups, i18n plumbing (ar default, en optional), RTL `<html dir>` | 0-01 | doing |
+| B-01 | B | Supabase clients (server/browser), middleware session refresh, route groups, i18n plumbing (ar default, en optional), RTL `<html dir>` | 0-01 | done |
 
 ## Phase 1 — MVP
 

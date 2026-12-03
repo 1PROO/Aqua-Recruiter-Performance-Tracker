@@ -176,6 +176,38 @@
       "nextFollowup": "Next follow-up: {date}",
       "paperRef": "Paper ref: {ref}",
       "byActor": "By: {name}"
+    },
+    "interviews": {
+      "scheduleButton": "Schedule Interview",
+      "drawerTitle": "Schedule Interview",
+      "drawerDescription": "Set the interview date and time in Africa/Cairo timezone.",
+      "scheduledAtLabel": "Interview Date & Time",
+      "scheduledAtInvalid": "Please enter a valid interview date and time",
+      "managerNameLabel": "Department Manager Name (optional)",
+      "managerNamePlaceholder": "e.g. Tarek Abdallah",
+      "noteLabel": "Interview Notes (optional)",
+      "notePlaceholder": "Location details or interview instructions...",
+      "submitSchedule": "Save Schedule",
+      "submittingSchedule": "Saving...",
+      "scheduleSuccess": "Interview scheduled successfully",
+      "scheduleError": "Could not schedule interview. Please try again.",
+      "attendanceTitle": "Record Interview Attendance",
+      "markAttended": "Attended Interview",
+      "markNoShow": "No-Show",
+      "attendanceSuccess": "Interview attendance recorded",
+      "attendanceError": "Could not update interview attendance. Please try again.",
+      "recruiterDecisionTitle": "Recruiter Decision",
+      "decisionNoteLabel": "Decision Note (optional)",
+      "decisionNotePlaceholder": "Reason for acceptance or rejection...",
+      "acceptButton": "Accept Candidate",
+      "rejectButton": "Reject Candidate",
+      "decisionSuccess": "Interview decision recorded successfully",
+      "decisionError": "Could not record decision. Please try again.",
+      "sendToManagerButton": "Send to Department Manager",
+      "sendToManagerNotePlaceholder": "Note for the department manager (optional)...",
+      "sendToManagerSuccess": "Candidate sent to department manager",
+      "sendToManagerError": "Could not send candidate to department manager. Please try again.",
+      "awaitingManagerBanner": "Awaiting department manager decision — recorded by Admin."
     }
   }
 }

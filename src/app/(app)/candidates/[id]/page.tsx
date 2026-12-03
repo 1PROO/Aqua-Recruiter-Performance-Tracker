@@ -8,6 +8,7 @@ import type {
   CandidateEventItem,
   CandidateInterviewItem,
 } from "@/components/features/candidates/candidate-detail-types";
+import { InterviewPanel } from "@/components/features/candidates/interview-panel";
 import { canMutate, canViewPhoneNumbers, isAdmin, isValidRole } from "@/lib/permissions";
 import { maskPhone, normalizeEgyptPhone } from "@/lib/phone";
 import { isSupabaseConfigured } from "@/lib/supabase/middleware";
@@ -260,6 +261,17 @@ export default async function CandidateDetailPage({ params }: { params: Promise<
       canMutate={allowMutate}
       canViewPhones={allowPhones}
       showOwner={showOwner}
+      interviewSlot={
+        <InterviewPanel
+          candidateId={candidateData.id}
+          candidateDisplayName={candidateData.fullName ?? undefined}
+          stage={candidateData.stage}
+          decisionTrack={candidateData.decisionTrack}
+          latestInterview={candidateData.interviews[0] ?? null}
+          canMutate={allowMutate}
+          isAdminUser={isAdmin(profile.role)}
+        />
+      }
     />
   );
 }

@@ -1,0 +1,41 @@
+{
+  "common": {
+    "appName": "أكوا — متابعة أداء التوظيف",
+    "companyName": "أكوا تكنولوجي إنترناشيونال",
+    "loading": "جاري التحميل...",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "close": "إغلاق",
+    "back": "رجوع",
+    "search": "بحث",
+    "filter": "تصفية",
+    "retry": "إعادة المحاولة",
+    "empty": "لا توجد بيانات حالياً",
+    "errorGeneric": "حدث خطأ غير متوقع، يرجى المحاولة مرة أخرى",
+    "stubNote": "جاري تجهيز لوحة المتابعة في المرحلة التالية.",
+    "language": {
+      "ar": "العربية",
+      "en": "English",
+      "switchTo": "تغيير اللغة"
+    },
+    "roles": {
+      "admin": "مدير النظام",
+      "viewer": "المالك (عرض فقط)",
+      "recruiter": "أخصائي توظيف"
+    },
+    "nav": {
+      "home": "الرئيسية",
+      "candidates": "المرشحون",
+      "requests": "طلبات التوظيف",
+      "leaderboard": "لوحة الصدارة",
+      "profile": "ملفي",
+      "adminPending": "قائمة الانتظار",
+      "adminRequests": "إدارة الطلبات",
+      "adminRecruiters": "فريق التوظيف",
+      "adminAnalytics": "التحليلات",
+      "adminSettings": "الإعدادات",
+      "adminAudit": "سجل المراجعة"
+    }
+  }
+}

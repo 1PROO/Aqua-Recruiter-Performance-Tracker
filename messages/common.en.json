@@ -1,0 +1,41 @@
+{
+  "common": {
+    "appName": "Aqua — Recruiter Performance Tracker",
+    "companyName": "Aqua Technology International",
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "back": "Back",
+    "search": "Search",
+    "filter": "Filter",
+    "retry": "Retry",
+    "empty": "No data available yet",
+    "errorGeneric": "Something went wrong. Please try again.",
+    "stubNote": "Dashboard shell and role routing will be completed in the next step.",
+    "language": {
+      "ar": "العربية",
+      "en": "English",
+      "switchTo": "Switch language"
+    },
+    "roles": {
+      "admin": "Admin",
+      "viewer": "Owner (Read-only)",
+      "recruiter": "Recruiter"
+    },
+    "nav": {
+      "home": "Home",
+      "candidates": "Candidates",
+      "requests": "Hiring Requests",
+      "leaderboard": "Leaderboard",
+      "profile": "My Profile",
+      "adminPending": "Pending Queue",
+      "adminRequests": "Manage Requests",
+      "adminRecruiters": "Recruiters",
+      "adminAnalytics": "Analytics",
+      "adminSettings": "Settings",
+      "adminAudit": "Audit Log"
+    }
+  }
+}

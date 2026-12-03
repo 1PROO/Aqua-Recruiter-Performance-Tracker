@@ -1,12 +1,33 @@
-import { getTranslations } from "next-intl/server";
+import { redirect } from "next/navigation";
+import { getHomeRouteForRole } from "@/lib/permissions";
+import { isSupabaseConfigured } from "@/lib/supabase/middleware";
+import { createClient } from "@/lib/supabase/server";
+
+export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const t = await getTranslations("common");
+  if (!isSupabaseConfigured()) {
+    redirect("/login");
+  }
 
-  return (
-    <main className="mx-auto flex min-h-dvh max-w-3xl flex-col items-center justify-center p-6 text-center">
-      <h1 className="text-2xl font-semibold">{t("appName")}</h1>
-      <p className="text-text-muted mt-2 text-sm">{t("stubNote")}</p>
-    </main>
-  );
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    redirect("/login");
+  }
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("role, is_active")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (!profile || !profile.is_active) {
+    redirect("/login");
+  }
+
+  redirect(getHomeRouteForRole(profile.role));
 }

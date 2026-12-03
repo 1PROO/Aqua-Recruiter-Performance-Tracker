@@ -3,6 +3,7 @@ import { IBM_Plex_Sans_Arabic } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import type { ReactNode } from "react";
+import { AppToaster } from "@/components/ui";
 import "./globals.css";
 
 const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
@@ -27,6 +28,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body className="bg-bg text-text min-h-dvh overflow-x-hidden font-sans antialiased">
         <NextIntlClientProvider messages={messages} locale={locale}>
           {children}
+          <AppToaster />
         </NextIntlClientProvider>
       </body>
     </html>

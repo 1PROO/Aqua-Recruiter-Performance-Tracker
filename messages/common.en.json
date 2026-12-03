@@ -1,6 +1,7 @@
 {
   "common": {
     "appName": "Aqua — Recruiter Performance Tracker",
+    "shortAppName": "Aqua Tracker",
     "companyName": "Aqua Technology International",
     "loading": "Loading...",
     "save": "Save",
@@ -14,6 +15,10 @@
     "empty": "No data available yet",
     "errorGeneric": "Something went wrong. Please try again.",
     "stubNote": "Dashboard shell and role routing will be completed in the next step.",
+    "openMenu": "Open menu",
+    "menuTitle": "Menu",
+    "primaryNav": "Primary navigation",
+    "sidebarNav": "Sidebar navigation",
     "language": {
       "ar": "العربية",
       "en": "English",

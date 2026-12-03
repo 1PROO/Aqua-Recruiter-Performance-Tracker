@@ -1,0 +1,104 @@
+{
+  "admin": {
+    "recruiters": {
+      "title": "Team & Accounts",
+      "subtitle": "Create recruiter and viewer accounts, assign roles, and reset PINs.",
+      "createButton": "Add user",
+      "stats": {
+        "total": "Total accounts",
+        "active": "Active accounts",
+        "recruiters": "Recruiters",
+        "others": "Admin & Viewer"
+      },
+      "filters": {
+        "searchLabel": "Search users",
+        "searchPlaceholder": "Search by name or username...",
+        "roleLabel": "Role",
+        "roleAll": "All roles",
+        "statusLabel": "Status",
+        "statusAll": "All",
+        "statusActive": "Active",
+        "statusInactive": "Inactive",
+        "clear": "Clear filters",
+        "showingCount": "Showing {shown} of {total}"
+      },
+      "table": {
+        "user": "User",
+        "role": "Role",
+        "status": "Status",
+        "joinedAt": "Joined",
+        "actions": "Actions"
+      },
+      "badges": {
+        "active": "Active",
+        "inactive": "Inactive",
+        "you": "You"
+      },
+      "actions": {
+        "resetPin": "Reset PIN",
+        "activateLabel": "Activate {name}",
+        "deactivateLabel": "Deactivate {name}",
+        "selfDeactivateNote": "You cannot deactivate your own account"
+      },
+      "empty": {
+        "title": "No user accounts yet",
+        "description": "Create your first recruiter or viewer account to get started.",
+        "filteredTitle": "No matching users",
+        "filteredDescription": "Try adjusting your search or clearing the active filters."
+      },
+      "loadError": {
+        "title": "Could not load user accounts",
+        "description": "Please check your connection and try again.",
+        "retry": "Retry"
+      },
+      "createDrawer": {
+        "title": "Create New Account",
+        "description": "Create an account with a PIN of at least 6 digits. The user can sign in immediately.",
+        "displayNameLabel": "Display name",
+        "displayNamePlaceholder": "e.g. Sara Mahmoud",
+        "usernameLabel": "Username",
+        "usernamePlaceholder": "e.g. sara.m",
+        "usernameHelper": "3–32 characters: lowercase letters, digits, and (. _ -) only",
+        "roleLabel": "Role",
+        "rolePlaceholder": "Select role",
+        "roleHelper": "Recruiters manage only their own candidates; Viewers have read-only access without phone numbers.",
+        "pinLabel": "PIN",
+        "pinHelper": "At least 6 digits (Arabic or Western digits accepted)",
+        "submit": "Create account",
+        "submitting": "Creating..."
+      },
+      "resetDrawer": {
+        "title": "Reset User PIN",
+        "description": "Set a new PIN for {name} (@{username})",
+        "pinLabel": "New PIN",
+        "pinHelper": "At least 6 digits. The new PIN takes effect immediately.",
+        "submit": "Save new PIN",
+        "submitting": "Updating..."
+      },
+      "validation": {
+        "summaryTitle": "Please fix the following fields:",
+        "usernameInvalid": "Username must be 3–32 lowercase letters, digits, or (. _ -)",
+        "displayNameInvalid": "Display name must be between 2 and 80 characters",
+        "roleInvalid": "Please select a valid role",
+        "pinInvalid": "PIN must be at least 6 digits",
+        "userIdInvalid": "Invalid user identifier"
+      },
+      "toasts": {
+        "created": "Created account for {name}",
+        "activated": "Activated {name}",
+        "deactivated": "Deactivated {name}",
+        "pinReset": "Updated PIN for {name}"
+      },
+      "errors": {
+        "unauthorized": "You are not authorized to perform this action",
+        "serviceUnavailable": "User management service is not configured",
+        "usernameTaken": "This username is already taken",
+        "createFailed": "Could not create user account. Please try again.",
+        "toggleFailed": "Could not update account status",
+        "cannotDeactivateSelf": "You cannot deactivate your own active admin account",
+        "userNotFound": "User not found",
+        "resetPinFailed": "Could not reset PIN"
+      }
+    }
+  }
+}

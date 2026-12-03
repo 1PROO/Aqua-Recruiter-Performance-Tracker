@@ -549,8 +549,73 @@ export type Database = {
         Relationships: [];
       };
     };
-    Views: Record<string, never>;
-    Functions: Record<string, never>;
+    Views: {
+      v_candidates_safe: {
+        Row: {
+          created_at: string;
+          full_name: string | null;
+          id: string;
+          job_id: string;
+          owner_id: string;
+          request_id: string;
+          source_id: string;
+          stage: Database["public"]["Enums"]["candidate_stage"];
+          stage_changed_at: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "candidates_job_id_fkey";
+            columns: ["job_id"];
+            isOneToOne: false;
+            referencedRelation: "jobs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "candidates_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "candidates_request_id_fkey";
+            columns: ["request_id"];
+            isOneToOne: false;
+            referencedRelation: "hiring_requests";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "candidates_source_id_fkey";
+            columns: ["source_id"];
+            isOneToOne: false;
+            referencedRelation: "sources";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+    };
+    Functions: {
+      get_my_role: {
+        Args: Record<string, never>;
+        Returns: Database["public"]["Enums"]["user_role"];
+      };
+      is_active_user: {
+        Args: Record<string, never>;
+        Returns: boolean;
+      };
+      is_admin: {
+        Args: Record<string, never>;
+        Returns: boolean;
+      };
+      is_recruiter: {
+        Args: Record<string, never>;
+        Returns: boolean;
+      };
+      is_viewer: {
+        Args: Record<string, never>;
+        Returns: boolean;
+      };
+    };
     Enums: {
       call_outcome:
         | "answered_interested"

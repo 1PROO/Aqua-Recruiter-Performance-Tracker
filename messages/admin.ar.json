@@ -1,0 +1,104 @@
+{
+  "admin": {
+    "recruiters": {
+      "title": "إدارة الفريق والحسابات",
+      "subtitle": "إنشاء حسابات أخصائيي التوظيف والمالك، وتحديد الصلاحيات، وإعادة تعيين الرمز السري.",
+      "createButton": "إضافة مستخدم",
+      "stats": {
+        "total": "إجمالي الحسابات",
+        "active": "الحسابات النشطة",
+        "recruiters": "أخصائيو التوظيف",
+        "others": "الإدارة والعرض"
+      },
+      "filters": {
+        "searchLabel": "بحث عن مستخدم",
+        "searchPlaceholder": "ابحث بالاسم أو اسم المستخدم...",
+        "roleLabel": "الدور",
+        "roleAll": "كل الأدوار",
+        "statusLabel": "الحالة",
+        "statusAll": "الكل",
+        "statusActive": "نشط",
+        "statusInactive": "معطّل",
+        "clear": "مسح التصفية",
+        "showingCount": "عرض {shown} من {total}"
+      },
+      "table": {
+        "user": "المستخدم",
+        "role": "الدور",
+        "status": "الحالة",
+        "joinedAt": "تاريخ الانضمام",
+        "actions": "الإجراءات"
+      },
+      "badges": {
+        "active": "نشط",
+        "inactive": "معطّل",
+        "you": "أنت"
+      },
+      "actions": {
+        "resetPin": "إعادة تعيين الرمز",
+        "activateLabel": "تفعيل حساب {name}",
+        "deactivateLabel": "تعطيل حساب {name}",
+        "selfDeactivateNote": "لا يمكنك تعطيل حسابك الحالي"
+      },
+      "empty": {
+        "title": "لا يوجد مستخدمون مسجلون بعد",
+        "description": "ابدأ بإنشاء أول حساب لأخصائي توظيف أو للمالك.",
+        "filteredTitle": "لا توجد نتائج مطابقة",
+        "filteredDescription": "جرّب تعديل كلمات البحث أو إزالة عوامل التصفية."
+      },
+      "loadError": {
+        "title": "تعذر تحميل قائمة المستخدمين",
+        "description": "تحقق من الاتصال وحاول مرة أخرى.",
+        "retry": "إعادة المحاولة"
+      },
+      "createDrawer": {
+        "title": "إنشاء حساب جديد",
+        "description": "أنشئ حساباً برمز سري من 6 أرقام على الأقل، ويمكن للمستخدم تسجيل الدخول فوراً.",
+        "displayNameLabel": "الاسم المعروض",
+        "displayNamePlaceholder": "مثال: سارة محمود",
+        "usernameLabel": "اسم المستخدم",
+        "usernamePlaceholder": "مثال: sara.m",
+        "usernameHelper": "3 إلى 32 حرفاً: أحرف إنجليزية صغيرة وأرقام و (. _ -) فقط",
+        "roleLabel": "الدور والصلاحية",
+        "rolePlaceholder": "اختر الدور",
+        "roleHelper": "أخصائي التوظيف يدير مرشحيه فقط، والمالك يرى التقارير دون أرقام الهواتف.",
+        "pinLabel": "الرمز السري (PIN)",
+        "pinHelper": "6 أرقام على الأقل (تُقبل الأرقام العربية أو الإنجليزية)",
+        "submit": "إنشاء الحساب",
+        "submitting": "جاري الإنشاء..."
+      },
+      "resetDrawer": {
+        "title": "إعادة تعيين الرمز السري",
+        "description": "تعيين رمز سري جديد للحساب: {name} (@{username})",
+        "pinLabel": "الرمز السري الجديد",
+        "pinHelper": "6 أرقام على الأقل. سيتم تطبيق الرمز الجديد فوراً.",
+        "submit": "حفظ الرمز الجديد",
+        "submitting": "جاري التحديث..."
+      },
+      "validation": {
+        "summaryTitle": "يرجى مراجعة الحقول التالية:",
+        "usernameInvalid": "اسم المستخدم يجب أن يكون 3 إلى 32 حرفاً إنجليزياً صغيراً أو رقماً أو (. _ -)",
+        "displayNameInvalid": "الاسم المعروض يجب أن يكون بين حرفين و80 حرفاً",
+        "roleInvalid": "يرجى اختيار دور صحيح",
+        "pinInvalid": "الرمز السري يجب أن يتكون من 6 أرقام على الأقل",
+        "userIdInvalid": "معرّف المستخدم غير صالح"
+      },
+      "toasts": {
+        "created": "تم إنشاء حساب {name} بنجاح",
+        "activated": "تم تفعيل حساب {name}",
+        "deactivated": "تم تعطيل حساب {name}",
+        "pinReset": "تم تحديث الرمز السري لحساب {name}"
+      },
+      "errors": {
+        "unauthorized": "غير مصرح لك تنفيذ هذا الإجراء",
+        "serviceUnavailable": "خدمة إدارة الحسابات غير مهيأة حالياً",
+        "usernameTaken": "اسم المستخدم مستخدم بالفعل، اختر اسماً آخر",
+        "createFailed": "تعذر إنشاء الحساب، يرجى المحاولة مرة أخرى",
+        "toggleFailed": "تعذر تحديث حالة الحساب",
+        "cannotDeactivateSelf": "لا يمكنك تعطيل حسابك الشخصي أثناء تسجيل الدخول",
+        "userNotFound": "المستخدم غير موجود",
+        "resetPinFailed": "تعذر إعادة تعيين الرمز السري"
+      }
+    }
+  }
+}

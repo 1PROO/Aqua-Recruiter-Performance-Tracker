@@ -78,6 +78,104 @@
       "terminalBucket": "حالات منتهية / مستبعدة",
       "showTerminal": "عرض الحالات المنتهية ({count})",
       "hideTerminal": "إخفاء الحالات المنتهية ({count})"
+    },
+    "detail": {
+      "backToList": "العودة إلى المرشحين",
+      "unnamed": "بدون اسم",
+      "editName": "تعديل الاسم",
+      "namePlaceholder": "أدخل اسم المرشح",
+      "saveName": "حفظ الاسم",
+      "nameSaved": "تم تحديث اسم المرشح",
+      "nameError": "تعذر تحديث الاسم، يرجى المحاولة مرة أخرى.",
+      "tracks": {
+        "recruiter": "مسار أخصائي التوظيف",
+        "manager": "مسار مدير القسم"
+      },
+      "meta": {
+        "phone": "رقم الموبايل",
+        "source": "المصدر",
+        "request": "طلب التوظيف",
+        "owner": "المسؤول",
+        "registeredAt": "تاريخ التسجيل",
+        "family": "مجموعة الوظائف"
+      },
+      "actions": {
+        "call": "اتصال",
+        "whatsapp": "واتساب",
+        "logCall": "تسجيل نتيجة المكالمة",
+        "postCallPrompt": "هل انتهيت من المكالمة؟ سجّل النتيجة الآن لتحديث المرحلة.",
+        "quickStagesTitle": "تحديث المرحلة سريعاً",
+        "transitionSuccess": "تم تحديث مرحلة المرشح",
+        "transitionError": "تعذر تحديث المرحلة، يرجى المحاولة مرة أخرى."
+      },
+      "interviewsSectionTitle": "المقابلات والتوظيف",
+      "interviewsPlaceholder": "لا توجد مقابلات مسجلة بعد.",
+      "interviewType": {
+        "recruiter": "مقابلة أخصائي التوظيف",
+        "dept_manager": "مقابلة مدير القسم"
+      },
+      "interviewDecision": {
+        "pending": "قيد الانتظار",
+        "accepted": "مقبول",
+        "rejected": "مرفوض"
+      },
+      "employment": {
+        "title": "مؤشرات التعاقد والتعيين",
+        "contractSigned": "توقيع العقد",
+        "trainingStatus": "التدريب",
+        "workStarted": "بدء العمل",
+        "retentionStatus": "استمرارية 30 يوم",
+        "training": {
+          "pending": "قيد الانتظار",
+          "attended": "حضر التدريب",
+          "not_attended": "لم يحضر"
+        },
+        "retention": {
+          "pending": "قيد المتابعة",
+          "retained": "مستمر بعد 30 يوم",
+          "left": "ترك قبل 30 يوم"
+        }
+      }
+    },
+    "calls": {
+      "drawerTitle": "تسجيل نتيجة المكالمة",
+      "drawerDescription": "اختر نتيجة المكالمة وحدد موعد المتابعة القادم إن وجد.",
+      "outcomeLabel": "نتيجة المكالمة",
+      "outcomeRequired": "يرجى اختيار نتيجة المكالمة",
+      "outcomes": {
+        "answered_interested": "رد — مهتم",
+        "answered_not_interested": "رد — غير مهتم",
+        "no_answer": "لم يرد",
+        "wrong_number": "رقم خاطئ",
+        "call_back_later": "إعادة الاتصال لاحقاً",
+        "busy": "مشغول"
+      },
+      "noteLabel": "ملاحظات (اختياري)",
+      "notePlaceholder": "ملخص سريع للمكالمة أو أي تفاصيل مهمة...",
+      "noteTooLong": "الملاحظة يجب ألا تتجاوز 500 حرف",
+      "followupLabel": "موعد المتابعة القادم",
+      "followupPresets": {
+        "today": "اليوم",
+        "tomorrow": "غداً",
+        "in_3_days": "بعد 3 أيام",
+        "none": "بلا متابعة",
+        "custom": "تاريخ مخصص"
+      },
+      "customDateLabel": "اختر تاريخ المتابعة",
+      "submit": "حفظ نتيجة المكالمة",
+      "submitting": "جاري الحفظ...",
+      "successToast": "تم تسجيل المكالمة بنجاح",
+      "errorToast": "تعذر حفظ نتيجة المكالمة، يرجى المحاولة مرة أخرى."
+    },
+    "timeline": {
+      "title": "السجل الزمني للمرشح",
+      "empty": "لا توجد مكالمات أو تحولات مسجلة بعد.",
+      "callEntry": "مكالمة هاتفية",
+      "eventEntry": "تحديث المرحلة",
+      "registeredEntry": "تم تسجيل المرشح",
+      "nextFollowup": "متابعة قادمة: {date}",
+      "paperRef": "مرجع ورقي: {ref}",
+      "byActor": "بواسطة: {name}"
     }
   }
 }

@@ -1,1 +1,131 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  /* Brand Blues */
+  --brand-700: #0b50a2;
+  --brand-600: #0067b2;
+  --brand-500: #007aa8;
+  --brand-400: #27b3e7;
+  --brand-100: #dceff9;
+  --brand-50: #f0f8fd;
+
+  /* Brand Leaf-Green Accent */
+  --accent-700: #1a3d0b;
+  --accent-600: #43801d;
+  --accent-500: #7bc247;
+  --accent-100: #e6f5d9;
+
+  /* Surfaces & Neutrals */
+  --bg: #f5fafd;
+  --surface: #ffffff;
+  --surface-subtle: #eef6fa;
+  --border: #d5e6f0;
+  --border-strong: #b0cedf;
+  --text: #0e2a3b;
+  --text-muted: #4b6778;
+
+  /* Semantic Status Pairs */
+  --success: #16804b;
+  --success-bg: #dcfce7;
+  --warning: #b45309;
+  --warning-bg: #fef3c7;
+  --danger: #c82829;
+  --danger-bg: #fee2e2;
+  --info: #0067b2;
+  --info-bg: #e0f2fe;
+
+  /* Elevation & Radii */
+  --shadow-card: 0 1px 2px 0 rgb(14 42 59 / 0.05);
+  --shadow-popover: 0 8px 24px -4px rgb(14 42 59 / 0.12);
+  --radius-sm: 8px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+}
+
+@theme inline {
+  --color-brand-700: var(--brand-700);
+  --color-brand-600: var(--brand-600);
+  --color-brand-500: var(--brand-500);
+  --color-brand-400: var(--brand-400);
+  --color-brand-100: var(--brand-100);
+  --color-brand-50: var(--brand-50);
+
+  --color-accent-700: var(--accent-700);
+  --color-accent-600: var(--accent-600);
+  --color-accent-500: var(--accent-500);
+  --color-accent-100: var(--accent-100);
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+
+  --font-sans: var(--font-ibm-plex-arabic), Tahoma, system-ui, sans-serif;
+
+  --shadow-card: var(--shadow-card);
+  --shadow-popover: var(--shadow-popover);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-pill: var(--radius-pill);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-600);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.heatmap-insufficient {
+  background-color: var(--surface-subtle);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--surface-subtle),
+    var(--surface-subtle) 6px,
+    var(--border) 6px,
+    var(--border) 7px
+  );
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

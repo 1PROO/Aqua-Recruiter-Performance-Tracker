@@ -4,7 +4,7 @@ import type { Database } from "@/types/database.types";
 
 const PUBLIC_ROUTES = ["/login"] as const;
 
-function isValidSupabaseConfig(
+export function isValidSupabaseConfig(
   url: string | undefined,
   anonKey: string | undefined,
 ): url is string {
@@ -29,6 +29,17 @@ function isValidSupabaseConfig(
   } catch {
     return false;
   }
+}
+
+/**
+ * Returns true when public Supabase environment variables are configured
+ * (and not build-time placeholder values).
+ */
+export function isSupabaseConfigured(): boolean {
+  return isValidSupabaseConfig(
+    process.env.NEXT_PUBLIC_SUPABASE_URL,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+  );
 }
 
 function isPublicRoute(pathname: string): boolean {

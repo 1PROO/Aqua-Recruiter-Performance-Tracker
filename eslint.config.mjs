@@ -16,6 +16,7 @@ const eslintConfig = defineConfig([
     ".agents/**",
     "node_modules/**",
     "supabase/**",
+    ".worktrees/**",
     "playwright-report/**",
     "test-results/**",
   ]),

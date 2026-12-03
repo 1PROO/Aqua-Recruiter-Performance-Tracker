@@ -25,3 +25,6 @@ supabase/.branches
 # os / editor
 .DS_Store
 .vercel
+
+# local swarm worktrees
+/.worktrees/

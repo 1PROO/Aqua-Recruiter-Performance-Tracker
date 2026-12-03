@@ -7,7 +7,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     passWithNoTests: true,
-    exclude: ["node_modules/**", "e2e/**", ".next/**"],
+    exclude: ["node_modules/**", "e2e/**", ".next/**", ".worktrees/**"],
   },
   resolve: {
     alias: {

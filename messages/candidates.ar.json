@@ -1,0 +1,38 @@
+{
+  "candidates": {
+    "quickAdd": {
+      "triggerButton": "إضافة مرشح",
+      "title": "إضافة مرشح سريع",
+      "description": "سجّل بيانات المرشح الأساسية خلال ثوانٍ.",
+      "phoneLabel": "رقم الموبايل",
+      "phonePlaceholder": "01012345678",
+      "requestLabel": "طلب التوظيف",
+      "requestPlaceholder": "اختر طلب التوظيف المفتوح",
+      "sourceLabel": "مصدر المرشح",
+      "sourcePlaceholder": "اختر مصدر المرشح",
+      "fullNameLabel": "الاسم بالكامل (اختياري)",
+      "fullNamePlaceholder": "مثال: محمد أحمد علي",
+      "fullNameHint": "يمكنك إضافته لاحقاً أثناء المكالمة",
+      "submit": "تسجيل المرشح",
+      "submitting": "جاري التسجيل...",
+      "successToast": "تم تسجيل المرشح بنجاح",
+      "viewOwnCandidate": "فتح ملف المرشح",
+      "noOpenRequests": "لا توجد طلبات توظيف مفتوحة حالياً.",
+      "noActiveSources": "لا توجد مصادر نشطة متاحة حالياً."
+    },
+    "errors": {
+      "phoneRequired": "يرجى إدخال رقم الموبايل",
+      "phoneInvalid": "رقم الموبايل المصري غير صحيح",
+      "requestRequired": "يرجى اختيار طلب التوظيف",
+      "sourceRequired": "يرجى اختيار مصدر المرشح",
+      "fullNameTooLong": "الاسم بالكامل يجب ألا يتجاوز 120 حرفاً",
+      "duplicateClaimed": "هذا الرقم مسجل بالفعل لدى أخصائي توظيف آخر ضمن فترة الحماية النشطة.",
+      "duplicateOwn": "هذا المرشح مسجل لديك بالفعل على نفس طلب التوظيف.",
+      "requestNotOpen": "طلب التوظيف المحدد لم يعد مفتوحاً، اختر طلباً آخر.",
+      "sourceInactive": "المصدر المحدد غير نشط حالياً، اختر مصدراً آخر.",
+      "unauthorized": "ليست لديك صلاحية لتسجيل المرشحين.",
+      "serviceUnavailable": "الخدمة غير متاحة حالياً، تحقق من الاتصال.",
+      "unexpected": "تعذر تسجيل المرشح، يرجى المحاولة مرة أخرى."
+    }
+  }
+}

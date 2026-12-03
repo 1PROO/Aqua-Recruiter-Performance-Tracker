@@ -1,0 +1,38 @@
+{
+  "candidates": {
+    "quickAdd": {
+      "triggerButton": "Add Candidate",
+      "title": "Quick-Add Candidate",
+      "description": "Register a candidate's core details in seconds.",
+      "phoneLabel": "Mobile Number",
+      "phonePlaceholder": "01012345678",
+      "requestLabel": "Hiring Request",
+      "requestPlaceholder": "Select an open hiring request",
+      "sourceLabel": "Candidate Source",
+      "sourcePlaceholder": "Select candidate source",
+      "fullNameLabel": "Full Name (optional)",
+      "fullNamePlaceholder": "e.g. Mohamed Ahmed Ali",
+      "fullNameHint": "You can add this later during the call",
+      "submit": "Register Candidate",
+      "submitting": "Registering...",
+      "successToast": "Candidate registered successfully",
+      "viewOwnCandidate": "Open candidate profile",
+      "noOpenRequests": "There are no open hiring requests right now.",
+      "noActiveSources": "There are no active sources available right now."
+    },
+    "errors": {
+      "phoneRequired": "Please enter a mobile number",
+      "phoneInvalid": "Invalid Egyptian mobile number",
+      "requestRequired": "Please select a hiring request",
+      "sourceRequired": "Please select a candidate source",
+      "fullNameTooLong": "Full name must be 120 characters or fewer",
+      "duplicateClaimed": "This number is already registered by another recruiter within the active claim window.",
+      "duplicateOwn": "You already have an active candidate with this number on the same hiring request.",
+      "requestNotOpen": "The selected hiring request is no longer open. Please choose another.",
+      "sourceInactive": "The selected source is inactive. Please choose another.",
+      "unauthorized": "You do not have permission to register candidates.",
+      "serviceUnavailable": "Service is currently unavailable. Please check your connection.",
+      "unexpected": "Could not register candidate. Please try again."
+    }
+  }
+}

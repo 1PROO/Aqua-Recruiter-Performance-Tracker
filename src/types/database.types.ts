@@ -615,6 +615,27 @@ export type Database = {
         Args: Record<string, never>;
         Returns: boolean;
       };
+      register_candidate: {
+        Args: {
+          p_full_name?: string | null;
+          p_phone_e164: string;
+          p_phone_raw: string;
+          p_request_id: string;
+          p_source_id: string;
+        };
+        Returns: Json;
+      };
+      transition_candidate: {
+        Args: {
+          p_candidate_id: string;
+          p_metadata?: Json;
+          p_note?: string | null;
+          p_occurred_at?: string;
+          p_paper_ref?: string | null;
+          p_to_stage: Database["public"]["Enums"]["candidate_stage"];
+        };
+        Returns: Json;
+      };
     };
     Enums: {
       call_outcome:

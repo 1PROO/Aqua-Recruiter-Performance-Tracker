@@ -366,15 +366,15 @@
     "semantic_hash": ""
   },
   "messages/admin.ar.json": {
-    "mtime": 1796322800.794048,
-    "seen": 1796336918.5438695,
-    "ast_hash": "fcb22df3afa13982baf34d49e686f0eb",
+    "mtime": 1796337647.970178,
+    "seen": 1796337950.5209963,
+    "ast_hash": "89d58df4a63fa9a8699497fefbb400bd",
     "semantic_hash": ""
   },
   "messages/admin.en.json": {
-    "mtime": 1796322800.794048,
-    "seen": 1796336918.543873,
-    "ast_hash": "df16615a9c4adf99898d0b51fa2e2b7b",
+    "mtime": 1796337647.9711778,
+    "seen": 1796337950.5210032,
+    "ast_hash": "e469eb730ec4b3472feddc6a0a668775",
     "semantic_hash": ""
   },
   "messages/auth.ar.json": {
@@ -390,15 +390,15 @@
     "semantic_hash": ""
   },
   "messages/candidates.ar.json": {
-    "mtime": 1796323470.307887,
-    "seen": 1796336918.5438836,
-    "ast_hash": "b4aa98c1ccd97462f77174c74e5f5645",
+    "mtime": 1796337836.2061913,
+    "seen": 1796337950.521017,
+    "ast_hash": "ac33d1e57cda7b1c1ff0f82c1d08e162",
     "semantic_hash": ""
   },
   "messages/candidates.en.json": {
-    "mtime": 1796323470.308887,
-    "seen": 1796336918.543887,
-    "ast_hash": "fea72e33f6c0c4ffa2c23292d9ea3991",
+    "mtime": 1796337836.2061913,
+    "seen": 1796337950.5210226,
+    "ast_hash": "f55bdba724b54e973f603d782943fcbc",
     "semantic_hash": ""
   },
   "messages/common.ar.json": {
@@ -1434,9 +1434,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1796313632.0,
-    "seen": 1796336918.5445135,
-    "ast_hash": "9d5517097fe9fca1f03f5b4780341046",
+    "mtime": 1796336954.2776937,
+    "seen": 1796337950.5218294,
+    "ast_hash": "5f50e92af1583ebd5b4f11cc551996b3",
     "semantic_hash": ""
   },
   "DESIGN_SYSTEM.md": {
@@ -1485,6 +1485,120 @@
     "mtime": 1796316428.8620236,
     "seen": 1796336918.5445426,
     "ast_hash": "06cadc015d9ed81ec6deebb853691105",
+    "semantic_hash": ""
+  },
+  "src/app/(app)/admin/pending/actions.ts": {
+    "mtime": 1796337647.9711778,
+    "seen": 1796337950.5210762,
+    "ast_hash": "e28bbab3c1f657181a0fc8ef58051033",
+    "semantic_hash": ""
+  },
+  "src/app/(app)/admin/pending/loading.tsx": {
+    "mtime": 1796337647.9721563,
+    "seen": 1796337950.5210814,
+    "ast_hash": "3f757b8878c5657431c4eaffab44d143",
+    "semantic_hash": ""
+  },
+  "src/app/(app)/admin/pending/page.tsx": {
+    "mtime": 1796337647.9721563,
+    "seen": 1796337950.521086,
+    "ast_hash": "9ebd27282188a5192dc75c311a208a50",
+    "semantic_hash": ""
+  },
+  "src/app/(app)/home/loading.tsx": {
+    "mtime": 1796337836.2061913,
+    "seen": 1796337950.5211408,
+    "ast_hash": "26e5ddf09211a3576e379567a4bf4be0",
+    "semantic_hash": ""
+  },
+  "src/app/(app)/home/page.tsx": {
+    "mtime": 1796337836.2071795,
+    "seen": 1796337950.5211456,
+    "ast_hash": "401f3b511b55e63d0189642da1f2f289",
+    "semantic_hash": ""
+  },
+  "src/app/(app)/requests/[id]/loading.tsx": {
+    "mtime": 1796337836.2073886,
+    "seen": 1796337950.5211549,
+    "ast_hash": "f934e460ceadcec0aceb757175e09772",
+    "semantic_hash": ""
+  },
+  "src/app/(app)/requests/[id]/page.tsx": {
+    "mtime": 1796337836.2075438,
+    "seen": 1796337950.5211596,
+    "ast_hash": "2f5d76e2f3451be6aa1c33cf2be2d2d9",
+    "semantic_hash": ""
+  },
+  "src/app/(app)/requests/loading.tsx": {
+    "mtime": 1796337836.2075438,
+    "seen": 1796337950.5211647,
+    "ast_hash": "e902e5e10195c802f80b0f187a1afc90",
+    "semantic_hash": ""
+  },
+  "src/app/(app)/requests/page.tsx": {
+    "mtime": 1796337836.2075438,
+    "seen": 1796337950.5211694,
+    "ast_hash": "4bac67dd698c02994acb61c8e173903b",
+    "semantic_hash": ""
+  },
+  "src/components/features/admin/pending/pending-queue-view.test.tsx": {
+    "mtime": 1796337647.9721563,
+    "seen": 1796337950.5212064,
+    "ast_hash": "d8e7e884ad3bf784cb3530fec1c3b350",
+    "semantic_hash": ""
+  },
+  "src/components/features/admin/pending/pending-queue-view.tsx": {
+    "mtime": 1796337647.972632,
+    "seen": 1796337950.5212114,
+    "ast_hash": "ea37acd00586e7f3fe35f189c17ba364",
+    "semantic_hash": ""
+  },
+  "src/components/features/admin/pending/pending-schemas.test.ts": {
+    "mtime": 1796337647.972632,
+    "seen": 1796337950.521216,
+    "ast_hash": "74307474bd8e9b42e13ddd1791be8979",
+    "semantic_hash": ""
+  },
+  "src/components/features/admin/pending/pending-schemas.ts": {
+    "mtime": 1796337647.972632,
+    "seen": 1796337950.5212207,
+    "ast_hash": "41a6ad624d2829bd3789d6910f0d5ecc",
+    "semantic_hash": ""
+  },
+  "src/components/features/candidates/home-requests-helpers.ts": {
+    "mtime": 1796337836.2075438,
+    "seen": 1796337950.5213084,
+    "ast_hash": "929b40b638f0857f056f3d61bdefe163",
+    "semantic_hash": ""
+  },
+  "src/components/features/candidates/open-requests-view.test.tsx": {
+    "mtime": 1796337836.2075438,
+    "seen": 1796337950.5213299,
+    "ast_hash": "3d51c006f000cca23c31997c01f65fc7",
+    "semantic_hash": ""
+  },
+  "src/components/features/candidates/open-requests-view.tsx": {
+    "mtime": 1796337836.2075438,
+    "seen": 1796337950.5213344,
+    "ast_hash": "7d1ccaf66c231c06a38a3bccbbb71e39",
+    "semantic_hash": ""
+  },
+  "src/components/features/candidates/recruiter-home-view.test.tsx": {
+    "mtime": 1796337836.2075438,
+    "seen": 1796337950.5213473,
+    "ast_hash": "a649e52711a54ef311407fa2eb1dff3d",
+    "semantic_hash": ""
+  },
+  "src/components/features/candidates/recruiter-home-view.tsx": {
+    "mtime": 1796337836.2081914,
+    "seen": 1796337950.521352,
+    "ast_hash": "489fe28770e967b3f66afeb532c7b8df",
+    "semantic_hash": ""
+  },
+  "src/components/features/candidates/request-detail-view.tsx": {
+    "mtime": 1796337836.2081914,
+    "seen": 1796337950.5213568,
+    "ast_hash": "47d67e858da109a440324d8db12a21d6",
     "semantic_hash": ""
   },
   "pnpm-lock.yaml": {

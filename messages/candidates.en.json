@@ -272,6 +272,7 @@
         "candidatesCount": "{count} candidates",
         "emptyCandidatesTitle": "No candidates on this request yet",
         "emptyCandidatesDescription": "Register the first candidate for this hiring request.",
+        "candidatesLoadError": "Could not load candidates for this request. Please try again.",
         "unnamed": "Unnamed",
         "viewCandidate": "Open profile",
         "columns": {

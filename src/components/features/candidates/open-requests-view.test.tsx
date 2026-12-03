@@ -291,4 +291,28 @@ describe("RequestDetailView", () => {
       screen.getByRole("button", { name: candidatesAr.candidates.quickAdd.triggerButton }),
     ).toBeTruthy();
   });
+
+  it("renders an accessible alert banner with Retry button when loadError is true", () => {
+    mockRefresh.mockReset();
+
+    renderWithIntl(
+      <RequestDetailView
+        request={REQUESTS[1]!}
+        candidates={[]}
+        quickAddRequests={QUICK_ADD_REQUESTS}
+        quickAddSources={QUICK_ADD_SOURCES}
+        canMutate={true}
+        canViewPhones={true}
+        showOwner={false}
+        loadError={true}
+      />,
+    );
+
+    const alert = screen.getByRole("alert");
+    expect(alert.textContent).toContain(candidatesAr.candidates.requests.detail.candidatesLoadError);
+
+    const retryBtn = screen.getByRole("button", { name: uiAr.ui.retry });
+    fireEvent.click(retryBtn);
+    expect(mockRefresh).toHaveBeenCalledTimes(1);
+  });
 });

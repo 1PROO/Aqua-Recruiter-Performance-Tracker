@@ -121,6 +121,10 @@ export default async function RequestDetailPage({
     allowMutate ? fetchQuickAddOptions() : Promise.resolve({ requests: [], sources: [] }),
   ]);
 
+  if (requestResult.error) {
+    throw new Error("Failed to load hiring request");
+  }
+
   const rawRequest = requestResult.data as unknown as RawRequestDetailRow | null;
   if (!rawRequest) {
     notFound();
@@ -185,6 +189,7 @@ export default async function RequestDetailPage({
       canMutate={allowMutate}
       canViewPhones={allowPhones}
       showOwner={showOwner}
+      loadError={Boolean(candidatesResult.error)}
     />
   );
 }

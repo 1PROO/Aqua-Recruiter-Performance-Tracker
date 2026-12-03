@@ -272,6 +272,7 @@
         "candidatesCount": "{count} مرشح",
         "emptyCandidatesTitle": "لا يوجد مرشحون على هذا الطلب بعد",
         "emptyCandidatesDescription": "ابدأ بتسجيل أول مرشح مناسب لهذا الطلب.",
+        "candidatesLoadError": "تعذر تحميل قائمة المرشحين لهذا الطلب، يرجى المحاولة مرة أخرى.",
         "unnamed": "بدون اسم",
         "viewCandidate": "فتح الملف",
         "columns": {

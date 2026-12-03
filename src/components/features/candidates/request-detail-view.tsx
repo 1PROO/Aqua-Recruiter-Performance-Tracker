@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  AlertCircle,
   ArrowLeft,
   Building2,
   Calendar,
@@ -11,6 +12,7 @@ import {
   FileText,
   Layers,
   Phone,
+  RefreshCw,
   Users,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -21,6 +23,7 @@ import type {
 import { QuickAddCandidateButton } from "@/components/features/candidates/quick-add-candidate-drawer";
 import {
   Badge,
+  Button,
   Card,
   CardContent,
   CardHeader,
@@ -45,6 +48,7 @@ export interface RequestDetailViewProps {
   canMutate: boolean;
   canViewPhones: boolean;
   showOwner: boolean;
+  loadError?: boolean;
 }
 
 function getPriorityBadgeVariant(
@@ -86,8 +90,10 @@ export function RequestDetailView({
   canMutate,
   canViewPhones,
   showOwner,
+  loadError = false,
 }: RequestDetailViewProps) {
   const t = useTranslations("candidates.requests");
+  const tUi = useTranslations("ui");
   const locale = useLocale();
   const router = useRouter();
   const isArabic = locale === "ar";
@@ -239,7 +245,24 @@ export function RequestDetailView({
         </CardHeader>
 
         <CardContent>
-          {candidates.length === 0 ? (
+          {loadError ? (
+            <div
+              role="alert"
+              className="border-danger/30 bg-danger-bg text-danger flex flex-col items-center gap-3 rounded-lg border px-4 py-6 text-center"
+            >
+              <AlertCircle className="h-7 w-7 shrink-0" aria-hidden="true" />
+              <p className="text-sm font-medium">{t("detail.candidatesLoadError")}</p>
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={() => router.refresh()}
+                className="min-h-11"
+              >
+                <RefreshCw className="h-4 w-4" aria-hidden="true" />
+                <span>{tUi("retry")}</span>
+              </Button>
+            </div>
+          ) : candidates.length === 0 ? (
             <EmptyState
               icon={Users}
               title={t("detail.emptyCandidatesTitle")}

@@ -295,6 +295,120 @@
         "serviceUnavailable": "خدمة سجل المراجعة غير متاحة حالياً",
         "fetchFailed": "تعذر جلب سجلات المراجعة"
       }
+    },
+    "pending": {
+      "title": "قائمة الانتظار والتأكيدات",
+      "subtitle": "متابعة المرشحين المنتظرين لقرار المدير أو توقيع العقد أو التدريب وبدء العمل واستحقاق متابعة 30 يوماً.",
+      "stats": {
+        "awaitingManager": "قرار المدير",
+        "awaitingContract": "توقيع العقد",
+        "awaitingTrainingWork": "التدريب وبدء العمل",
+        "retentionDue": "استحقاق 30 يوم"
+      },
+      "tabs": {
+        "tablistLabel": "مجموعات قائمة الانتظار",
+        "awaiting_manager": "بانتظار قرار المدير",
+        "awaiting_contract": "بانتظار العقد",
+        "awaiting_training_work": "التدريب / بدء العمل",
+        "retention_due": "استحقاق 30 يوم"
+      },
+      "filters": {
+        "searchLabel": "بحث في القائمة الحالية",
+        "searchPlaceholder": "ابحث باسم المرشح أو الوظيفة أو القسم أو أخصائي التوظيف...",
+        "clear": "مسح البحث",
+        "showingCount": "عرض {shown} من {total}"
+      },
+      "bulk": {
+        "selectAll": "تحديد الكل ({count})",
+        "selectItem": "تحديد {name}",
+        "selectedCount": "تم تحديد {count}",
+        "clearSelection": "إلغاء التحديد",
+        "mixedNote": "الإجراءات المتوافقة مع جميع العناصر المحددة:"
+      },
+      "card": {
+        "unnamedCandidate": "مرشح بدون اسم",
+        "viewProfile": "ملف المرشح",
+        "recruiterOwner": "المسؤول: {name}",
+        "unknownOwner": "غير محدد",
+        "waitingDays": "في الانتظار {days} يوم",
+        "waitingToday": "اليوم (0 يوم)",
+        "overdueDays": "متأخر {days} يوم",
+        "dueToday": "مستحق اليوم (0 يوم)",
+        "sentToManagerAt": "تاريخ الإرسال للمدير: {date}",
+        "acceptedAt": "تاريخ القبول: {date}",
+        "contractSignedAt": "تاريخ توقيع العقد: {date}",
+        "trainingAttendedAt": "تاريخ حضور التدريب: {date}",
+        "workStartedAt": "تاريخ بدء العمل: {date}",
+        "retentionDueAt": "موعد متابعة 30 يوم: {date}"
+      },
+      "actions": {
+        "manager_accepted": "تأكيد قبول المدير",
+        "manager_rejected": "تأكيد رفض المدير",
+        "contract_signed": "تأكيد توقيع العقد",
+        "did_not_start": "لم يبدأ العمل",
+        "training_attended": "تأكيد حضور التدريب",
+        "training_not_attended": "لم يحضر التدريب",
+        "work_started": "تأكيد بدء العمل",
+        "retained_30d": "تأكيد الاستمرار 30 يوم",
+        "left_before_30d": "ترك قبل 30 يوم"
+      },
+      "drawer": {
+        "singleTitle": "{action}",
+        "bulkTitle": "تأكيد جماعي: {action}",
+        "singleDescription": "{name} — {job} ({department})",
+        "bulkDescription": "سيتم تطبيق الإجراء على {count} مرشحين دفعة واحدة.",
+        "selectedListLabel": "المرشحون المحددون:",
+        "occurredAtLabel": "تاريخ الحدث الفعلي (توقيت القاهرة)",
+        "occurredAtHelper": "يُستخدم هذا التاريخ في حساب المدد الزمنية ومؤشرات الأداء بتوقيت القاهرة.",
+        "paperRefLabel": "المرجع الورقي (اختياري)",
+        "paperRefManagerLabel": "رقم ورقة قرار المدير / المرجع (موصى به)",
+        "paperRefPlaceholder": "مثال: ورقة #104 أو رقم النموذج",
+        "paperRefManagerHelper": "أدخل رقم أو مرجع ورقة المدير لتوثيق القرار وسهولة المراجعة.",
+        "noteLabel": "ملاحظات (اختياري)",
+        "notePlaceholder": "تفاصيل إضافية حول القرار أو سبب الرفض أو عدم البدء...",
+        "submitSingle": "تأكيد وحفظ",
+        "submitBulk": "تأكيد ({count})",
+        "submitting": "جاري الحفظ..."
+      },
+      "empty": {
+        "awaiting_manager_title": "لا يوجد مرشحون بانتظار قرار المدير",
+        "awaiting_manager_description": "عندما يرسل أخصائيو التوظيف مرشحين لمدير القسم سيظهرون هنا.",
+        "awaiting_contract_title": "لا يوجد مرشحون بانتظار توقيع العقد",
+        "awaiting_contract_description": "المرشحون المقبولون الذين لم يتم تأكيد عقودهم سيظهرون هنا.",
+        "awaiting_training_work_title": "لا يوجد مرشحون بانتظار التدريب أو بدء العمل",
+        "awaiting_training_work_description": "من وقّعوا العقد أو حضروا التدريب ولم يبدءوا العمل بعد سيظهرون هنا.",
+        "retention_due_title": "لا توجد حالات متابعة 30 يوم مستحقة الآن",
+        "retention_due_description": "سيظهر هنا الموظفون الذين أتموا 30 يوماً من بدء العمل لتأكيد استمرارهم.",
+        "filteredTitle": "لا توجد نتائج مطابقة للبحث",
+        "filteredDescription": "جرّب تعديل كلمات البحث أو مسح التصفية."
+      },
+      "loadError": {
+        "title": "تعذر تحميل قائمة الانتظار",
+        "description": "تحقق من الاتصال وحاول مرة أخرى.",
+        "retry": "إعادة المحاولة"
+      },
+      "validation": {
+        "summaryTitle": "يرجى مراجعة الحقول التالية:",
+        "candidateIdInvalid": "معرّف المرشح غير صالح",
+        "candidateIdsInvalid": "يرجى اختيار مرشح واحد على الأقل",
+        "toStageInvalid": "المرحلة المطلوبة غير صالحة",
+        "occurredAtInvalid": "يرجى إدخال تاريخ حدث صحيح",
+        "paperRefTooLong": "المرجع الورقي يجب ألا يتجاوز 100 حرف",
+        "noteTooLong": "الملاحظات يجب ألا تتجاوز 1000 حرف"
+      },
+      "toasts": {
+        "confirmedSingle": "تم تأكيد \"{action}\" للمرشح {name}",
+        "confirmedBulk": "تم تأكيد \"{action}\" لعدد {count} مرشحين",
+        "partialBulk": "تم تأكيد {confirmed} مرشحين، وتعذر تأكيد {failed} لوجود تحديث مسبق"
+      },
+      "errors": {
+        "unauthorized": "غير مصرح لك تنفيذ هذا الإجراء",
+        "serviceUnavailable": "خدمة التأكيدات غير متاحة حالياً",
+        "candidateNotFound": "المرشح غير موجود أو لم يعد متاحاً",
+        "staleTransition": "تم تحديث مرحلة هذا المرشح مسبقاً، يرجى تحديث الصفحة",
+        "confirmFailed": "تعذر حفظ التأكيد، يرجى المحاولة مرة أخرى",
+        "bulkFailed": "تعذر تنفيذ التأكيد الجماعي للمرشحين المحددين"
+      }
     }
   }
 }

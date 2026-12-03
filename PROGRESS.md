@@ -1,7 +1,7 @@
 # PROGRESS.md — Living state (edited by the orchestrator only)
 
 ## Current phase
-Phase 1 — MVP (`0-01`..`A-05`, `B-01`..`B-02`, `F-01`..`F-02`, `C-02`, `D-01` done; Wave 5 `D-02` & `C-03` in progress)
+Phase 1 — MVP (`D-02` & `C-03` done, `83/83` tests passing; Wave 6 `D-05` & `C-04` in progress)
 
 ## Decisions log
 - 2026-12-03: Internal tool for Aqua Technology International; single company, not multi-tenant.

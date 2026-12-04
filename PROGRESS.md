@@ -1,7 +1,7 @@
 # PROGRESS.md — Living state (edited by the orchestrator only)
 
 ## Current phase
-Phase 2 — Scoring, Profiles & Leaderboard COMPLETE (released as `v0.2.0`; `35` test files, `225/225` Vitest tests + all 3 SQL suites passing; starting Phase 3)
+Phase 3 — Analytics & Polish (`E-05` `/admin/analytics` funnel & time-in-stage done and merged on `develop`; paused cleanly at `18%` Gemini quota before `E-06`/`E-07`/`D-08` so remaining Phase 3 starts cleanly after quota reset at `2026-12-04T02:31:41Z`)
 
 ## Decisions log
 - 2026-12-03: Internal tool for Aqua Technology International; single company, not multi-tenant.
@@ -55,4 +55,6 @@ Attendance entry for recruiter-track, 14-day claim window, behavior rating caden
 (none)
 
 ## Notes for next session
-Phase 3 — Analytics, Heatmap, Recommendations, CSV Export & Final Polish (`E-05` -> `E-06`, `E-07`, `D-08` -> `E-08` -> `F-04` -> `3-99` `v1.0.0`).
+Resume Phase 3 from `develop` (`E-05` done):
+1. Run `D-08` (CSV export, Lane D) and `E-06`+`E-07` (Source analysis + Heatmap inside `/admin/analytics`, Lane E) in parallel via ephemeral `aqua_worker` subagents (`Model: "flash"`) in `.worktrees/wt-D-08` and `.worktrees/wt-E-06`.
+2. Then run `E-08` (Recruiter recommendation on hiring requests), `F-04` (Final polish & accessibility audit), and `3-99` (`v1.0.0`).

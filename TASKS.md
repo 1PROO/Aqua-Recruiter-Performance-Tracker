@@ -56,7 +56,7 @@ Parallel rule: run at most 3 tasks at once, from different lanes, with no depend
 
 | ID | Lane | Task | Depends | Status |
 |---|---|---|---|---|
-| E-05 | E | Admin analytics: funnel by recruiter, by family, by period; time-in-stage | E-01 | todo |
+| E-05 | E | Admin analytics: funnel by recruiter, by family, by period; time-in-stage | E-01 | done |
 | E-06 | E | Source/platform analysis (volume, show rate, retention per source) | E-05 | todo |
 | E-07 | E | Heatmap recruiters × families with n and insufficient-data state | E-05, F-03 | todo |
 | E-08 | E | Recommendation: suggested recruiters for a hiring request (strength + workload) | E-07 | todo |

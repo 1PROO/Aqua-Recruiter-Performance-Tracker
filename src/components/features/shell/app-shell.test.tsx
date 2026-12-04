@@ -54,30 +54,40 @@ function renderShell(role: "admin" | "viewer" | "recruiter") {
 }
 
 describe("AppShell", () => {
-  it("renders recruiter navigation in Arabic and highlights active route", () => {
+  it("renders recruiter navigation in Arabic, highlights active route, and hides viewer badge", () => {
     renderShell("recruiter");
     expect(screen.getByText("أحمد علي")).toBeTruthy();
     expect(screen.getByText("أخصائي توظيف")).toBeTruthy();
     expect(screen.getAllByRole("link", { name: "الرئيسية" }).length).toBeGreaterThan(0);
     expect(screen.getAllByRole("link", { name: "المرشحون" }).length).toBeGreaterThan(0);
     expect(screen.queryByRole("link", { name: "قائمة الانتظار" })).toBeNull();
+    expect(screen.queryByText(commonAr.common.viewerReadOnlyBadge)).toBeNull();
   });
 
-  it("renders viewer read-only navigation without candidates or admin mutation routes", () => {
+  it("renders viewer read-only navigation, includes candidates, shows read-only badge, and excludes admin mutation routes", () => {
     renderShell("viewer");
     expect(screen.getByText("المالك (عرض فقط)")).toBeTruthy();
+    expect(screen.getByText(commonAr.common.viewerReadOnlyBadge)).toBeTruthy();
     expect(screen.getAllByRole("link", { name: "لوحة الصدارة" }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: "المرشحون" }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: "طلبات التوظيف" }).length).toBeGreaterThan(0);
     expect(screen.getAllByRole("link", { name: "التحليلات" }).length).toBeGreaterThan(0);
-    expect(screen.queryByRole("link", { name: "المرشحون" })).toBeNull();
+    expect(screen.getAllByRole("link", { name: "ملفي" }).length).toBeGreaterThan(0);
+    expect(screen.queryByRole("link", { name: "الرئيسية" })).toBeNull();
     expect(screen.queryByRole("link", { name: "قائمة الانتظار" })).toBeNull();
     expect(screen.queryByRole("link", { name: "الإعدادات" })).toBeNull();
+
+    const mobileNav = screen.getByRole("navigation", { name: "التنقل الرئيسي" });
+    const mobileTabLinks = mobileNav.querySelectorAll("a");
+    expect(mobileTabLinks.length).toBe(5);
   });
 
-  it("renders admin navigation in sidebar and limits mobile bottom nav to 5 tabs", () => {
+  it("renders admin navigation in sidebar, hides viewer badge, and limits mobile bottom nav to 5 tabs", () => {
     renderShell("admin");
     expect(screen.getByText("مدير النظام")).toBeTruthy();
     expect(screen.getAllByRole("link", { name: "قائمة الانتظار" }).length).toBeGreaterThan(0);
     expect(screen.getAllByRole("link", { name: "الإعدادات" }).length).toBeGreaterThan(0);
+    expect(screen.queryByText(commonAr.common.viewerReadOnlyBadge)).toBeNull();
 
     const mobileNav = screen.getByRole("navigation", { name: "التنقل الرئيسي" });
     const mobileTabLinks = mobileNav.querySelectorAll("a");

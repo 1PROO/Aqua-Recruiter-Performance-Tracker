@@ -29,6 +29,7 @@
       "viewer": "Owner (Read-only)",
       "recruiter": "Recruiter"
     },
+    "viewerReadOnlyBadge": "Read-only · No phone numbers",
     "nav": {
       "home": "Home",
       "candidates": "Candidates",

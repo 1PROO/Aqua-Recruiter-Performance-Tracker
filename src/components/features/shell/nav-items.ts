@@ -149,6 +149,13 @@ export function getNavItemsForRole(role: UserRole, userId: string): NavItem[] {
           primaryMobile: true,
         },
         {
+          id: "candidates",
+          href: "/candidates",
+          labelKey: "candidates",
+          icon: "users",
+          primaryMobile: true,
+        },
+        {
           id: "admin-analytics",
           href: "/admin/analytics",
           labelKey: "adminAnalytics",

@@ -305,6 +305,28 @@
       "errorTitle": "Unable to load analytics",
       "errorDescription": "A temporary issue prevented loading analytics data. Please try again.",
       "retry": "Retry"
+    },
+    "recommendations": {
+      "title": "Recommended Recruiters",
+      "titleWithFamily": "Recommended Recruiters · {family}",
+      "subtitle": "Ranked by job-family strength, sample size, and active pipeline workload",
+      "scoreLabel": "Recommendation Score",
+      "scoreOf100": "{score} / 100",
+      "familyScoreLabel": "Family score: {score}",
+      "overallScoreLabel": "Overall score: {score}",
+      "sampleCount": "n={count}",
+      "insufficientSample": "Insufficient data · n={count}",
+      "workloadLabel": "Active workload: {count}",
+      "rankLabel": "Rank #{rank}",
+      "viewProfile": "View {name}'s profile",
+      "reasons": {
+        "strong_specialist": "Strong family specialist",
+        "balanced_fit": "Balanced fit",
+        "low_workload_fallback": "Low-workload fallback"
+      },
+      "emptyTitle": "No recruiter recommendations yet",
+      "emptyDescription": "Suggested recruiters will appear once active recruiter accounts or funnel activity are available.",
+      "emptyAction": "Manage recruiters"
     }
   }
 }

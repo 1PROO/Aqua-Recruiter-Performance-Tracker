@@ -305,6 +305,28 @@
       "errorTitle": "تعذر تحميل تحليلات الإدارة",
       "errorDescription": "حدث خطأ مؤقت أثناء تحميل بيانات التحليلات، يرجى المحاولة مرة أخرى.",
       "retry": "إعادة المحاولة"
+    },
+    "recommendations": {
+      "title": "أخصائيو التوظيف المقترحون",
+      "titleWithFamily": "أخصائيو التوظيف المقترحون · {family}",
+      "subtitle": "مرتبون حسب قوة الأداء في المجال الوظيفي وحجم العينة وعبء العمل الحالي",
+      "scoreLabel": "درجة الترشيح",
+      "scoreOf100": "{score} / 100",
+      "familyScoreLabel": "تقييم المجال: {score}",
+      "overallScoreLabel": "التقييم العام: {score}",
+      "sampleCount": "n={count}",
+      "insufficientSample": "بيانات غير كافية · n={count}",
+      "workloadLabel": "مرشحون نشطون: {count}",
+      "rankLabel": "الترتيب #{rank}",
+      "viewProfile": "عرض ملف {name}",
+      "reasons": {
+        "strong_specialist": "متخصص قوي في المجال",
+        "balanced_fit": "ملاءمة متوازنة",
+        "low_workload_fallback": "متاح بعبء عمل منخفض"
+      },
+      "emptyTitle": "لا توجد ترشيحات متاحة حالياً",
+      "emptyDescription": "سيظهر ترتيب أخصائيي التوظيف المقترحين عند توفر بيانات نشاط أو حسابات توظيف نشطة.",
+      "emptyAction": "إدارة فريق التوظيف"
     }
   }
 }

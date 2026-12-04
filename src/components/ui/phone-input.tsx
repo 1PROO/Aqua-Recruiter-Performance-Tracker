@@ -136,10 +136,10 @@ export function PhoneInput({
         dir="ltr"
         className={cn(
           "bg-surface shadow-card flex min-h-11 w-full min-w-0 items-stretch rounded-md border transition-colors duration-150",
-          "border-border-strong focus-within:border-brand-600 focus-within:outline-brand-600 focus-within:outline-2 focus-within:outline-offset-0",
+          "border-border-strong focus-within:border-brand-600 focus-within:ring-2 focus-within:ring-brand-600/20",
           "hover:border-brand-500",
           disabled && "bg-surface-subtle cursor-not-allowed opacity-60",
-          error && "border-danger focus-within:border-danger focus-within:outline-danger",
+          error && "border-danger focus-within:border-danger focus-within:ring-danger/20",
         )}
       >
         <span
@@ -166,7 +166,7 @@ export function PhoneInput({
           data-slot="phone-input"
           className={cn(
             "text-text min-h-11 w-full min-w-0 rounded-e-md bg-transparent px-3 py-2 text-start text-sm tabular-nums",
-            "placeholder:text-text-muted focus:outline-none disabled:cursor-not-allowed",
+            "placeholder:text-text-muted focus-visible:outline-none disabled:cursor-not-allowed",
             className,
           )}
           {...props}

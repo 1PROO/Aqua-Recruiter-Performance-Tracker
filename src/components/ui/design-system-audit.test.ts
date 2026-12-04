@@ -186,9 +186,11 @@ describe("Design system, RTL, privacy & i18n codebase audit", () => {
     expect(mismatches).toEqual([]);
   });
 
-  it("enforces overflow-x: clip and prefers-reduced-motion in globals.css", () => {
+  it("enforces overflow-x: clip, dark theme tokens, and prefers-reduced-motion in globals.css", () => {
     const globalsCss = fs.readFileSync(path.join(REPO_ROOT, "src/app/globals.css"), "utf8");
     expect(globalsCss).toContain("overflow-x: clip;");
+    expect(globalsCss).toContain(':root[data-theme="dark"]');
+    expect(globalsCss).toContain("color-scheme: dark;");
     expect(globalsCss).toContain("prefers-reduced-motion: reduce");
     expect(globalsCss).toContain("cubic-bezier(0.2, 0, 0, 1)");
   });

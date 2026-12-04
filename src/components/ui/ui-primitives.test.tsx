@@ -137,6 +137,9 @@ describe("UI primitives batch 1", () => {
 
       const input = screen.getByLabelText("رمز الدخول") as HTMLInputElement;
       expect(input.type).toBe("password");
+      expect(input.getAttribute("inputmode")).toBe("numeric");
+      expect(input.getAttribute("pattern")).toBe("[0-9]*");
+      expect(input.maxLength).toBe(6);
 
       fireEvent.paste(input, {
         clipboardData: {
@@ -150,6 +153,30 @@ describe("UI primitives batch 1", () => {
       fireEvent.click(toggleBtn);
       expect(input.type).toBe("text");
       expect(screen.getByRole("button", { name: arMessages.ui.hidePin })).toBeTruthy();
+    });
+
+    it("supports alphanumeric passwords and Arabic-Indic digit normalization when allowAlphanumeric is true", () => {
+      const handleChange = vi.fn();
+      renderWithIntl(
+        <PinInput label="كلمة المرور" allowAlphanumeric onChange={handleChange} />,
+      );
+
+      const input = screen.getByLabelText("كلمة المرور") as HTMLInputElement;
+      expect(input.getAttribute("inputmode")).toBe("text");
+      expect(input.hasAttribute("pattern")).toBe(false);
+      expect(input.maxLength).toBe(72);
+
+      fireEvent.change(input, { target: { value: "Admin@12345" } });
+      expect(input.value).toBe("Admin@12345");
+      expect(handleChange).toHaveBeenLastCalledWith("Admin@12345");
+
+      fireEvent.paste(input, {
+        clipboardData: {
+          getData: () => "Admin@١٢٣٤٥",
+        },
+      });
+      expect(input.value).toBe("Admin@12345");
+      expect(handleChange).toHaveBeenLastCalledWith("Admin@12345");
     });
   });
 

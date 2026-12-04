@@ -13,12 +13,12 @@
     "search": "Search",
     "filter": "Filter",
     "clearFilters": "Clear filters",
-    "insufficientData": "Insufficient data",
+    "insufficientData": "Not enough data yet",
     "phoneCountryCode": "+20",
     "phoneCountryLabel": "Egypt (+20)",
     "phoneHint": "Enter an Egyptian mobile number like 01012345678",
     "phoneInvalid": "Invalid mobile number",
-    "pinHint": "Enter your 6-digit PIN",
+    "pinHint": "Enter your password or 6+ digit PIN",
     "showPin": "Show PIN",
     "hidePin": "Hide PIN",
     "selectPlaceholder": "Select...",
@@ -69,7 +69,7 @@
       },
       "rank": {
         "you": "You",
-        "provisional": "Provisional",
+        "provisional": "Early score",
         "scoreUnit": "pts"
       },
       "funnel": {

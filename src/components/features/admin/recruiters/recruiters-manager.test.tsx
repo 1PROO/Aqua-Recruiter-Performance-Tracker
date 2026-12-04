@@ -14,6 +14,7 @@ vi.mock("next/navigation", () => ({
 
 vi.mock("@/app/(app)/admin/recruiters/actions", () => ({
   createUserAccountAction: vi.fn(),
+  updateUserAccountAction: vi.fn(),
   toggleUserActiveAction: vi.fn(),
   resetUserPinAction: vi.fn(),
 }));
@@ -58,11 +59,16 @@ const sampleProfiles: AdminUserProfile[] = [
   },
 ];
 
-function renderManager(profiles: AdminUserProfile[] = sampleProfiles, loadError = false) {
+function renderManager(
+  profiles: AdminUserProfile[] = sampleProfiles,
+  loadError = false,
+  isDeveloper = false,
+) {
   return render(
     <NextIntlClientProvider locale="ar" messages={messages}>
       <RecruitersManager
         currentUserId="11111111-1111-4111-8111-111111111111"
+        isDeveloper={isDeveloper}
         initialProfiles={profiles}
         loadError={loadError}
       />
@@ -107,8 +113,12 @@ describe("RecruitersManager", () => {
     expect(screen.getAllByText("طارق حسن").length).toBeGreaterThan(0);
   });
 
-  it("opens Create Account drawer and Reset PIN drawer", () => {
+  it("opens Create Account drawer and Reset Password drawer, enforcing admin vs developer hierarchy", () => {
     renderManager();
+
+    // Admin sees Reset/Edit only for recruiter & viewer (2 profiles x 2 responsive views = 4 buttons)
+    const resetButtonsAsAdmin = screen.getAllByRole("button", { name: "تغيير كلمة المرور" });
+    expect(resetButtonsAsAdmin).toHaveLength(4);
 
     fireEvent.click(screen.getByRole("button", { name: "إضافة مستخدم" }));
     expect(screen.getByRole("heading", { name: "إنشاء حساب جديد" })).toBeTruthy();
@@ -118,9 +128,15 @@ describe("RecruitersManager", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "إلغاء" }));
 
-    const resetButtons = screen.getAllByRole("button", { name: "إعادة تعيين الرمز" });
-    fireEvent.click(resetButtons[1]!);
-    expect(screen.getByRole("heading", { name: "إعادة تعيين الرمز السري" })).toBeTruthy();
+    fireEvent.click(resetButtonsAsAdmin[0]!);
+    expect(screen.getByRole("heading", { name: "إعادة تعيين كلمة المرور" })).toBeTruthy();
+
+    cleanup();
+
+    // Developer can manage all profiles including admin
+    renderManager(sampleProfiles, false, true);
+    const resetButtonsAsDev = screen.getAllByRole("button", { name: "تغيير كلمة المرور" });
+    expect(resetButtonsAsDev).toHaveLength(6);
   });
 
   it("renders empty state when there are no users and error alert when loadError is true", () => {

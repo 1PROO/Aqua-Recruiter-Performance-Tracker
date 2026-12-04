@@ -6,6 +6,7 @@ import {
   confirmPendingSchema,
   getActionsForItem,
   getCompatibleBulkActions,
+  getPendingTabForStage,
   getTodayCairoDateString,
   groupPendingCandidates,
   isTransitionCompatible,
@@ -118,22 +119,30 @@ describe("admin pending schemas and helpers", () => {
     expect(isTransitionCompatible("training_attended", "did_not_start", false)).toBe(true);
 
     expect(
-      getActionsForItem("awaiting_training_work", "contract_signed").map((a) => a.key),
+      getActionsForItem("awaiting_training", "contract_signed").map((a) => a.key),
     ).toEqual(["training_attended", "training_not_attended", "work_started"]);
 
     expect(
-      getActionsForItem("awaiting_training_work", "training_attended").map((a) => a.key),
+      getActionsForItem("awaiting_work_start", "training_attended").map((a) => a.key),
     ).toEqual(["work_started", "did_not_start"]);
 
-    // Mixed selection in awaiting_training_work only allows work_started
-    const mixedBulk = getCompatibleBulkActions("awaiting_training_work", [
+    expect(getPendingTabForStage("accepted")).toBe("awaiting_contract");
+    expect(getPendingTabForStage("contract_signed")).toBe("awaiting_training");
+    expect(getPendingTabForStage("training_attended")).toBe("awaiting_work_start");
+    expect(getPendingTabForStage("working")).toBeNull();
+
+    const bulkTraining = getCompatibleBulkActions("awaiting_training", [
       { stage: "contract_signed" },
-      { stage: "training_attended" },
+      { stage: "contract_signed" },
     ]);
-    expect(mixedBulk.map((a) => a.key)).toEqual(["work_started"]);
+    expect(bulkTraining.map((a) => a.key)).toEqual([
+      "training_attended",
+      "training_not_attended",
+      "work_started",
+    ]);
   });
 
-  it("groups candidates into the 4 pending tabs and filters retention_due by due timestamp", () => {
+  it("groups candidates into the 5 pending tabs and filters retention_due by due timestamp", () => {
     const now = new Date("2026-12-04T10:00:00Z");
     const rows: RawPendingCandidateRow[] = [
       {
@@ -167,6 +176,19 @@ describe("admin pending schemas and helpers", () => {
         full_name: "محمود حسن",
         stage: "contract_signed",
         stage_changed_at: "2026-12-01T10:00:00Z",
+        created_at: "2026-11-28T10:00:00Z",
+        request_id: "r1",
+        owner_id: "u1",
+        jobTitleAr: "فني صيانة",
+        jobTitleEn: "Technician",
+        department: "الصيانة",
+        ownerName: "سارة",
+      },
+      {
+        id: "c3b",
+        full_name: "حسام فتحي",
+        stage: "training_attended",
+        stage_changed_at: "2026-12-02T10:00:00Z",
         created_at: "2026-11-28T10:00:00Z",
         request_id: "r1",
         owner_id: "u1",
@@ -217,6 +239,18 @@ describe("admin pending schemas and helpers", () => {
         },
       ],
       [
+        "c3b",
+        {
+          candidate_id: "c3b",
+          contract_signed_at: "2026-11-30T10:00:00Z",
+          training_status: "attended",
+          training_at: "2026-12-02T10:00:00Z",
+          work_started_at: null,
+          retention_due_at: null,
+          retention_status: "pending",
+        },
+      ],
+      [
         "c4",
         {
           candidate_id: "c4",
@@ -245,7 +279,8 @@ describe("admin pending schemas and helpers", () => {
     const grouped = groupPendingCandidates(rows, employments, now);
     expect(grouped.awaiting_manager.map((i) => i.id)).toEqual(["c1"]);
     expect(grouped.awaiting_contract.map((i) => i.id)).toEqual(["c2"]);
-    expect(grouped.awaiting_training_work.map((i) => i.id)).toEqual(["c3"]);
+    expect(grouped.awaiting_training.map((i) => i.id)).toEqual(["c3"]);
+    expect(grouped.awaiting_work_start.map((i) => i.id)).toEqual(["c3b"]);
     expect(grouped.retention_due.map((i) => i.id)).toEqual(["c4"]);
     expect(grouped.retention_due[0]?.waitingDays).toBe(3);
   });

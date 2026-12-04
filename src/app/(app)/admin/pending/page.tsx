@@ -6,12 +6,22 @@ import {
   type RawPendingEmploymentRow,
 } from "@/components/features/admin/pending/pending-schemas";
 import { PendingQueueView } from "@/components/features/admin/pending/pending-queue-view";
-import { canAccessAdmin, getHomeRouteForRole } from "@/lib/permissions";
 import { isSupabaseConfigured } from "@/lib/supabase/middleware";
 import { createClient } from "@/lib/supabase/server";
 import type { CandidateStage } from "@/lib/theme/theme";
 
 export const dynamic = "force-dynamic";
+
+function resolveNonAdminRedirect(role: string): string {
+  switch (role) {
+    case "viewer":
+      return "/leaderboard";
+    case "recruiter":
+      return "/home";
+    default:
+      return "/login";
+  }
+}
 
 type JobJoin = { title_ar: string; title_en: string } | null;
 type RequestJoin = { department: string } | null;
@@ -61,8 +71,8 @@ export default async function AdminPendingPage() {
     redirect("/login");
   }
 
-  if (!canAccessAdmin(profile.role)) {
-    redirect(getHomeRouteForRole(profile?.role));
+  if (profile.role !== "admin" && profile.role !== "developer") {
+    redirect(resolveNonAdminRedirect(profile.role));
   }
 
   const { data: candidateData, error: candidatesError } = await supabase

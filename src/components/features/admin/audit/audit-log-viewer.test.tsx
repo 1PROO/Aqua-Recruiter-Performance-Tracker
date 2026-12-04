@@ -62,11 +62,26 @@ const sampleEntries: AuditLogEntry[] = [
     action: "user.reset_pin",
     entity: "profiles",
     entity_id: "22222222-3333-4444-8555-666666666666",
-    actor_id: null,
-    actor: null,
+    actor_id: "33333333-3333-4333-8333-333333333333",
+    actor: {
+      display_name: "عمر المطور",
+      username: "omar.dev",
+      role: "developer",
+    },
     before: null,
     after: { username: "sara", pin_reset: true },
     created_at: "2026-12-03T10:00:00Z",
+  },
+  {
+    id: "audit-3",
+    action: "user.update",
+    entity: "profiles",
+    entity_id: "44444444-4444-4444-8444-444444444444",
+    actor_id: null,
+    actor: null,
+    before: null,
+    after: { username: "sara", role: "recruiter" },
+    created_at: "2026-12-03T09:00:00Z",
   },
 ];
 
@@ -93,6 +108,7 @@ describe("AuditLogViewer", () => {
 
     expect(screen.getByRole("heading", { name: "سجل المراجعة" })).toBeTruthy();
     expect(screen.getAllByText("فتح طلب توظيف").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("مطوّر النظام").length).toBeGreaterThan(0);
     expect(screen.getAllByText("النظام").length).toBeGreaterThan(0);
 
     const detailButtons = screen.getAllByRole("button", { name: "عرض التفاصيل" });

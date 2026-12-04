@@ -7,6 +7,7 @@ import commonAr from "../../../../../messages/common.ar.json";
 import uiAr from "../../../../../messages/ui.ar.json";
 import {
   createJobFamilyAction,
+  saveOperationalTargetsAction,
   saveTargetsRulesAction,
   saveWeightsAction,
   toggleJobActiveAction,
@@ -38,6 +39,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 vi.mock("@/app/(app)/admin/settings/actions", () => ({
+  saveOperationalTargetsAction: vi.fn(),
   saveWeightsAction: vi.fn(),
   saveTargetsRulesAction: vi.fn(),
   createJobFamilyAction: vi.fn(),
@@ -128,16 +130,66 @@ function renderSettings(
 }
 
 describe("SettingsManager", () => {
-  it("renders 4 tabs and validates live bulk/single weight sums before saving", async () => {
+  it("shows 3 operational tabs and /preferences link for admin while hiding formula weights & advanced thresholds", async () => {
+    vi.mocked(saveOperationalTargetsAction).mockResolvedValue({
+      ok: true,
+      monthly_leads: 75,
+      monthly_calls: 180,
+      claim_window_days: 14,
+    });
+
+    renderSettings({ isDeveloper: false });
+
+    expect(screen.getByRole("heading", { name: "إعدادات النظام والأداء" })).toBeTruthy();
+    expect(screen.getByText("المظهر واللغة")).toBeTruthy();
+    expect(screen.getByRole("link", { name: /فتح التفضيلات/ }).getAttribute("href")).toBe(
+      "/preferences",
+    );
+
+    // Only 3 tabs visible to admin
+    expect(screen.getAllByRole("tab")).toHaveLength(3);
+    expect(screen.queryByRole("tab", { name: "أوزان ومعادلة التقييم" })).toBeNull();
+    expect(screen.queryByLabelText(/أقل عدد مرشحين للتقييم/)).toBeNull();
+    expect(screen.queryByLabelText(/فترة متابعة الاستبقاء/)).toBeNull();
+
+    const leadsInput = screen.getByLabelText(/هدف المرشحين الشهري/) as HTMLInputElement;
+    fireEvent.change(leadsInput, { target: { value: "٧٥" } });
+    expect(leadsInput.value).toBe("75");
+
+    fireEvent.click(screen.getByRole("button", { name: "حفظ الإعدادات" }));
+
+    await waitFor(() => {
+      expect(saveOperationalTargetsAction).toHaveBeenCalledWith({
+        monthly_leads: 75,
+        monthly_calls: 180,
+        claim_window_days: 14,
+      });
+    });
+  });
+
+  it("renders 4th developer tab with live weight sums and advanced rules", async () => {
     vi.mocked(saveWeightsAction).mockResolvedValue({
       ok: true,
       bulk: DEFAULT_SYSTEM_SETTINGS.score_weights_bulk,
       single: DEFAULT_SYSTEM_SETTINGS.score_weights_single,
     });
+    vi.mocked(saveTargetsRulesAction).mockResolvedValue({
+      ok: true,
+      score_targets: {
+        monthly_leads: 60,
+        monthly_calls: 180,
+        speed_days_single: 14,
+      },
+      min_sample: 5,
+      claim_window_days: 14,
+      retention_days: 30,
+      leaderboard_mode: "full",
+    });
 
-    renderSettings();
+    renderSettings({ isDeveloper: true });
+    expect(screen.getAllByRole("tab")).toHaveLength(4);
+    activateTab("أوزان ومعادلة التقييم");
 
-    expect(screen.getByRole("heading", { name: "إعدادات النظام والأداء" })).toBeTruthy();
     expect(screen.getByTestId("bulk-weights-total").textContent).toContain("100%");
     expect(screen.getByTestId("single-weights-total").textContent).toContain("100%");
 
@@ -163,37 +215,17 @@ describe("SettingsManager", () => {
         single: DEFAULT_SYSTEM_SETTINGS.score_weights_single,
       });
     });
-  });
 
-  it("saves targets and rules on Tab 2 with normalized Arabic-Indic digits", async () => {
-    vi.mocked(saveTargetsRulesAction).mockResolvedValue({
-      ok: true,
-      score_targets: {
-        monthly_leads: 75,
-        monthly_calls: 180,
-        speed_days_single: 21,
-      },
-      min_sample: 5,
-      claim_window_days: 14,
-      retention_days: 30,
-      leaderboard_mode: "full",
-    });
-
-    renderSettings();
-    activateTab("الأهداف والقواعد");
-
-    const leadsInput = screen.getByLabelText(/هدف المرشحين الشهري/) as HTMLInputElement;
-    fireEvent.change(leadsInput, { target: { value: "٧٥" } });
-    expect(leadsInput.value).toBe("75");
-
-    fireEvent.click(screen.getByRole("button", { name: "حفظ الأهداف والقواعد" }));
+    const speedInput = screen.getByLabelText(/الهدف الزمني للتعيين الفردي/) as HTMLInputElement;
+    fireEvent.change(speedInput, { target: { value: "١٤" } });
+    fireEvent.click(screen.getByRole("button", { name: "حفظ قواعد الاحتساب" }));
 
     await waitFor(() => {
       expect(saveTargetsRulesAction).toHaveBeenCalledWith({
         score_targets: {
-          monthly_leads: 75,
+          monthly_leads: 60,
           monthly_calls: 180,
-          speed_days_single: 21,
+          speed_days_single: 14,
         },
         min_sample: 5,
         claim_window_days: 14,

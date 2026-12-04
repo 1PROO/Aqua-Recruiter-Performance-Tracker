@@ -7,7 +7,8 @@ import type { Enums } from "@/types/database.types";
 export const PENDING_QUEUE_TABS = [
   "awaiting_manager",
   "awaiting_contract",
-  "awaiting_training_work",
+  "awaiting_training",
+  "awaiting_work_start",
   "retention_due",
 ] as const;
 
@@ -332,6 +333,22 @@ export function isTransitionCompatible(
   }
 }
 
+/** Returns the downstream pending queue tab for a candidate stage, or `null` if it leaves the queue. */
+export function getPendingTabForStage(stage: CandidateStage): PendingQueueTab | null {
+  switch (stage) {
+    case "sent_to_manager":
+      return "awaiting_manager";
+    case "accepted":
+      return "awaiting_contract";
+    case "contract_signed":
+      return "awaiting_training";
+    case "training_attended":
+      return "awaiting_work_start";
+    default:
+      return null;
+  }
+}
+
 /** Returns ordered item confirmation actions for a queue tab and candidate stage. */
 export function getActionsForItem(
   tab: PendingQueueTab,
@@ -346,18 +363,18 @@ export function getActionsForItem(
       return stage === "accepted"
         ? [PENDING_ACTION_DEFINITIONS.contract_signed, PENDING_ACTION_DEFINITIONS.did_not_start]
         : [];
-    case "awaiting_training_work":
-      if (stage === "contract_signed") {
-        return [
-          PENDING_ACTION_DEFINITIONS.training_attended,
-          PENDING_ACTION_DEFINITIONS.training_not_attended,
-          PENDING_ACTION_DEFINITIONS.work_started,
-        ];
-      }
-      if (stage === "training_attended") {
-        return [PENDING_ACTION_DEFINITIONS.work_started, PENDING_ACTION_DEFINITIONS.did_not_start];
-      }
-      return [];
+    case "awaiting_training":
+      return stage === "contract_signed"
+        ? [
+            PENDING_ACTION_DEFINITIONS.training_attended,
+            PENDING_ACTION_DEFINITIONS.training_not_attended,
+            PENDING_ACTION_DEFINITIONS.work_started,
+          ]
+        : [];
+    case "awaiting_work_start":
+      return stage === "training_attended"
+        ? [PENDING_ACTION_DEFINITIONS.work_started, PENDING_ACTION_DEFINITIONS.did_not_start]
+        : [];
     case "retention_due":
       return stage === "working"
         ? [PENDING_ACTION_DEFINITIONS.retained_30d, PENDING_ACTION_DEFINITIONS.left_before_30d]
@@ -395,7 +412,7 @@ export function getCompatibleBulkActions(
   return common;
 }
 
-/** Groups raw safe candidate rows + employments into the 4 Admin Pending Queue buckets. */
+/** Groups raw safe candidate rows + employments into the 5 Admin Pending Queue buckets. */
 export function groupPendingCandidates(
   rows: ReadonlyArray<RawPendingCandidateRow>,
   employmentsByCandidateId: ReadonlyMap<string, RawPendingEmploymentRow>,
@@ -404,7 +421,8 @@ export function groupPendingCandidates(
   const grouped: GroupedPendingQueue = {
     awaiting_manager: [],
     awaiting_contract: [],
-    awaiting_training_work: [],
+    awaiting_training: [],
+    awaiting_work_start: [],
     retention_due: [],
   };
 
@@ -455,13 +473,28 @@ export function groupPendingCandidates(
         waitingDays: computeCairoDaysElapsed(row.stage_changed_at, now),
         employment,
       });
-    } else if (row.stage === "contract_signed" || row.stage === "training_attended") {
-      const refIso =
-        row.stage === "training_attended"
-          ? (employment?.trainingAt ?? row.stage_changed_at)
-          : (employment?.contractSignedAt ?? row.stage_changed_at);
+    } else if (row.stage === "contract_signed") {
+      const refIso = employment?.contractSignedAt ?? row.stage_changed_at;
 
-      grouped.awaiting_training_work.push({
+      grouped.awaiting_training.push({
+        id: row.id,
+        fullName: row.full_name,
+        stage: row.stage,
+        stageChangedAt: row.stage_changed_at,
+        createdAt: row.created_at,
+        requestId: row.request_id,
+        jobTitleAr: row.jobTitleAr,
+        jobTitleEn: row.jobTitleEn,
+        department: row.department,
+        ownerId: row.owner_id,
+        ownerName: row.ownerName,
+        waitingDays: computeCairoDaysElapsed(refIso, now),
+        employment,
+      });
+    } else if (row.stage === "training_attended") {
+      const refIso = employment?.trainingAt ?? row.stage_changed_at;
+
+      grouped.awaiting_work_start.push({
         id: row.id,
         fullName: row.full_name,
         stage: row.stage,

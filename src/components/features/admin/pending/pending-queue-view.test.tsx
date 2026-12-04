@@ -69,7 +69,7 @@ const sampleQueue: GroupedPendingQueue = {
       employment: null,
     },
   ],
-  awaiting_training_work: [
+  awaiting_training: [
     {
       id: "33333333-3333-4333-8333-333333333333",
       fullName: "محمود عادل",
@@ -92,6 +92,8 @@ const sampleQueue: GroupedPendingQueue = {
         retentionStatus: "pending",
       },
     },
+  ],
+  awaiting_work_start: [
     {
       id: "44444444-4444-4444-8444-444444444444",
       fullName: "يوسف حسن",
@@ -154,7 +156,7 @@ function renderQueue(queue: GroupedPendingQueue = sampleQueue, loadError = false
 }
 
 describe("PendingQueueView", () => {
-  it("renders 4 grouped tabs, candidate details without phones, and switches tabs", () => {
+  it("renders 5 grouped tabs, candidate details without phones, and switches tabs", () => {
     renderQueue();
 
     expect(screen.getByRole("heading", { name: "قائمة الانتظار والتأكيدات" })).toBeTruthy();
@@ -167,13 +169,21 @@ describe("PendingQueueView", () => {
     fireEvent.click(screen.getByRole("tab", { name: /بانتظار العقد/ }));
     expect(screen.getByText("مرشح بدون اسم")).toBeTruthy();
 
+    // Switch to awaiting_training tab
+    fireEvent.click(screen.getByRole("tab", { name: /بانتظار التدريب/ }));
+    expect(screen.getByText("محمود عادل")).toBeTruthy();
+
+    // Switch to awaiting_work_start tab
+    fireEvent.click(screen.getByRole("tab", { name: /بدء العمل/ }));
+    expect(screen.getByText("يوسف حسن")).toBeTruthy();
+
     // Switch to retention_due tab
     fireEvent.click(screen.getByRole("tab", { name: /استحقاق 30 يوم/ }));
     expect(screen.getByText("مصطفى نبيل")).toBeTruthy();
     expect(screen.getByText("متأخر 3 يوم")).toBeTruthy();
   });
 
-  it("opens single confirmation Drawer with paperRef and submits confirmPendingAction", async () => {
+  it("opens single confirmation Drawer, moves confirmed item to downstream tab, and refreshes", async () => {
     vi.mocked(confirmPendingAction).mockResolvedValue({
       ok: true,
       candidateId: "11111111-1111-4111-8111-111111111111",
@@ -208,61 +218,62 @@ describe("PendingQueueView", () => {
       });
     });
 
+    // Removed from awaiting_manager tab
     await waitFor(() => {
       expect(screen.queryByText("أحمد سمير")).toBeNull();
     });
+    expect(mockRefresh).toHaveBeenCalled();
+
+    // Immediately available in awaiting_contract tab with updated stage
+    fireEvent.click(screen.getByRole("tab", { name: /بانتظار العقد/ }));
+    expect(screen.getByText("أحمد سمير")).toBeTruthy();
   });
 
-  it("supports multi-select and bulk confirmation with compatible actions in mixed training/work tab", async () => {
+  it("supports multi-select and bulk confirmation in awaiting_training tab and moves to awaiting_work_start", async () => {
     vi.mocked(bulkConfirmPendingAction).mockResolvedValue({
       ok: true,
-      confirmedIds: [
-        "33333333-3333-4333-8333-333333333333",
-        "44444444-4444-4444-8444-444444444444",
-      ],
+      confirmedIds: ["33333333-3333-4333-8333-333333333333"],
       failedIds: [],
-      toStage: "working",
+      toStage: "training_attended",
     });
 
     renderQueue();
 
-    fireEvent.click(screen.getByRole("tab", { name: /التدريب \/ بدء العمل/ }));
+    fireEvent.click(screen.getByRole("tab", { name: /بانتظار التدريب/ }));
 
-    // Select all (mix of contract_signed + training_attended)
-    fireEvent.click(screen.getByLabelText("تحديد الكل (2)"));
+    fireEvent.click(screen.getByLabelText("تحديد الكل (1)"));
+    expect(screen.getByText("تم تحديد 1")).toBeTruthy();
 
-    expect(screen.getByText("تم تحديد 2")).toBeTruthy();
-    expect(screen.getByText("الإجراءات المتوافقة مع جميع العناصر المحددة:")).toBeTruthy();
+    const bulkRegion = screen.getByRole("region", { name: "تم تحديد 1" });
+    const bulkTrainingButton = bulkRegion.querySelector("button");
+    expect(bulkTrainingButton?.textContent).toContain("تأكيد حضور التدريب");
+    fireEvent.click(bulkTrainingButton!);
 
-    // Only work_started is compatible across both stages in the bulk region
-    const bulkRegion = screen.getByRole("region", { name: "تم تحديد 2" });
-    const bulkWorkButton = bulkRegion.querySelector("button");
-    expect(bulkWorkButton?.textContent).toContain("تأكيد بدء العمل");
-    fireEvent.click(bulkWorkButton!);
-
-    expect(screen.getByRole("heading", { name: "تأكيد جماعي: تأكيد بدء العمل" })).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "تأكيد (2)" }));
+    expect(screen.getByRole("heading", { name: "تأكيد جماعي: تأكيد حضور التدريب" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "تأكيد (1)" }));
 
     await waitFor(() => {
       expect(bulkConfirmPendingAction).toHaveBeenCalledWith({
-        candidateIds: [
-          "33333333-3333-4333-8333-333333333333",
-          "44444444-4444-4444-8444-444444444444",
-        ],
-        toStage: "working",
+        candidateIds: ["33333333-3333-4333-8333-333333333333"],
+        toStage: "training_attended",
         occurredAt: "2026-12-04",
         paperRef: undefined,
         note: undefined,
         trainingNotAttended: false,
       });
     });
+
+    // Immediately moved to awaiting_work_start tab
+    fireEvent.click(screen.getByRole("tab", { name: /بدء العمل/ }));
+    expect(screen.getByText("محمود عادل")).toBeTruthy();
   });
 
   it("renders empty state and load error alert", () => {
     const emptyQueue: GroupedPendingQueue = {
       awaiting_manager: [],
       awaiting_contract: [],
-      awaiting_training_work: [],
+      awaiting_training: [],
+      awaiting_work_start: [],
       retention_due: [],
     };
 

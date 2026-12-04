@@ -13,7 +13,7 @@ import {
   RefreshCw,
   RotateCcw,
   Search,
-  Sparkles,
+  UserCheck,
   Users,
   X,
   XCircle,
@@ -739,7 +739,7 @@ export function RequestsManager({
                     >
                       <div
                         className={cn(
-                          "h-full rounded-full transition-all duration-150",
+                          "h-full rounded-full transition-[width] duration-150",
                           progress.isComplete ? "bg-accent-500" : "bg-brand-600",
                         )}
                         style={{ width: `${progress.percent}%` }}
@@ -791,7 +791,7 @@ export function RequestsManager({
                         className="border-border bg-surface-subtle/40 hover:bg-surface-subtle text-text w-full justify-between border px-3 text-xs font-medium"
                       >
                         <span className="inline-flex min-w-0 items-center gap-1.5 truncate">
-                          <Sparkles className="text-brand-600 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          <UserCheck className="text-brand-600 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           <span className="truncate">
                             {isRecommendationsExpanded
                               ? t("recommendations.hideCardTrigger")

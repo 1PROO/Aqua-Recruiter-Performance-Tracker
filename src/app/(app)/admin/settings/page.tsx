@@ -7,11 +7,21 @@ import {
   type SourceCatalogItem,
 } from "@/components/features/admin/settings/settings-schemas";
 import { SettingsManager } from "@/components/features/admin/settings/settings-manager";
-import { canAccessAdmin, getHomeRouteForRole } from "@/lib/permissions";
 import { isSupabaseConfigured } from "@/lib/supabase/middleware";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
+
+function resolveNonAdminRedirect(role: string): string {
+  switch (role) {
+    case "viewer":
+      return "/leaderboard";
+    case "recruiter":
+      return "/home";
+    default:
+      return "/login";
+  }
+}
 
 export default async function AdminSettingsPage() {
   if (!isSupabaseConfigured()) {
@@ -37,9 +47,11 @@ export default async function AdminSettingsPage() {
     redirect("/login");
   }
 
-  if (!canAccessAdmin(profile.role)) {
-    redirect(getHomeRouteForRole(profile.role));
+  if (profile.role !== "admin" && profile.role !== "developer") {
+    redirect(resolveNonAdminRedirect(profile.role));
   }
+
+  const isDeveloper = profile.role === "developer";
 
   const [settingsResult, familiesResult, jobsResult, sourcesResult] = await Promise.all([
     supabase.from("settings").select("key, value"),
@@ -71,6 +83,7 @@ export default async function AdminSettingsPage() {
 
   return (
     <SettingsManager
+      isDeveloper={isDeveloper}
       initialSettings={initialSettings}
       initialFamilies={initialFamilies}
       initialJobs={initialJobs}

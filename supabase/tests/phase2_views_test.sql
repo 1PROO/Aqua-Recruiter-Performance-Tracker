@@ -326,6 +326,41 @@ begin
     raise exception 'FAIL: Recruiter A expected 4 rows (2 recruiters x 2 volume_types) in v_team_leaderboard, got %', v_count;
   end if;
 
+  -- Recruiter A cannot INSERT, UPDATE, or DELETE via v_call_logs_safe
+  v_blocked := false;
+  begin
+    insert into public.v_call_logs_safe (candidate_id, recruiter_id, outcome)
+    values (v_cand_a1, v_rec_a, 'no_answer');
+  exception
+    when insufficient_privilege then
+      v_blocked := true;
+  end;
+  if not v_blocked then
+    raise exception 'FAIL: Recruiter A inserted via v_call_logs_safe';
+  end if;
+
+  v_blocked := false;
+  begin
+    update public.v_call_logs_safe set outcome = 'busy' where candidate_id = v_cand_a1;
+  exception
+    when insufficient_privilege then
+      v_blocked := true;
+  end;
+  if not v_blocked then
+    raise exception 'FAIL: Recruiter A updated via v_call_logs_safe';
+  end if;
+
+  v_blocked := false;
+  begin
+    delete from public.v_call_logs_safe where candidate_id = v_cand_a1;
+  exception
+    when insufficient_privilege then
+      v_blocked := true;
+  end;
+  if not v_blocked then
+    raise exception 'FAIL: Recruiter A deleted via v_call_logs_safe';
+  end if;
+
   select count(*) into v_count
   from public.v_team_leaderboard
   where recruiter_id in (v_rec_inactive, v_admin_id, v_viewer_id);
@@ -390,6 +425,41 @@ begin
     and month_cairo = '2026-12-01'::date;
   if v_count <> 4 then
     raise exception 'FAIL: Viewer expected 4 rows in v_team_leaderboard, got %', v_count;
+  end if;
+
+  -- Viewer cannot INSERT, UPDATE, or DELETE via v_call_logs_safe
+  v_blocked := false;
+  begin
+    insert into public.v_call_logs_safe (candidate_id, recruiter_id, outcome)
+    values (v_cand_a1, v_rec_a, 'no_answer');
+  exception
+    when insufficient_privilege then
+      v_blocked := true;
+  end;
+  if not v_blocked then
+    raise exception 'FAIL: Viewer inserted via v_call_logs_safe';
+  end if;
+
+  v_blocked := false;
+  begin
+    update public.v_call_logs_safe set outcome = 'busy' where candidate_id = v_cand_a1;
+  exception
+    when insufficient_privilege then
+      v_blocked := true;
+  end;
+  if not v_blocked then
+    raise exception 'FAIL: Viewer updated via v_call_logs_safe';
+  end if;
+
+  v_blocked := false;
+  begin
+    delete from public.v_call_logs_safe where candidate_id = v_cand_a1;
+  exception
+    when insufficient_privilege then
+      v_blocked := true;
+  end;
+  if not v_blocked then
+    raise exception 'FAIL: Viewer deleted via v_call_logs_safe';
   end if;
 
   -- 6. Inactive authenticated user sees 0 rows everywhere

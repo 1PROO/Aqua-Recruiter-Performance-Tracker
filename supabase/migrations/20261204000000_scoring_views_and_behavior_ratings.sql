@@ -51,7 +51,8 @@ create policy behavior_ratings_admin_delete
   using ((select public.is_admin()));
 
 -- 2. Note-free safe call_logs view (mirrors v_candidates_safe for viewer analytics)
-create or replace view public.v_call_logs_safe as
+create or replace view public.v_call_logs_safe
+with (security_barrier = true) as
 select
   cl.id,
   cl.candidate_id,
@@ -72,7 +73,7 @@ where (select public.is_admin())
      )
    );
 
-revoke all on public.v_call_logs_safe from public, anon;
+revoke all on public.v_call_logs_safe from public, anon, authenticated;
 grant select on public.v_call_logs_safe to authenticated, service_role;
 
 -- 3. v_recruiter_funnel (security_invoker = true)
@@ -219,14 +220,14 @@ group by
   volume_type,
   period_date;
 
-revoke all on public.v_recruiter_funnel from public, anon;
+revoke all on public.v_recruiter_funnel from public, anon, authenticated;
 grant select on public.v_recruiter_funnel to authenticated, service_role;
 
 -- 4. v_team_leaderboard (aggregate-only, security_invoker = false owned by postgres)
 -- Active recruiters, admins, and viewers see team funnel totals; anon and inactive users see 0 rows.
 -- Exposes ZERO phone columns, ZERO candidate IDs/names/notes, and ZERO behavior scores.
 create or replace view public.v_team_leaderboard
-with (security_invoker = false) as
+with (security_invoker = false, security_barrier = true) as
 with raw_metrics as (
   select
     c.owner_id as recruiter_id,
@@ -371,5 +372,5 @@ where p.role = 'recruiter'::public.user_role
   and p.is_active = true
   and (select public.is_active_user());
 
-revoke all on public.v_team_leaderboard from public, anon;
+revoke all on public.v_team_leaderboard from public, anon, authenticated;
 grant select on public.v_team_leaderboard to authenticated, service_role;

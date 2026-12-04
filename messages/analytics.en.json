@@ -1,0 +1,160 @@
+{
+  "analytics": {
+    "badges": {
+      "sectionTitle": "Monthly Team Badges",
+      "sectionSubtitle": "Recognizing standout achievements for the selected period",
+      "emptyPeriod": "No badges unlocked for this period yet — every candidate step moves the team forward.",
+      "items": {
+        "top_scorer": {
+          "title": "Top Overall Score",
+          "metric": "{value} of {denominator}"
+        },
+        "top_interviews": {
+          "title": "Most Interviews Attended",
+          "metric": "{value} attended",
+          "metricWithTotal": "{value} of {denominator} attended"
+        },
+        "best_retention": {
+          "title": "Best 30-Day Retention",
+          "metric": "{value}% · of {denominator}"
+        },
+        "most_improved": {
+          "title": "Most Improved",
+          "metric": "+{value} pts"
+        },
+        "call_champion": {
+          "title": "Call Champion",
+          "metric": "{value} calls"
+        }
+      }
+    },
+    "leaderboard": {
+      "title": "Team Leaderboard",
+      "subtitle": "Overall performance rankings and key pipeline counts across the team",
+      "periodLabel": "Leaderboard period",
+      "periods": {
+        "this_month": "This Month",
+        "last_month": "Last Month",
+        "all_time": "All Time"
+      },
+      "summary": {
+        "teamCount": "Active Recruiters",
+        "teamCountSub": "Included in current ranking",
+        "totalRegistered": "Total Registered",
+        "totalInterviews": "Interviews Attended",
+        "totalContracts": "Contracts Signed",
+        "totalRetained": "Retained 30 Days"
+      },
+      "yourStandingTitle": "Your Current Standing",
+      "yourRankBadge": "Rank #{rank} of {total}",
+      "top3Notice": "Showing the top 3 positions and your own rank per admin settings ({shown} of {total}).",
+      "rankingTitle": "Team Rankings",
+      "rankingCount": "{count} recruiters",
+      "noScoreYet": "No score yet",
+      "provisionalLabel": "Provisional",
+      "youLabel": "You",
+      "scoreUnit": "pts",
+      "viewProfileLabel": "View {name}'s profile",
+      "counts": {
+        "registered": "{count} registered",
+        "interviews": "{count} interviews",
+        "contracts": "{count} contracts",
+        "retained": "{count} retained 30d"
+      },
+      "emptyTitle": "No leaderboard data for this period yet",
+      "emptyDescription": "Once candidates and calls are logged for this period, team standings will appear here.",
+      "errorTitle": "Unable to load team leaderboard",
+      "errorDescription": "A temporary issue prevented loading team standings. Please try again.",
+      "retry": "Retry"
+    },
+    "profile": {
+      "backToLeaderboard": "Leaderboard",
+      "periodLabel": "Performance period",
+      "periods": {
+        "this_month": "This Month",
+        "last_month": "Last Month",
+        "all_time": "All Time"
+      },
+      "roles": {
+        "admin": "Admin",
+        "viewer": "Owner (Read-only)",
+        "recruiter": "Recruiter"
+      },
+      "joinedAt": "Joined {date}",
+      "inactiveBadge": "Inactive",
+      "overallScore": "Overall Score",
+      "scoreOf100": "{score} / 100",
+      "scoreUnit": "pts",
+      "noScoreYet": "No score yet",
+      "provisionalBadge": "Provisional",
+      "sampleSize": "Sample size: {count} candidates",
+      "sampleInsufficientHint": "Provisional (below min sample {min} or pending maturation)",
+      "behaviorCard": {
+        "title": "Current Month Behavior Rating",
+        "scoreValue": "{score} / 100",
+        "ratedAt": "Rated on {date}",
+        "noNote": "No notes recorded"
+      },
+      "switcher": {
+        "nonRecruiterNotice": "This account is not a recruiter account. Select an active recruiter below to inspect their performance metrics.",
+        "title": "Recruiter Quick Switcher",
+        "subtitle": "Jump directly to any active recruiter's funnel and score breakdown",
+        "openProfile": "View Profile",
+        "emptyTitle": "No active recruiters found",
+        "emptyDescription": "Recruiter accounts can be added or activated from team management."
+      },
+      "kpis": {
+        "sectionLabel": "Key Performance Indicators",
+        "calls": "Calls",
+        "reachRate": "Reach rate",
+        "interviewsAttended": "Interviews Attended",
+        "showRate": "Show rate",
+        "contractsSigned": "Contracts Signed",
+        "contractRate": "Contract rate",
+        "retained30d": "Retained 30 Days",
+        "retentionRate": "Retention rate",
+        "retentionPending": "Pending 30d maturation",
+        "rateFormat": "{label}: {rate}% · {numerator} / {denominator}"
+      },
+      "funnel": {
+        "title": "Pipeline Funnel",
+        "emptyTitle": "No funnel data for this period yet",
+        "emptyDescription": "Pipeline conversion steps will appear once candidates and calls are logged for this period.",
+        "steps": {
+          "registered": "Registered",
+          "interview_scheduled": "Interview Scheduled",
+          "interview_attended": "Interview Attended",
+          "accepted": "Accepted",
+          "contract_signed": "Contract Signed",
+          "working": "Started Work",
+          "retained_30d": "Retained 30d"
+        }
+      },
+      "trend": {
+        "title": "6-Month Performance Trend",
+        "scoreSeries": "Overall Score",
+        "hiresSeries": "Contracts Signed",
+        "emptyTitle": "No historical trend data yet",
+        "emptyDescription": "The 6-month trajectory will appear once recruitment activity is recorded."
+      },
+      "families": {
+        "title": "Strongest Job Families",
+        "subtitle": "Score breakdown by job family for the selected period",
+        "insufficientData": "Insufficient data",
+        "sampleCount": "n={count}",
+        "scoreValue": "{score} / 100 · n={count}",
+        "emptyTitle": "No job family activity for this period",
+        "emptyDescription": "Job family strengths will appear once candidates are registered across roles."
+      },
+      "badges": {
+        "title": "Monthly Badges Earned",
+        "subtitle": "Monthly achievements earned across the recruiting team",
+        "emptyTitle": "No badges earned for this period yet",
+        "emptyDescription": "Keep driving interviews, calls, and 30-day retention to unlock monthly badges."
+      },
+      "errorTitle": "Unable to load recruiter profile",
+      "errorDescription": "A temporary issue prevented loading profile metrics. Please try again.",
+      "retry": "Retry"
+    }
+  }
+}

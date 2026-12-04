@@ -4,6 +4,7 @@
       "title": "Team & Accounts",
       "subtitle": "Create recruiter and viewer accounts, assign roles, and reset PINs.",
       "createButton": "Add user",
+      "behaviorButton": "Monthly Behavior",
       "stats": {
         "total": "Total accounts",
         "active": "Active accounts",
@@ -408,6 +409,302 @@
         "staleTransition": "Candidate stage was already updated. Please refresh.",
         "confirmFailed": "Could not save confirmation. Please try again.",
         "bulkFailed": "Could not complete bulk confirmation for selected candidates"
+      }
+    },
+    "settings": {
+      "title": "System Settings & Catalog",
+      "subtitle": "Configure scoring weights, monthly targets, duplicate/retention rules, and the jobs & sources catalog.",
+      "tabs": {
+        "tablistLabel": "Settings sections",
+        "weights": "Scoring Weights",
+        "targets": "Targets & Rules",
+        "catalog": "Families & Jobs",
+        "sources": "Sources"
+      },
+      "loadError": {
+        "title": "Could not load system settings",
+        "description": "Please check your connection and try again.",
+        "retry": "Retry"
+      },
+      "weights": {
+        "bulkTitle": "Bulk Jobs Weights",
+        "bulkDescription": "Applied to high-volume roles such as Maintenance Technician, Collector, and Telesales.",
+        "singleTitle": "Single Jobs Weights",
+        "singleDescription": "Applied to individual specialist and supervisory roles emphasizing screening quality and speed.",
+        "totalLabel": "Total: {total}%",
+        "sumValid": "Total equals 100%",
+        "sumInvalid": "Weights must sum to exactly 100%",
+        "helper": "Whole number from 0 to 100",
+        "bulkFields": {
+          "volume": "Leads & Calls Volume",
+          "show_rate": "Interview Show Rate",
+          "acceptance": "Acceptance Rate",
+          "contracts": "Contract Signing Rate",
+          "retention_30": "30-Day Retention",
+          "behavior": "Monthly Behavior Rating"
+        },
+        "singleFields": {
+          "screening_quality": "Screening Quality (Manager Approval)",
+          "show_rate": "Interview Show Rate",
+          "contracts": "Contract Signing Rate",
+          "retention_30": "30-Day Retention",
+          "speed": "Speed to Hire",
+          "behavior": "Monthly Behavior Rating"
+        },
+        "resetDefaults": "Reset Defaults",
+        "saveButton": "Save Weights",
+        "saving": "Saving..."
+      },
+      "targets": {
+        "targetsTitle": "Monthly Targets & Speed",
+        "targetsDescription": "Benchmark targets used to normalize each recruiter's monthly KPIs.",
+        "rulesTitle": "Scoring & Governance Rules",
+        "rulesDescription": "Configure minimum sample size, duplicate claim window, retention days, and leaderboard visibility.",
+        "monthlyLeadsLabel": "Monthly leads target",
+        "monthlyLeadsHelper": "Registered candidates per month for 100% score (1 or more)",
+        "monthlyCallsLabel": "Monthly calls target",
+        "monthlyCallsHelper": "Logged calls per month for 100% score (1 or more)",
+        "speedDaysSingleLabel": "Single-hire speed target (days)",
+        "speedDaysSingleHelper": "Target days from registration to work start (1 or more)",
+        "minSampleLabel": "Minimum sample size",
+        "minSampleHelper": "Minimum candidates per cell before displaying a score (1 to 100)",
+        "claimWindowDaysLabel": "Duplicate claim window (days)",
+        "claimWindowDaysHelper": "Days a candidate phone stays claimed by the owning recruiter (0 to 365)",
+        "retentionDaysLabel": "Retention check window (days)",
+        "retentionDaysHelper": "Days after work start until 30-day retention check is due (1 to 365)",
+        "leaderboardModeLabel": "Leaderboard visibility mode",
+        "leaderboardModeHelper": "Controls what recruiters see on the team leaderboard.",
+        "leaderboardModes": {
+          "full": "Full team ranking",
+          "top3_me": "Top 3 + my position only"
+        },
+        "saveButton": "Save Targets & Rules",
+        "saving": "Saving..."
+      },
+      "catalog": {
+        "familiesTitle": "Job Families",
+        "familiesDescription": "Organize jobs into families used in performance heatmaps and recruiter recommendations.",
+        "familiesCount": "{count} families",
+        "addFamilyButton": "Add Family",
+        "editFamilyButton": "Edit",
+        "sortOrderBadge": "Order: {order}",
+        "jobsInFamilyCount": "{count} jobs",
+        "emptyFamiliesTitle": "No job families yet",
+        "emptyFamiliesDescription": "Add your first job family to organize job titles.",
+        "jobsTitle": "Jobs Catalog",
+        "jobsDescription": "Add or edit job titles, move jobs across families, and configure decision track and volume type.",
+        "jobsCount": "{count} jobs",
+        "addJobButton": "Add Job",
+        "editJobButton": "Edit",
+        "filterFamilyLabel": "Filter by family",
+        "filterFamilyAll": "All families",
+        "searchJobsLabel": "Search jobs",
+        "searchJobsPlaceholder": "Search by Arabic or English title...",
+        "clearFilters": "Clear filters",
+        "emptyJobsTitle": "No jobs registered yet",
+        "emptyJobsDescription": "Add your first job title to make it available for hiring requests.",
+        "emptyFilteredJobsTitle": "No matching jobs",
+        "emptyFilteredJobsDescription": "Try changing the family filter or clearing your search.",
+        "activeBadge": "Active",
+        "inactiveBadge": "Inactive",
+        "toggleJobActiveLabel": "Toggle active status for {title}",
+        "levels": {
+          "employee": "Employee",
+          "team_lead": "Team Lead / Supervisor",
+          "manager": "Manager"
+        },
+        "tracks": {
+          "recruiter": "Recruiter track",
+          "manager": "Manager track"
+        },
+        "volumes": {
+          "bulk": "Bulk",
+          "single": "Single"
+        },
+        "familyDrawer": {
+          "createTitle": "Add Job Family",
+          "createDescription": "Enter Arabic and English names and display sort order.",
+          "editTitle": "Edit Job Family",
+          "editDescription": "Update family names or heatmap display sort order.",
+          "nameArLabel": "Arabic name",
+          "nameArPlaceholder": "e.g. الصيانة والتركيبات",
+          "nameEnLabel": "English name",
+          "nameEnPlaceholder": "e.g. Maintenance & Installation",
+          "sortOrderLabel": "Sort order",
+          "sortOrderHelper": "Whole number starting from 0 (lower appears first)",
+          "createSubmit": "Add family",
+          "editSubmit": "Save changes",
+          "submitting": "Saving..."
+        },
+        "jobDrawer": {
+          "createTitle": "Add Job Title",
+          "createDescription": "Set the Arabic and English titles, family, level, decision track, and volume type.",
+          "editTitle": "Edit Job Title",
+          "editDescription": "Update job details, move the job to another family, or adjust its track and volume type.",
+          "titleArLabel": "Arabic title",
+          "titleArPlaceholder": "e.g. فني صيانة",
+          "titleEnLabel": "English title",
+          "titleEnPlaceholder": "e.g. Maintenance Technician",
+          "familyLabel": "Job family",
+          "familyPlaceholder": "Select family...",
+          "levelLabel": "Job level",
+          "decisionTrackLabel": "Decision track",
+          "volumeTypeLabel": "Volume type",
+          "isActiveLabel": "Job is active and selectable in hiring requests",
+          "createSubmit": "Add job",
+          "editSubmit": "Save changes",
+          "submitting": "Saving..."
+        }
+      },
+      "sources": {
+        "title": "Candidate Sources",
+        "description": "Manage acquisition channels selectable when registering candidates and tracked in source analytics.",
+        "count": "{count} sources",
+        "addButton": "Add Source",
+        "editButton": "Edit",
+        "activeBadge": "Active",
+        "inactiveBadge": "Inactive",
+        "toggleActiveLabel": "Toggle active status for source {name}",
+        "emptyTitle": "No sources configured yet",
+        "emptyDescription": "Add your first candidate source so recruiters can tag candidate origins.",
+        "drawer": {
+          "createTitle": "Add Candidate Source",
+          "createDescription": "Enter Arabic and English names for this acquisition channel.",
+          "editTitle": "Edit Candidate Source",
+          "editDescription": "Update source names or active availability.",
+          "nameArLabel": "Arabic name",
+          "nameArPlaceholder": "e.g. لينكدإن",
+          "nameEnLabel": "English name",
+          "nameEnPlaceholder": "e.g. LinkedIn",
+          "isActiveLabel": "Source is active and selectable for new candidates",
+          "createSubmit": "Add source",
+          "editSubmit": "Save changes",
+          "submitting": "Saving..."
+        }
+      },
+      "validation": {
+        "summaryTitle": "Please review the following fields:",
+        "weightInvalid": "Each weight must be a whole number between 0 and 100",
+        "bulkSumInvalid": "Bulk job weights must sum to exactly 100%",
+        "singleSumInvalid": "Single job weights must sum to exactly 100%",
+        "monthlyLeadsInvalid": "Monthly leads target must be a whole number of 1 or more",
+        "monthlyCallsInvalid": "Monthly calls target must be a whole number of 1 or more",
+        "speedDaysInvalid": "Speed target days must be a whole number of 1 or more",
+        "minSampleInvalid": "Minimum sample must be between 1 and 100",
+        "claimWindowDaysInvalid": "Claim window must be between 0 and 365 days",
+        "retentionDaysInvalid": "Retention window must be between 1 and 365 days",
+        "leaderboardModeInvalid": "Invalid leaderboard mode",
+        "nameArInvalid": "Arabic name must be between 2 and 80 characters",
+        "nameEnInvalid": "English name must be between 2 and 80 characters",
+        "sortOrderInvalid": "Sort order must be a whole number of 0 or more",
+        "familyIdInvalid": "Please select a valid job family",
+        "titleArInvalid": "Arabic title must be between 2 and 100 characters",
+        "titleEnInvalid": "English title must be between 2 and 100 characters",
+        "levelInvalid": "Invalid job level",
+        "decisionTrackInvalid": "Invalid decision track",
+        "volumeTypeInvalid": "Invalid volume type",
+        "jobIdInvalid": "Invalid job identifier",
+        "sourceIdInvalid": "Invalid source identifier"
+      },
+      "toasts": {
+        "weightsSaved": "Scoring weights saved successfully",
+        "targetsSaved": "Targets and rules saved successfully",
+        "familyCreated": "Added family \"{name}\"",
+        "familyUpdated": "Updated family \"{name}\"",
+        "jobCreated": "Added job \"{title}\"",
+        "jobUpdated": "Updated job \"{title}\"",
+        "jobActivated": "Activated job \"{title}\"",
+        "jobDeactivated": "Deactivated job \"{title}\"",
+        "sourceCreated": "Added source \"{name}\"",
+        "sourceUpdated": "Updated source \"{name}\"",
+        "sourceActivated": "Activated source \"{name}\"",
+        "sourceDeactivated": "Deactivated source \"{name}\""
+      },
+      "errors": {
+        "unauthorized": "You are not authorized to perform this action",
+        "serviceUnavailable": "Settings service is not configured",
+        "saveWeightsFailed": "Could not save scoring weights. Please try again.",
+        "saveTargetsFailed": "Could not save targets and rules. Please try again.",
+        "familyDuplicate": "A job family with that name already exists",
+        "familyNotFound": "Job family not found",
+        "familySaveFailed": "Could not save job family",
+        "jobDuplicate": "A job with that Arabic title already exists",
+        "jobNotFound": "Job not found",
+        "jobSaveFailed": "Could not save job",
+        "jobToggleFailed": "Could not update job active status",
+        "sourceDuplicate": "A source with that name already exists",
+        "sourceNotFound": "Source not found",
+        "sourceSaveFailed": "Could not save source",
+        "sourceToggleFailed": "Could not update source active status"
+      }
+    },
+    "behavior": {
+      "title": "Monthly Behavior Ratings",
+      "subtitle": "Rate active recruiters 0–100 each Cairo month for professionalism and collaboration.",
+      "backToRecruiters": "Back to Team & Accounts",
+      "monthSelector": {
+        "label": "Rating month",
+        "previousMonth": "Previous month",
+        "nextMonth": "Next month"
+      },
+      "stats": {
+        "activeRecruiters": "Active recruiters",
+        "ratedCount": "Rated",
+        "pendingCount": "Pending",
+        "averageScore": "Average score"
+      },
+      "card": {
+        "notRatedYet": "Not rated yet",
+        "notRatedDescription": "No behavior rating recorded for this month yet.",
+        "scoreOutOf": "{score} / 100",
+        "noNote": "No notes recorded.",
+        "ratedAt": "Rated on: {date}"
+      },
+      "actions": {
+        "rateNow": "Rate now",
+        "editRating": "Edit rating",
+        "rateNowLabel": "Rate behavior for {name}",
+        "editRatingLabel": "Edit behavior rating for {name}"
+      },
+      "drawer": {
+        "createTitle": "Add Monthly Behavior Rating",
+        "editTitle": "Edit Monthly Behavior Rating",
+        "description": "Recruiter: {name} (@{username}) — {month}",
+        "scoreLabel": "Behavior score (0–100)",
+        "scorePlaceholder": "e.g. 85",
+        "scoreHelper": "Whole number from 0 to 100 (Arabic ٠-٩ or Western digits accepted).",
+        "noteLabel": "Notes (optional)",
+        "notePlaceholder": "Optional notes on reliability, communication, and teamwork...",
+        "noteHelper": "{count} / {max} characters",
+        "submitCreate": "Save rating",
+        "submitEdit": "Update rating",
+        "submitting": "Saving..."
+      },
+      "empty": {
+        "title": "No active recruiters found",
+        "description": "Create or activate a recruiter account in Team & Accounts to submit monthly behavior ratings.",
+        "actionLabel": "Go to Team & Accounts"
+      },
+      "loadError": {
+        "title": "Could not load behavior ratings",
+        "description": "Please check your connection and try again.",
+        "retry": "Retry"
+      },
+      "validation": {
+        "summaryTitle": "Please review the following fields:",
+        "recruiterIdInvalid": "Invalid recruiter identifier",
+        "monthInvalid": "Invalid rating month",
+        "scoreInvalid": "Score must be a whole number between 0 and 100",
+        "noteTooLong": "Note must not exceed 500 characters"
+      },
+      "toasts": {
+        "saved": "Saved rating for {name} ({month}: {score}/100)"
+      },
+      "errors": {
+        "unauthorized": "You are not authorized to perform this action",
+        "serviceUnavailable": "Behavior rating service is not configured",
+        "recruiterNotFound": "Recruiter not found or inactive",
+        "saveFailed": "Could not save behavior rating. Please try again."
       }
     }
   }

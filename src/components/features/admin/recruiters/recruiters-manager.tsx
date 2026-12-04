@@ -3,6 +3,7 @@
 import * as React from "react";
 import {
   AlertCircle,
+  Award,
   KeyRound,
   RefreshCw,
   Search,
@@ -11,6 +12,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import {
@@ -377,15 +379,23 @@ export function RecruitersManager({
           <h1 className="text-text text-2xl leading-snug font-semibold">{t("title")}</h1>
           <p className="text-text-muted text-sm leading-relaxed">{t("subtitle")}</p>
         </div>
-        <Button
-          type="button"
-          variant="primary"
-          onClick={() => handleCreateOpenChange(true)}
-          className="w-full shrink-0 sm:w-auto"
-        >
-          <UserPlus className="h-4 w-4" aria-hidden="true" />
-          <span>{t("createButton")}</span>
-        </Button>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+          <Button asChild variant="secondary" className="w-full shrink-0 sm:w-auto">
+            <Link href="/admin/recruiters/behavior">
+              <Award className="h-4 w-4" aria-hidden="true" />
+              <span>{t("behaviorButton")}</span>
+            </Link>
+          </Button>
+          <Button
+            type="button"
+            variant="primary"
+            onClick={() => handleCreateOpenChange(true)}
+            className="w-full shrink-0 sm:w-auto"
+          >
+            <UserPlus className="h-4 w-4" aria-hidden="true" />
+            <span>{t("createButton")}</span>
+          </Button>
+        </div>
       </div>
 
       {/* Summary Stats */}

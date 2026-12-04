@@ -1,0 +1,160 @@
+{
+  "analytics": {
+    "badges": {
+      "sectionTitle": "أوسمة التميز الشهرية",
+      "sectionSubtitle": "تقدير لأبرز الإنجازات خلال الفترة المختارة",
+      "emptyPeriod": "لم تُحسم أوسمة هذه الفترة بعد — كل خطوة جديدة تقرّبك من الصدارة.",
+      "items": {
+        "top_scorer": {
+          "title": "أعلى تقييم شامل",
+          "metric": "{value} من {denominator}"
+        },
+        "top_interviews": {
+          "title": "الأكثر حضوراً للمقابلات",
+          "metric": "{value} مقابلة",
+          "metricWithTotal": "{value} من {denominator} مقابلة"
+        },
+        "best_retention": {
+          "title": "أفضل استمرارية 30 يوم",
+          "metric": "{value}% · من {denominator}"
+        },
+        "most_improved": {
+          "title": "الأكثر تطوراً",
+          "metric": "+{value} نقطة"
+        },
+        "call_champion": {
+          "title": "بطل المكالمات",
+          "metric": "{value} مكالمة"
+        }
+      }
+    },
+    "leaderboard": {
+      "title": "لوحة صدارة الفريق",
+      "subtitle": "ترتيب الأداء العام والأرقام الرئيسية لتشجيع الفريق",
+      "periodLabel": "فترة الترتيب",
+      "periods": {
+        "this_month": "هذا الشهر",
+        "last_month": "الشهر الماضي",
+        "all_time": "كل الوقت"
+      },
+      "summary": {
+        "teamCount": "أخصائيو التوظيف النشطون",
+        "teamCountSub": "في التصنيف الحالي",
+        "totalRegistered": "إجمالي المرشحين المسجلين",
+        "totalInterviews": "المقابلات التي تم حضورها",
+        "totalContracts": "العقود الموقعة",
+        "totalRetained": "المستمرون 30 يوم"
+      },
+      "yourStandingTitle": "ترتيبك الحالي",
+      "yourRankBadge": "المركز #{rank} من {total}",
+      "top3Notice": "يتم عرض المراكز الثلاثة الأولى وترتيبك الحالي وفق إعدادات الإدارة ({shown} من أصل {total}).",
+      "rankingTitle": "الترتيب العام",
+      "rankingCount": "{count} مشارك",
+      "noScoreYet": "لا يوجد تقييم بعد",
+      "provisionalLabel": "مؤقت",
+      "youLabel": "أنت",
+      "scoreUnit": "نقطة",
+      "viewProfileLabel": "عرض ملف {name}",
+      "counts": {
+        "registered": "{count} مرشح",
+        "interviews": "{count} مقابلة",
+        "contracts": "{count} عقد",
+        "retained": "{count} مستمر 30 يوم"
+      },
+      "emptyTitle": "لا توجد بيانات ترتيب لهذه الفترة بعد",
+      "emptyDescription": "بمجرد بدء تسجيل المرشحين والمكالمات ستظهر أرقام الفريق وترتيبهم هنا.",
+      "errorTitle": "تعذر تحميل لوحة الصدارة",
+      "errorDescription": "حدث خطأ مؤقت أثناء تحميل بيانات الترتيب، يرجى المحاولة مرة أخرى.",
+      "retry": "إعادة المحاولة"
+    },
+    "profile": {
+      "backToLeaderboard": "لوحة الصدارة",
+      "periodLabel": "فترة الأداء",
+      "periods": {
+        "this_month": "هذا الشهر",
+        "last_month": "الشهر الماضي",
+        "all_time": "كل الوقت"
+      },
+      "roles": {
+        "admin": "مدير النظام",
+        "viewer": "المالك (عرض فقط)",
+        "recruiter": "أخصائي توظيف"
+      },
+      "joinedAt": "تاريخ الانضمام: {date}",
+      "inactiveBadge": "حساب غير نشط",
+      "overallScore": "التقييم العام",
+      "scoreOf100": "{score} من 100",
+      "scoreUnit": "نقطة",
+      "noScoreYet": "لا يوجد تقييم بعد",
+      "provisionalBadge": "تقييم مؤقت",
+      "sampleSize": "حجم العينة: {count} مرشح",
+      "sampleInsufficientHint": "مؤقت (أقل من الحد الأدنى {min} أو بانتظار اكتمال بيانات المتابعة)",
+      "behaviorCard": {
+        "title": "التقييم السلوكي للشهر الحالي",
+        "scoreValue": "{score} / 100",
+        "ratedAt": "تاريخ التقييم: {date}",
+        "noNote": "لا توجد ملاحظات مسجلة"
+      },
+      "switcher": {
+        "nonRecruiterNotice": "هذا الحساب ليس حساب أخصائي توظيف. اختر أخصائي توظيف لعرض مؤشرات الأداء الخاصة به.",
+        "title": "الانتقال السريع لأخصائيي التوظيف",
+        "subtitle": "اختر أي أخصائي توظيف نشط لعرض القمع البياني والتقييمات التفصيلية",
+        "openProfile": "عرض الملف",
+        "emptyTitle": "لا يوجد أخصائيو توظيف نشطون حالياً",
+        "emptyDescription": "يمكنك إضافة أو تفعيل حسابات فريق التوظيف من إدارة الفريق."
+      },
+      "kpis": {
+        "sectionLabel": "مؤشرات الأداء الرئيسية",
+        "calls": "المكالمات",
+        "reachRate": "نسبة الرد",
+        "interviewsAttended": "المقابلات التي تم حضورها",
+        "showRate": "نسبة الحضور",
+        "contractsSigned": "العقود الموقعة",
+        "contractRate": "نسبة التعاقد",
+        "retained30d": "المستمرون 30 يوم",
+        "retentionRate": "نسبة الاستمرارية",
+        "retentionPending": "بانتظار إتمام 30 يوم",
+        "rateFormat": "{label}: {rate}% · {numerator} / {denominator}"
+      },
+      "funnel": {
+        "title": "مسار القمع البياني",
+        "emptyTitle": "لا توجد بيانات قمع لهذه الفترة بعد",
+        "emptyDescription": "بمجرد تسجيل المرشحين ومتابعتهم في هذه الفترة ستظهر مراحل التحويل هنا.",
+        "steps": {
+          "registered": "مسجّل",
+          "interview_scheduled": "مقابلة محددة",
+          "interview_attended": "حضر المقابلة",
+          "accepted": "مقبول",
+          "contract_signed": "وقّع العقد",
+          "working": "بدأ العمل",
+          "retained_30d": "مستمر 30 يوم"
+        }
+      },
+      "trend": {
+        "title": "اتجاه الأداء خلال آخر 6 أشهر",
+        "scoreSeries": "التقييم العام",
+        "hiresSeries": "العقود الموقعة",
+        "emptyTitle": "لا توجد بيانات تاريخية كافية بعد",
+        "emptyDescription": "سيظهر منحنى التطور الشهري خلال 6 أشهر فور توفر نشاط في سجل التوظيف."
+      },
+      "families": {
+        "title": "أقوى المجالات الوظيفية",
+        "subtitle": "التقييم حسب المجال الوظيفي خلال الفترة المختارة",
+        "insufficientData": "بيانات غير كافية",
+        "sampleCount": "n={count}",
+        "scoreValue": "{score} / 100 · n={count}",
+        "emptyTitle": "لا توجد بيانات مجالات وظيفية لهذه الفترة",
+        "emptyDescription": "عند تسجيل مرشحين في مجالات وظيفية مختلفة سيظهر ترتيب المجالات هنا."
+      },
+      "badges": {
+        "title": "الأوسمة المكتسبة في الفترة",
+        "subtitle": "الأوسمة الشهرية المحققة مقارنة بفريق التوظيف",
+        "emptyTitle": "لا توجد أوسمة مكتسبة في هذه الفترة بعد",
+        "emptyDescription": "استمر في تحقيق المقابلات والمكالمات والاستمرارية لحصد أوسمة التميز."
+      },
+      "errorTitle": "تعذر تحميل ملف الأداء",
+      "errorDescription": "حدث خطأ مؤقت أثناء تحميل بيانات الملف الشخصي، يرجى المحاولة مرة أخرى.",
+      "retry": "إعادة المحاولة"
+    }
+  }
+}

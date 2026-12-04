@@ -41,6 +41,53 @@
       "rejected": "مرفوض",
       "did_not_start": "لم يبدأ العمل",
       "left_before_30d": "ترك قبل 30 يوم"
+    },
+    "batch2": {
+      "table": {
+        "noData": "لا توجد صفوف للعرض",
+        "loading": "جاري تحميل البيانات"
+      },
+      "avatar": {
+        "fallbackAlt": "صورة المستخدم"
+      },
+      "dateRange": {
+        "label": "الفترة الزمنية",
+        "presets": {
+          "today": "اليوم",
+          "this_week": "هذا الأسبوع",
+          "this_month": "هذا الشهر",
+          "last_month": "الشهر الماضي",
+          "all_time": "كل الوقت",
+          "custom": "مخصص"
+        },
+        "from": "من تاريخ",
+        "to": "إلى تاريخ",
+        "invalidRange": "تاريخ البداية يجب أن يسبق أو يساوي تاريخ النهاية"
+      },
+      "progress": {
+        "of": "من"
+      },
+      "rank": {
+        "you": "أنت",
+        "provisional": "مؤقت",
+        "scoreUnit": "نقطة"
+      },
+      "funnel": {
+        "stage": "المرحلة",
+        "count": "العدد",
+        "conversion": "التحويل",
+        "sharpestDrop": "أعلى تسرب",
+        "emptyTitle": "لا توجد بيانات للقمع البياني",
+        "summaryLabel": "ملخص مراحل القمع",
+        "of": "من"
+      },
+      "trend": {
+        "emptyTitle": "لا توجد بيانات زمنية بعد",
+        "summaryLabel": "ملخص الاتجاه الزمني",
+        "date": "التاريخ",
+        "value": "القيمة",
+        "secondaryValue": "القيمة الثانوية"
+      }
     }
   }
 }

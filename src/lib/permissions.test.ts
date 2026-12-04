@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
   canAccessAdmin,
+  canAccessPath,
   canMutate,
   canViewPhoneNumbers,
   getHomeRouteForRole,
   isAdmin,
+  isReadOnlyRole,
   isRecruiter,
   isValidRole,
   isViewer,
@@ -74,5 +76,112 @@ describe("permissions", () => {
     expect(syntheticEmailForUsername("user_01")).toBe("user_01@aqua-tracker.internal");
     expect(() => syntheticEmailForUsername("")).toThrow();
     expect(() => syntheticEmailForUsername("   ")).toThrow();
+  });
+
+  it("identifies read-only role accurately", () => {
+    expect(isReadOnlyRole("viewer")).toBe(true);
+    expect(isReadOnlyRole("admin")).toBe(false);
+    expect(isReadOnlyRole("recruiter")).toBe(false);
+    expect(isReadOnlyRole(null)).toBe(false);
+    expect(isReadOnlyRole(undefined)).toBe(false);
+  });
+
+  describe("canAccessPath", () => {
+    it("allows admin across all authenticated routes", () => {
+      const paths = [
+        "/",
+        "/home",
+        "/candidates",
+        "/candidates/123",
+        "/requests",
+        "/requests/456",
+        "/leaderboard",
+        "/profile/u1",
+        "/admin/pending",
+        "/admin/requests",
+        "/admin/recruiters",
+        "/admin/analytics",
+        "/admin/settings",
+        "/admin/audit",
+      ];
+      for (const path of paths) {
+        expect(canAccessPath("admin", path)).toBe(true);
+      }
+    });
+
+    it("restricts viewer strictly to read-only routes and blocks /home and admin mutation routes", () => {
+      const allowed = [
+        "/",
+        "/leaderboard",
+        "/requests",
+        "/requests/req-1",
+        "/candidates",
+        "/candidates/cand-1",
+        "/profile",
+        "/profile/u1",
+        "/admin/analytics",
+        "/admin/analytics/overview",
+        "/candidates/",
+      ];
+      for (const path of allowed) {
+        expect(canAccessPath("viewer", path)).toBe(true);
+      }
+
+      const blocked = [
+        "/home",
+        "/home/summary",
+        "/admin",
+        "/admin/pending",
+        "/admin/requests",
+        "/admin/recruiters",
+        "/admin/settings",
+        "/admin/audit",
+        "/admin/unknown",
+        "/admin/analytics-fake",
+        "/unknown",
+      ];
+      for (const path of blocked) {
+        expect(canAccessPath("viewer", path)).toBe(false);
+      }
+    });
+
+    it("restricts recruiter to recruiter & team views and blocks all /admin routes", () => {
+      const allowed = [
+        "/",
+        "/home",
+        "/candidates",
+        "/candidates/cand-1",
+        "/requests",
+        "/requests/req-1",
+        "/leaderboard",
+        "/profile",
+        "/profile/u1",
+      ];
+      for (const path of allowed) {
+        expect(canAccessPath("recruiter", path)).toBe(true);
+      }
+
+      const blocked = [
+        "/admin",
+        "/admin/pending",
+        "/admin/requests",
+        "/admin/recruiters",
+        "/admin/analytics",
+        "/admin/settings",
+        "/admin/audit",
+        "/unknown",
+      ];
+      for (const path of blocked) {
+        expect(canAccessPath("recruiter", path)).toBe(false);
+      }
+    });
+
+    it("denies access for null, undefined, invalid roles, and malformed paths", () => {
+      expect(canAccessPath(null, "/leaderboard")).toBe(false);
+      expect(canAccessPath(undefined, "/home")).toBe(false);
+      expect(canAccessPath("manager" as UserRole, "/leaderboard")).toBe(false);
+      expect(canAccessPath("admin", "")).toBe(false);
+      expect(canAccessPath("viewer", "candidates")).toBe(false);
+    });
   });
 });

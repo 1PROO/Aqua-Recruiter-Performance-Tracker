@@ -34,18 +34,25 @@ describe("shell role-based navigation", () => {
     expect(mobileTabs.map((item) => item.href)).not.toContain("/admin/settings");
   });
 
-  it("returns strictly read-only routes for viewer and excludes candidates/admin mutation routes", () => {
+  it("returns strictly read-only routes for viewer and excludes /home and admin mutation routes", () => {
     const items = getNavItemsForRole("viewer", userId);
     const hrefs = items.map((item) => item.href);
 
-    expect(hrefs).toEqual(["/leaderboard", "/requests", "/admin/analytics", "/profile/user-123"]);
-    expect(hrefs).not.toContain("/candidates");
+    expect(hrefs).toEqual([
+      "/leaderboard",
+      "/requests",
+      "/candidates",
+      "/admin/analytics",
+      "/profile/user-123",
+    ]);
+    expect(hrefs).not.toContain("/home");
     expect(hrefs).not.toContain("/admin/pending");
     expect(hrefs).not.toContain("/admin/requests");
     expect(hrefs).not.toContain("/admin/recruiters");
     expect(hrefs).not.toContain("/admin/settings");
     expect(hrefs).not.toContain("/admin/audit");
-    expect(getMobilePrimaryTabs(items)).toHaveLength(4);
+    expect(getMobilePrimaryTabs(items).length).toBeLessThanOrEqual(5);
+    expect(getMobilePrimaryTabs(items)).toHaveLength(5);
   });
 
   it("matches active routes cleanly without cross-prefix collisions", () => {

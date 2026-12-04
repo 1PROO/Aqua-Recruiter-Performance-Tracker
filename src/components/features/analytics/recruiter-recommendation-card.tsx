@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Award, Briefcase, Sparkles, Users } from "lucide-react";
+import { Award, Briefcase, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
   Avatar,
@@ -84,21 +84,14 @@ export function RecruiterRecommendationCard({
       data-compact={compact ? "true" : "false"}
     >
       <CardHeader className={cn(compact ? "p-3.5 pb-2.5 sm:p-4 sm:pb-3" : "pb-3")}>
-        <div className="flex min-w-0 items-start gap-2.5">
-          <span
-            className={cn(
-              "bg-brand-100 text-brand-700 inline-flex shrink-0 items-center justify-center rounded-lg",
-              compact ? "h-9 w-9" : "h-10 w-10",
-            )}
-          >
-            <Sparkles className="h-4 w-4" aria-hidden="true" />
-          </span>
-          <div className="flex min-w-0 flex-col gap-0.5 text-start">
+        <div className="flex min-w-0 flex-col gap-0.5 text-start">
+          <div className="flex min-w-0 items-center gap-2">
+            <Award className="text-brand-600 h-4 w-4 shrink-0" aria-hidden="true" />
             <CardTitle className={cn(compact ? "text-sm sm:text-base" : "text-base")}>
               {resolvedTitle}
             </CardTitle>
-            {!compact && <CardDescription>{t("subtitle")}</CardDescription>}
           </div>
+          {!compact && <CardDescription>{t("subtitle")}</CardDescription>}
         </div>
       </CardHeader>
 

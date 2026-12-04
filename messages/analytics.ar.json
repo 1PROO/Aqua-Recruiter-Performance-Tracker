@@ -51,7 +51,7 @@
       "rankingTitle": "الترتيب العام",
       "rankingCount": "{count} مشارك",
       "noScoreYet": "لا يوجد تقييم بعد",
-      "provisionalLabel": "مؤقت",
+      "provisionalLabel": "تقييم أولي",
       "youLabel": "أنت",
       "scoreUnit": "نقطة",
       "viewProfileLabel": "عرض ملف {name}",
@@ -64,7 +64,7 @@
       "emptyTitle": "لا توجد بيانات ترتيب لهذه الفترة بعد",
       "emptyDescription": "بمجرد بدء تسجيل المرشحين والمكالمات ستظهر أرقام الفريق وترتيبهم هنا.",
       "errorTitle": "تعذر تحميل لوحة الصدارة",
-      "errorDescription": "حدث خطأ مؤقت أثناء تحميل بيانات الترتيب، يرجى المحاولة مرة أخرى.",
+      "errorDescription": "حدث خطأ أثناء تحميل بيانات الترتيب، يرجى المحاولة مرة أخرى.",
       "retry": "إعادة المحاولة"
     },
     "profile": {
@@ -78,7 +78,8 @@
       "roles": {
         "admin": "مدير النظام",
         "viewer": "المالك (عرض فقط)",
-        "recruiter": "أخصائي توظيف"
+        "recruiter": "أخصائي توظيف",
+        "developer": "مطور النظام"
       },
       "joinedAt": "تاريخ الانضمام: {date}",
       "inactiveBadge": "حساب غير نشط",
@@ -86,9 +87,9 @@
       "scoreOf100": "{score} من 100",
       "scoreUnit": "نقطة",
       "noScoreYet": "لا يوجد تقييم بعد",
-      "provisionalBadge": "تقييم مؤقت",
-      "sampleSize": "حجم العينة: {count} مرشح",
-      "sampleInsufficientHint": "مؤقت (أقل من الحد الأدنى {min} أو بانتظار اكتمال بيانات المتابعة)",
+      "provisionalBadge": "تقييم أولي",
+      "sampleSize": "عدد المرشحين: {count}",
+      "sampleInsufficientHint": "تقييم أولي — أقل من {min} مرشحين أو بانتظار اكتمال بيانات المتابعة",
       "behaviorCard": {
         "title": "التقييم السلوكي للشهر الحالي",
         "scoreValue": "{score} / 100",
@@ -141,8 +142,8 @@
         "title": "أقوى المجالات الوظيفية",
         "subtitle": "التقييم حسب المجال الوظيفي خلال الفترة المختارة",
         "insufficientData": "بيانات غير كافية",
-        "sampleCount": "n={count}",
-        "scoreValue": "{score} / 100 · n={count}",
+        "sampleCount": "{count} مرشح",
+        "scoreValue": "{score} / 100 · {count} مرشح",
         "emptyTitle": "لا توجد بيانات مجالات وظيفية لهذه الفترة",
         "emptyDescription": "عند تسجيل مرشحين في مجالات وظيفية مختلفة سيظهر ترتيب المجالات هنا."
       },
@@ -153,7 +154,7 @@
         "emptyDescription": "استمر في تحقيق المقابلات والمكالمات والاستمرارية لحصد أوسمة التميز."
       },
       "errorTitle": "تعذر تحميل ملف الأداء",
-      "errorDescription": "حدث خطأ مؤقت أثناء تحميل بيانات الملف الشخصي، يرجى المحاولة مرة أخرى.",
+      "errorDescription": "حدث خطأ أثناء تحميل بيانات الملف الشخصي، يرجى المحاولة مرة أخرى.",
       "retry": "إعادة المحاولة"
     },
     "admin": {
@@ -202,7 +203,7 @@
       },
       "recruiterTable": {
         "title": "الأداء حسب أخصائي التوظيف",
-        "subtitle": "مقارنة التقييم العام والعينة والمؤشرات لكل أخصائي توظيف",
+        "subtitle": "مقارنة التقييم العام وعدد المرشحين والمؤشرات لكل أخصائي توظيف",
         "caption": "جدول أداء أخصائيي التوظيف",
         "columns": {
           "recruiter": "أخصائي التوظيف",
@@ -213,17 +214,17 @@
           "contracts": "العقود",
           "retained": "مستمر 30 يوم"
         },
-        "provisional": "مؤقت",
+        "provisional": "تقييم أولي",
         "noScoreYet": "لا يوجد تقييم",
         "scoreValue": "{score} / 100",
-        "sampleBadge": "n={count}",
+        "sampleBadge": "{count} مرشح",
         "viewProfile": "عرض الملف",
         "emptyTitle": "لا توجد بيانات أخصائيي توظيف",
         "emptyDescription": "لم يتم تسجيل نشاط يطابق الفلاتر الحالية."
       },
       "familyTable": {
         "title": "الأداء حسب المجال الوظيفي",
-        "subtitle": "معدلات التحويل لكل مجال وظيفي (يُميَّز ما دون الحد الأدنى للعينة {minSample})",
+        "subtitle": "معدلات التحويل لكل مجال وظيفي (يُميَّز ما دون {minSample} مرشحين)",
         "caption": "جدول أداء المجالات الوظيفية",
         "columns": {
           "family": "المجال الوظيفي",
@@ -234,7 +235,7 @@
           "retentionRate": "الاستمرارية 30 يوم"
         },
         "insufficientData": "بيانات غير كافية",
-        "sampleCount": "n={count}",
+        "sampleCount": "{count} مرشح",
         "emptyTitle": "لا توجد بيانات للمجالات الوظيفية",
         "emptyDescription": "لم يتم تسجيل نشاط للمجالات الوظيفية ضمن الفلاتر الحالية."
       },
@@ -243,10 +244,10 @@
         "subtitle": "مقاس بالأيام من انتقالات سجل المرشحين للفترة والفلاتر المختارة",
         "bottleneckLabel": "أبطأ مرحلة (نقطة اختناق)",
         "bottleneckBadge": "نقطة اختناق",
-        "bottleneckSummary": "متوسط {avg} يوم · الوسيط {median} يوم · n={count}",
+        "bottleneckSummary": "متوسط {avg} يوم · الوسيط {median} يوم · {count} انتقال",
         "avgDays": "المتوسط: {days} يوم",
         "medianDays": "الوسيط: {days} يوم",
-        "sampleCount": "n={count}",
+        "sampleCount": "{count} انتقال",
         "totalTransitions": "{count} انتقال مسجل",
         "progressAria": "{stage} - متوسط {avg} يوم",
         "emptyTitle": "لا توجد انتقالات مراحل كافية للقياس",
@@ -278,17 +279,17 @@
         "showProgressAria": "{source} - نسبة الحضور {rate}%",
         "retentionProgressAria": "{source} - الاستمرارية 30 يوم {rate}%",
         "inactiveBadge": "غير نشط",
-        "insufficientSample": "عينة صغيرة",
+        "insufficientSample": "عدد قليل",
         "emptyTitle": "لا توجد بيانات مصادر للفترة والفلاتر المختارة",
         "emptyDescription": "جرّب توسيع الفترة الزمنية أو تغيير أخصائي التوظيف أو المجال الوظيفي."
       },
       "heatmap": {
         "title": "خريطة الكفاءة: أخصائيو التوظيف × المجالات الوظيفية",
-        "subtitle": "تقييم الأداء لكل أخصائي توظيف داخل كل مجال وظيفي (الحد الأدنى للعينة n={minSample})",
+        "subtitle": "تقييم الأداء لكل أخصائي توظيف داخل كل مجال وظيفي (الحد الأدنى {minSample} مرشحين)",
         "gridLabel": "جدول الخريطة الحرارية لأخصائيي التوظيف والمجالات الوظيفية",
         "recruiterColumn": "أخصائي التوظيف",
-        "cellValue": "{score} · n={count}",
-        "cellInsufficient": "بيانات غير كافية · n={count}",
+        "cellValue": "{score} · {count} مرشح",
+        "cellInsufficient": "بيانات غير كافية · {count} مرشح",
         "legendLabel": "دليل ألوان التقييم",
         "legendRange": "{label} ({min}–{max})",
         "legendInsufficient": "بيانات غير كافية (أقل من {minSample})",
@@ -303,19 +304,19 @@
         "emptyDescription": "يلزم وجود أخصائيي توظيف نشطين ومجالات وظيفية لعرض الخريطة الحرارية."
       },
       "errorTitle": "تعذر تحميل تحليلات الإدارة",
-      "errorDescription": "حدث خطأ مؤقت أثناء تحميل بيانات التحليلات، يرجى المحاولة مرة أخرى.",
+      "errorDescription": "حدث خطأ أثناء تحميل بيانات التحليلات، يرجى المحاولة مرة أخرى.",
       "retry": "إعادة المحاولة"
     },
     "recommendations": {
       "title": "أخصائيو التوظيف المقترحون",
       "titleWithFamily": "أخصائيو التوظيف المقترحون · {family}",
-      "subtitle": "مرتبون حسب قوة الأداء في المجال الوظيفي وحجم العينة وعبء العمل الحالي",
+      "subtitle": "مرتبون حسب قوة الأداء في المجال الوظيفي وعدد المرشحين وعبء العمل الحالي",
       "scoreLabel": "درجة الترشيح",
       "scoreOf100": "{score} / 100",
       "familyScoreLabel": "تقييم المجال: {score}",
       "overallScoreLabel": "التقييم العام: {score}",
-      "sampleCount": "n={count}",
-      "insufficientSample": "بيانات غير كافية · n={count}",
+      "sampleCount": "{count} مرشح",
+      "insufficientSample": "تقييم أولي ({count} مرشح)",
       "workloadLabel": "مرشحون نشطون: {count}",
       "rankLabel": "الترتيب #{rank}",
       "viewProfile": "عرض ملف {name}",

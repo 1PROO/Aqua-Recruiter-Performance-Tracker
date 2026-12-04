@@ -804,5 +804,54 @@ describe("analytics-helpers (E-05)", () => {
         scaleStep: null,
       });
     });
+
+    it("excludes developer, admin, and viewer roles from recruiter options, breakdown, and heatmap", () => {
+      const devId = "44444444-4444-4444-8444-444444444444";
+      const viewerId = "55555555-5555-4555-8555-555555555555";
+      const mixedProfiles: AdminProfileRowInput[] = [
+        ...PROFILES,
+        { id: devId, display_name: "مطور النظام", role: "developer", is_active: true },
+        { id: viewerId, display_name: "المالك", role: "viewer", is_active: true },
+      ];
+
+      const filters = parseAdminAnalyticsFilters(
+        { preset: "this_month" },
+        { now: new Date("2026-12-15T12:00:00.000Z") },
+      );
+
+      const data = buildAdminAnalyticsData({
+        funnelRows: [
+          makeFunnelRow({
+            recruiter_id: RECRUITER_A,
+            family_id: FAMILY_SALES,
+            period_date: "2026-12-05",
+            registered_count: 6,
+          }),
+          makeFunnelRow({
+            recruiter_id: devId,
+            family_id: FAMILY_SALES,
+            period_date: "2026-12-05",
+            registered_count: 10,
+          }),
+          makeFunnelRow({
+            recruiter_id: ADMIN_ID,
+            family_id: FAMILY_SALES,
+            period_date: "2026-12-05",
+            registered_count: 4,
+          }),
+        ],
+        profiles: mixedProfiles,
+        jobFamilies: FAMILIES,
+        config: DEFAULT_SCORING_CONFIG,
+        filters,
+        now: new Date("2026-12-15T12:00:00.000Z"),
+      });
+
+      expect(data.recruiterOptions.map((o) => o.id)).not.toContain(devId);
+      expect(data.recruiterOptions.map((o) => o.id)).not.toContain(ADMIN_ID);
+      expect(data.recruiterOptions.map((o) => o.id)).not.toContain(viewerId);
+      expect(data.recruiterBreakdown.map((r) => r.recruiterId)).toEqual([RECRUITER_A]);
+      expect(data.heatmap.rows.map((r) => r.recruiterId)).not.toContain(devId);
+    });
   });
 });

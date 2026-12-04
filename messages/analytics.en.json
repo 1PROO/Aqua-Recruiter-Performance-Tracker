@@ -51,7 +51,7 @@
       "rankingTitle": "Team Rankings",
       "rankingCount": "{count} recruiters",
       "noScoreYet": "No score yet",
-      "provisionalLabel": "Provisional",
+      "provisionalLabel": "Early read",
       "youLabel": "You",
       "scoreUnit": "pts",
       "viewProfileLabel": "View {name}'s profile",
@@ -78,7 +78,8 @@
       "roles": {
         "admin": "Admin",
         "viewer": "Owner (Read-only)",
-        "recruiter": "Recruiter"
+        "recruiter": "Recruiter",
+        "developer": "Developer"
       },
       "joinedAt": "Joined {date}",
       "inactiveBadge": "Inactive",
@@ -86,9 +87,9 @@
       "scoreOf100": "{score} / 100",
       "scoreUnit": "pts",
       "noScoreYet": "No score yet",
-      "provisionalBadge": "Provisional",
-      "sampleSize": "Sample size: {count} candidates",
-      "sampleInsufficientHint": "Provisional (below min sample {min} or pending maturation)",
+      "provisionalBadge": "Early read",
+      "sampleSize": "{count} candidates",
+      "sampleInsufficientHint": "Early read — fewer than {min} candidates or pending follow-up",
       "behaviorCard": {
         "title": "Current Month Behavior Rating",
         "scoreValue": "{score} / 100",
@@ -141,8 +142,8 @@
         "title": "Strongest Job Families",
         "subtitle": "Score breakdown by job family for the selected period",
         "insufficientData": "Insufficient data",
-        "sampleCount": "n={count}",
-        "scoreValue": "{score} / 100 · n={count}",
+        "sampleCount": "{count} candidates",
+        "scoreValue": "{score} / 100 · {count} candidates",
         "emptyTitle": "No job family activity for this period",
         "emptyDescription": "Job family strengths will appear once candidates are registered across roles."
       },
@@ -202,7 +203,7 @@
       },
       "recruiterTable": {
         "title": "Breakdown by Recruiter",
-        "subtitle": "Overall score, sample size, and conversion counts per recruiter",
+        "subtitle": "Overall score, candidate count, and conversion counts per recruiter",
         "caption": "Recruiter analytics breakdown table",
         "columns": {
           "recruiter": "Recruiter",
@@ -213,17 +214,17 @@
           "contracts": "Contracts",
           "retained": "Retained 30d"
         },
-        "provisional": "Provisional",
+        "provisional": "Early read",
         "noScoreYet": "No score yet",
         "scoreValue": "{score} / 100",
-        "sampleBadge": "n={count}",
+        "sampleBadge": "{count} candidates",
         "viewProfile": "View profile",
         "emptyTitle": "No recruiter breakdown data",
         "emptyDescription": "No recruiter activity matches the current filters."
       },
       "familyTable": {
         "title": "Breakdown by Job Family",
-        "subtitle": "Conversion rates by job family (cells below minimum sample {minSample} are flagged)",
+        "subtitle": "Conversion rates by job family (cells with fewer than {minSample} candidates are flagged)",
         "caption": "Job family analytics breakdown table",
         "columns": {
           "family": "Job Family",
@@ -234,7 +235,7 @@
           "retentionRate": "Retention-30"
         },
         "insufficientData": "Insufficient data",
-        "sampleCount": "n={count}",
+        "sampleCount": "{count} candidates",
         "emptyTitle": "No job family breakdown data",
         "emptyDescription": "No job family activity matches the current filters."
       },
@@ -243,10 +244,10 @@
         "subtitle": "Measured in days from candidate stage transitions for the selected period and filters",
         "bottleneckLabel": "Slowest Bottleneck Stage",
         "bottleneckBadge": "Bottleneck",
-        "bottleneckSummary": "Avg {avg}d · Median {median}d · n={count}",
+        "bottleneckSummary": "Avg {avg}d · Median {median}d · {count} transitions",
         "avgDays": "Avg: {days}d",
         "medianDays": "Median: {days}d",
-        "sampleCount": "n={count}",
+        "sampleCount": "{count} transitions",
         "totalTransitions": "{count} recorded transitions",
         "progressAria": "{stage} - average {avg} days",
         "emptyTitle": "No stage transitions recorded yet",
@@ -278,17 +279,17 @@
         "showProgressAria": "{source} - show rate {rate}%",
         "retentionProgressAria": "{source} - 30-day retention {rate}%",
         "inactiveBadge": "Inactive",
-        "insufficientSample": "Small sample",
+        "insufficientSample": "Few candidates",
         "emptyTitle": "No source data for the selected period and filters",
         "emptyDescription": "Try expanding the date range or selecting another recruiter or job family."
       },
       "heatmap": {
         "title": "Recruiters × Job Families Heatmap",
-        "subtitle": "Recruiter score inside each job family for the selected period (minimum sample n={minSample})",
+        "subtitle": "Recruiter score inside each job family for the selected period (minimum {minSample} candidates)",
         "gridLabel": "Recruiters by job families performance heatmap",
         "recruiterColumn": "Recruiter",
-        "cellValue": "{score} · n={count}",
-        "cellInsufficient": "Insufficient data · n={count}",
+        "cellValue": "{score} · {count} candidates",
+        "cellInsufficient": "Insufficient data · {count} candidates",
         "legendLabel": "Score color scale legend",
         "legendRange": "{label} ({min}–{max})",
         "legendInsufficient": "Insufficient data (< {minSample})",
@@ -309,13 +310,13 @@
     "recommendations": {
       "title": "Recommended Recruiters",
       "titleWithFamily": "Recommended Recruiters · {family}",
-      "subtitle": "Ranked by job-family strength, sample size, and active pipeline workload",
+      "subtitle": "Ranked by job-family strength, candidate count, and active pipeline workload",
       "scoreLabel": "Recommendation Score",
       "scoreOf100": "{score} / 100",
       "familyScoreLabel": "Family score: {score}",
       "overallScoreLabel": "Overall score: {score}",
-      "sampleCount": "n={count}",
-      "insufficientSample": "Insufficient data · n={count}",
+      "sampleCount": "{count} candidates",
+      "insufficientSample": "Early read ({count} candidates)",
       "workloadLabel": "Active workload: {count}",
       "rankLabel": "Rank #{rank}",
       "viewProfile": "View {name}'s profile",

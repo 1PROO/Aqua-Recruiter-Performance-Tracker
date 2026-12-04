@@ -1,4 +1,4 @@
-export const USER_ROLES = ["admin", "viewer", "recruiter"] as const;
+export const USER_ROLES = ["developer", "admin", "viewer", "recruiter"] as const;
 
 export type UserRole = (typeof USER_ROLES)[number];
 
@@ -7,6 +7,10 @@ const SYNTHETIC_EMAIL_DOMAIN = "aqua-tracker.internal";
 /** Returns true when a value is a recognized application role. */
 export function isValidRole(role: unknown): role is UserRole {
   return typeof role === "string" && (USER_ROLES as readonly string[]).includes(role);
+}
+
+export function isDeveloper(role: UserRole | null | undefined): boolean {
+  return role === "developer";
 }
 
 export function isAdmin(role: UserRole | null | undefined): boolean {
@@ -26,9 +30,38 @@ export function isReadOnlyRole(role: UserRole | null | undefined): boolean {
   return role === "viewer";
 }
 
+/** Returns true when the role can view the system audit log (developer only). */
+export function canAccessAudit(role: UserRole | null | undefined): boolean {
+  return role === "developer";
+}
+
+/**
+ * Enforces role-management hierarchy:
+ * - developer manages all roles (developer, admin, viewer, recruiter)
+ * - admin manages only recruiter and viewer
+ */
+export function canManageRole(
+  actor: UserRole | null | undefined,
+  target: UserRole | null | undefined,
+): boolean {
+  if (!isValidRole(actor) || !isValidRole(target)) {
+    return false;
+  }
+
+  if (actor === "developer") {
+    return true;
+  }
+
+  if (actor === "admin") {
+    return target === "recruiter" || target === "viewer";
+  }
+
+  return false;
+}
+
 /** Viewers are strictly read-only; unauthenticated/unknown roles cannot mutate. */
 export function canMutate(role: UserRole | null | undefined): boolean {
-  return role === "admin" || role === "recruiter";
+  return role === "developer" || role === "admin" || role === "recruiter";
 }
 
 /**
@@ -44,7 +77,7 @@ export function canViewPhoneNumbers(role: UserRole | null | undefined): boolean 
 }
 
 export function canAccessAdmin(role: UserRole | null | undefined): boolean {
-  return role === "admin";
+  return role === "developer" || role === "admin";
 }
 
 const VIEWER_ALLOWED_PREFIXES = [
@@ -81,9 +114,11 @@ function matchesRoutePrefix(pathname: string, prefix: string): boolean {
 
 /**
  * Enforces role-level route access across authenticated app paths.
- * - admin: all authenticated routes
- * - viewer: strictly read-only routes (excludes /home and admin mutation routes)
- * - recruiter: recruiter & team routes (excludes all /admin routes)
+ * - All active roles: `/` and `/preferences`
+ * - developer: all authenticated routes (including `/admin/audit`)
+ * - admin: all authenticated routes except `/admin/audit`
+ * - viewer: strictly read-only routes (excludes `/home` and admin mutation routes)
+ * - recruiter: recruiter & team routes (excludes all `/admin` routes)
  */
 export function canAccessPath(role: UserRole | null | undefined, pathname: string): boolean {
   if (!isValidRole(role)) {
@@ -95,12 +130,16 @@ export function canAccessPath(role: UserRole | null | undefined, pathname: strin
     return false;
   }
 
-  if (role === "admin") {
+  if (normalized === "/" || matchesRoutePrefix(normalized, "/preferences")) {
     return true;
   }
 
-  if (normalized === "/") {
+  if (role === "developer") {
     return true;
+  }
+
+  if (role === "admin") {
+    return !matchesRoutePrefix(normalized, "/admin/audit");
   }
 
   if (role === "viewer") {
@@ -113,6 +152,7 @@ export function canAccessPath(role: UserRole | null | undefined, pathname: strin
 /** Returns the default landing route for each authenticated role. */
 export function getHomeRouteForRole(role: UserRole | null | undefined): string {
   switch (role) {
+    case "developer":
     case "admin":
       return "/admin/pending";
     case "viewer":

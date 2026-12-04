@@ -21,7 +21,7 @@ export type SignInState = {
 } | null;
 
 /**
- * Authenticates a user by username + 6-digit PIN using synthetic internal emails,
+ * Authenticates a user by username + password or numeric PIN using synthetic internal emails,
  * enforcing a 5-failure / 15-minute lockout before calling Supabase Auth.
  */
 export async function signInAction(

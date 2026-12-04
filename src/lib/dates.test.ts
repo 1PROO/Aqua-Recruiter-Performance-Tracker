@@ -52,6 +52,11 @@ describe("dates utilities (Africa/Cairo)", () => {
     expect(toCairoStartOfDayUtc("2026-04-24T12:00:00.000Z").toISOString()).toBe(
       "2026-04-23T22:00:00.000Z",
     );
+
+    // Fall-back day (2026-10-30 00:00 Cairo UTC+2 = 2026-10-29T22:00:00Z)
+    expect(toCairoStartOfDayUtc("2026-10-30T08:00:00.000Z").toISOString()).toBe(
+      "2026-10-29T22:00:00.000Z",
+    );
   });
 
   it("calculates week start on Saturday in Cairo timezone", () => {

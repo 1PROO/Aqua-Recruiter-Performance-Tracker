@@ -4,7 +4,7 @@ import { getMobilePrimaryTabs, getNavItemsForRole, isNavItemActive } from "./nav
 describe("shell role-based navigation", () => {
   const userId = "user-123";
 
-  it("returns the 5 recruiter routes and fits all in mobile primary tabs", () => {
+  it("returns the 5 recruiter routes with 4 mobile primary tabs", () => {
     const items = getNavItemsForRole("recruiter", userId);
     expect(items.map((item) => item.href)).toEqual([
       "/home",
@@ -13,12 +13,34 @@ describe("shell role-based navigation", () => {
       "/leaderboard",
       "/profile/user-123",
     ]);
-    expect(getMobilePrimaryTabs(items)).toHaveLength(5);
+    expect(getMobilePrimaryTabs(items).map((item) => item.href)).toEqual([
+      "/home",
+      "/candidates",
+      "/requests",
+      "/leaderboard",
+    ]);
     expect(items.some((item) => item.href.startsWith("/admin"))).toBe(false);
   });
 
-  it("returns all 8 admin routes with max 5 primary mobile tabs", () => {
+  it("returns 7 admin routes without audit log and with 4 mobile primary tabs", () => {
     const items = getNavItemsForRole("admin", userId);
+    expect(items.map((item) => item.href)).toEqual([
+      "/admin/pending",
+      "/admin/requests",
+      "/admin/recruiters",
+      "/candidates",
+      "/leaderboard",
+      "/admin/analytics",
+      "/admin/settings",
+    ]);
+    expect(items.map((item) => item.href)).not.toContain("/admin/audit");
+    const mobileTabs = getMobilePrimaryTabs(items);
+    expect(mobileTabs).toHaveLength(4);
+    expect(mobileTabs.map((item) => item.href)).not.toContain("/admin/settings");
+  });
+
+  it("returns all 8 routes for developer including audit log and 4 mobile primary tabs", () => {
+    const items = getNavItemsForRole("developer", userId);
     expect(items.map((item) => item.href)).toEqual([
       "/admin/pending",
       "/admin/requests",
@@ -29,9 +51,7 @@ describe("shell role-based navigation", () => {
       "/admin/settings",
       "/admin/audit",
     ]);
-    const mobileTabs = getMobilePrimaryTabs(items);
-    expect(mobileTabs).toHaveLength(5);
-    expect(mobileTabs.map((item) => item.href)).not.toContain("/admin/settings");
+    expect(getMobilePrimaryTabs(items)).toHaveLength(4);
   });
 
   it("returns strictly read-only routes for viewer and excludes /home and admin mutation routes", () => {
@@ -51,8 +71,7 @@ describe("shell role-based navigation", () => {
     expect(hrefs).not.toContain("/admin/recruiters");
     expect(hrefs).not.toContain("/admin/settings");
     expect(hrefs).not.toContain("/admin/audit");
-    expect(getMobilePrimaryTabs(items).length).toBeLessThanOrEqual(5);
-    expect(getMobilePrimaryTabs(items)).toHaveLength(5);
+    expect(getMobilePrimaryTabs(items)).toHaveLength(4);
   });
 
   it("matches active routes cleanly without cross-prefix collisions", () => {

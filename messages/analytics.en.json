@@ -1,0 +1,71 @@
+{
+  "analytics": {
+    "badges": {
+      "sectionTitle": "Monthly Team Badges",
+      "sectionSubtitle": "Recognizing standout achievements for the selected period",
+      "emptyPeriod": "No badges unlocked for this period yet — every candidate step moves the team forward.",
+      "items": {
+        "top_scorer": {
+          "title": "Top Overall Score",
+          "metric": "{value} of {denominator}"
+        },
+        "top_interviews": {
+          "title": "Most Interviews Attended",
+          "metric": "{value} attended",
+          "metricWithTotal": "{value} of {denominator} attended"
+        },
+        "best_retention": {
+          "title": "Best 30-Day Retention",
+          "metric": "{value}% · of {denominator}"
+        },
+        "most_improved": {
+          "title": "Most Improved",
+          "metric": "+{value} pts"
+        },
+        "call_champion": {
+          "title": "Call Champion",
+          "metric": "{value} calls"
+        }
+      }
+    },
+    "leaderboard": {
+      "title": "Team Leaderboard",
+      "subtitle": "Overall performance rankings and key pipeline counts across the team",
+      "periodLabel": "Leaderboard period",
+      "periods": {
+        "this_month": "This Month",
+        "last_month": "Last Month",
+        "all_time": "All Time"
+      },
+      "summary": {
+        "teamCount": "Active Recruiters",
+        "teamCountSub": "Included in current ranking",
+        "totalRegistered": "Total Registered",
+        "totalInterviews": "Interviews Attended",
+        "totalContracts": "Contracts Signed",
+        "totalRetained": "Retained 30 Days"
+      },
+      "yourStandingTitle": "Your Current Standing",
+      "yourRankBadge": "Rank #{rank} of {total}",
+      "top3Notice": "Showing the top 3 positions and your own rank per admin settings ({shown} of {total}).",
+      "rankingTitle": "Team Rankings",
+      "rankingCount": "{count} recruiters",
+      "noScoreYet": "No score yet",
+      "provisionalLabel": "Provisional",
+      "youLabel": "You",
+      "scoreUnit": "pts",
+      "viewProfileLabel": "View {name}'s profile",
+      "counts": {
+        "registered": "{count} registered",
+        "interviews": "{count} interviews",
+        "contracts": "{count} contracts",
+        "retained": "{count} retained 30d"
+      },
+      "emptyTitle": "No leaderboard data for this period yet",
+      "emptyDescription": "Once candidates and calls are logged for this period, team standings will appear here.",
+      "errorTitle": "Unable to load team leaderboard",
+      "errorDescription": "A temporary issue prevented loading team standings. Please try again.",
+      "retry": "Retry"
+    }
+  }
+}

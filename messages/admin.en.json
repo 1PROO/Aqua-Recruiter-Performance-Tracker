@@ -181,6 +181,11 @@
         "editSubmit": "Save changes",
         "submitting": "Saving..."
       },
+      "recommendations": {
+        "drawerHint": "Ranked by family score & active workload",
+        "showCardTrigger": "View recommended recruiters",
+        "hideCardTrigger": "Hide recommended recruiters"
+      },
       "empty": {
         "title": "No hiring requests yet",
         "description": "Open your first hiring request so recruiters can start registering candidates.",

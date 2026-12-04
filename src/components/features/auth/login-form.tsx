@@ -7,7 +7,7 @@ import { signInAction, type SignInState } from "@/app/(auth)/login/actions";
 import { Button, Input, PinInput } from "@/components/ui";
 
 /**
- * Client login form for username + 6-digit numeric PIN authentication.
+ * Client login form for username + password or numeric PIN authentication.
  */
 export function LoginForm() {
   const t = useTranslations("auth");
@@ -54,6 +54,8 @@ export function LoginForm() {
         placeholder={t("pinPlaceholder")}
         value={pin}
         onChange={setPin}
+        allowAlphanumeric
+        maxLength={72}
         disabled={isPending}
         required
         error={state?.fieldErrors?.pin}

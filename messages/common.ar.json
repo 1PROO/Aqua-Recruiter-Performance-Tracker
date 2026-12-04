@@ -7,7 +7,7 @@
     "save": "حفظ",
     "cancel": "إلغاء",
     "confirm": "تأكيد",
-    "close": "إغلاق",
+    "close": "إلغاء",
     "back": "رجوع",
     "search": "بحث",
     "filter": "تصفية",
@@ -17,6 +17,7 @@
     "stubNote": "جاري تجهيز لوحة المتابعة في المرحلة التالية.",
     "openMenu": "فتح القائمة",
     "menuTitle": "القائمة",
+    "more": "المزيد",
     "primaryNav": "التنقل الرئيسي",
     "sidebarNav": "القائمة الجانبية",
     "language": {
@@ -25,6 +26,7 @@
       "switchTo": "تغيير اللغة"
     },
     "roles": {
+      "developer": "المطور",
       "admin": "مدير النظام",
       "viewer": "المالك (عرض فقط)",
       "recruiter": "أخصائي توظيف"
@@ -41,7 +43,26 @@
       "adminRecruiters": "فريق التوظيف",
       "adminAnalytics": "التحليلات",
       "adminSettings": "الإعدادات",
-      "adminAudit": "سجل المراجعة"
+      "adminAudit": "سجل المراجعة",
+      "preferences": "المظهر واللغة"
+    },
+    "preferences": {
+      "title": "المظهر واللغة",
+      "subtitle": "خصّص لغة الواجهة ووضع الألوان المفضل لحسابك",
+      "languageTitle": "لغة الواجهة",
+      "languageDescription": "اختر اللغة واتجاه العرض في التطبيق",
+      "arabicLabel": "العربية",
+      "arabicDescription": "العرض من اليمين لليسار (RTL)",
+      "englishLabel": "English",
+      "englishDescription": "العرض من اليسار لليمين (LTR)",
+      "themeTitle": "وضع الألوان",
+      "themeDescription": "بدّل بين الوضع الفاتح والوضع الداكن لراحة العين",
+      "lightLabel": "الوضع الفاتح",
+      "lightDescription": "خلفية نهارية مريحة عالية التباين",
+      "darkLabel": "الوضع الداكن",
+      "darkDescription": "ألوان داكنة هادئة مناسبة للإضاءة المنخفضة",
+      "activeBadge": "مفعّل",
+      "savedToast": "تم حفظ التفضيل بنجاح"
     }
   }
 }

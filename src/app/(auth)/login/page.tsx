@@ -3,7 +3,14 @@ import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { LoginForm } from "@/components/features/auth/login-form";
 import { LocaleSwitcher } from "@/components/features/shell/locale-switcher";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui";
 import { getHomeRouteForRole } from "@/lib/permissions";
 import { isSupabaseConfigured } from "@/lib/supabase/middleware";
 import { createClient } from "@/lib/supabase/server";
@@ -33,12 +40,8 @@ export default async function LoginPage() {
   const [tAuth, tCommon] = await Promise.all([getTranslations("auth"), getTranslations("common")]);
 
   return (
-    <main className="bg-bg flex min-h-dvh flex-col items-center justify-center px-4 py-6 sm:px-6">
+    <main className="bg-bg text-text flex min-h-dvh flex-col items-center justify-center px-4 py-6 sm:px-6">
       <div className="flex w-full max-w-md min-w-0 flex-col gap-4">
-        <div className="flex items-center justify-end">
-          <LocaleSwitcher variant="secondary" />
-        </div>
-
         <Card className="w-full">
           <CardHeader className="items-center text-center">
             <Image
@@ -56,6 +59,10 @@ export default async function LoginPage() {
           <CardContent>
             <LoginForm />
           </CardContent>
+
+          <CardFooter className="border-border justify-center border-t pt-3 pb-3">
+            <LocaleSwitcher variant="ghost" className="text-text-muted text-xs" />
+          </CardFooter>
         </Card>
 
         <p className="text-text-muted text-center text-xs">{tAuth("loginBrandTagline")}</p>

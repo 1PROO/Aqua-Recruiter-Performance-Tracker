@@ -39,7 +39,7 @@ export const ADMIN_ANALYTICS_PRESETS: readonly DateRangePreset[] = [
   "custom",
 ] as const;
 
-export const ADMIN_ANALYTICS_TABS = ["funnel", "timeInStage"] as const;
+export const ADMIN_ANALYTICS_TABS = ["funnel", "timeInStage", "sources"] as const;
 export type AdminAnalyticsTab = (typeof ADMIN_ANALYTICS_TABS)[number];
 
 export interface AdminAnalyticsFilters {
@@ -95,6 +95,58 @@ export interface AdminSafeCandidateInput {
   job_id: string;
   request_id: string;
   family_id: string | null;
+  source_id?: string | null;
+  created_at?: string | null;
+  stage?: CandidateStage | null;
+}
+
+export interface AdminSourceRowInput {
+  id: string;
+  name_ar: string;
+  name_en: string;
+  is_active: boolean;
+}
+
+export interface AdminEmploymentRowInput {
+  candidate_id: string;
+  retention_status: Database["public"]["Enums"]["retention_status"];
+  work_started_at: string | null;
+  retention_due_at: string | null;
+}
+
+export interface AdminSourceAnalysisRow {
+  sourceId: string;
+  nameAr: string;
+  nameEn: string;
+  isActive: boolean;
+  registeredCount: number;
+  sharePct: number;
+  scheduledCount: number;
+  attendedCount: number;
+  showRate: AdminRateSummary;
+  workStartedCount: number;
+  maturedCount: number;
+  retainedCount: number;
+  retentionRate: AdminRateSummary;
+  hasSufficientRetentionSample: boolean;
+  retentionPending: boolean;
+}
+
+export interface BuildSourceAnalysisInput {
+  sources: readonly AdminSourceRowInput[];
+  candidates: readonly AdminSafeCandidateInput[];
+  events?: readonly AdminAnalyticsEventInput[];
+  employments?: readonly AdminEmploymentRowInput[];
+  filters: Pick<AdminAnalyticsFilters, "fromDateStr" | "toDateStr" | "recruiterId" | "familyId">;
+  minSample?: number;
+  now?: Date;
+}
+
+export interface BuildSourceAnalysisResult {
+  sources: AdminSourceAnalysisRow[];
+  totalRegistered: number;
+  topVolumeSource: AdminSourceAnalysisRow | null;
+  bestRetentionSource: AdminSourceAnalysisRow | null;
 }
 
 export interface AdminRateSummary {
@@ -191,6 +243,8 @@ export interface BuildAdminAnalyticsInput {
   filters: AdminAnalyticsFilters;
   events?: readonly AdminAnalyticsEventInput[];
   candidates?: readonly AdminSafeCandidateInput[];
+  sources?: readonly AdminSourceRowInput[];
+  employments?: readonly AdminEmploymentRowInput[];
   now?: Date;
 }
 
@@ -205,6 +259,7 @@ export interface BuildAdminAnalyticsResult {
   recruiterBreakdown: AdminRecruiterBreakdownRow[];
   familyBreakdown: AdminFamilyBreakdownRow[];
   timeInStage: StageDurationsResult;
+  sourceAnalysis: BuildSourceAnalysisResult;
 }
 
 function firstParam(raw?: string | string[] | null): string | null {
@@ -656,6 +711,9 @@ export function normalizeSafeCandidateRow(row: {
   owner_id: string;
   job_id: string;
   request_id: string;
+  source_id?: string | null;
+  created_at?: string | null;
+  stage?: CandidateStage | null;
   jobs?: { family_id: string } | { family_id: string }[] | null;
 }): AdminSafeCandidateInput {
   const joinedJob = Array.isArray(row.jobs) ? (row.jobs[0] ?? null) : (row.jobs ?? null);
@@ -665,6 +723,272 @@ export function normalizeSafeCandidateRow(row: {
     job_id: row.job_id,
     request_id: row.request_id,
     family_id: joinedJob?.family_id ?? null,
+    source_id: row.source_id ?? null,
+    created_at: row.created_at ?? null,
+    stage: row.stage ?? null,
+  };
+}
+
+function isTimestampInCairoRange(
+  iso: string | null | undefined,
+  fromMs: number | null,
+  toMs: number | null,
+): boolean {
+  if (!iso) {
+    return false;
+  }
+  const timestampMs = Date.parse(iso);
+  if (!Number.isFinite(timestampMs)) {
+    return false;
+  }
+  if (fromMs !== null && timestampMs < fromMs) {
+    return false;
+  }
+  if (toMs !== null && timestampMs > toMs) {
+    return false;
+  }
+  return true;
+}
+
+/**
+ * Computes source/platform acquisition volume, interview show rate, and 30-day
+ * retention metrics for the selected date range, recruiter, and job family filters.
+ */
+export function buildSourceAnalysis(input: BuildSourceAnalysisInput): BuildSourceAnalysisResult {
+  const {
+    sources,
+    candidates,
+    events = [],
+    employments = [],
+    filters,
+    minSample = 5,
+    now = new Date(),
+  } = input;
+
+  const fromMs = parseCairoDateBoundUtc(filters.fromDateStr, "start")?.getTime() ?? null;
+  const toMs = parseCairoDateBoundUtc(filters.toDateStr, "end")?.getTime() ?? null;
+  const nowMs = now.getTime();
+
+  const filteredCandidatesById = new Map<string, AdminSafeCandidateInput>();
+  for (const candidate of candidates) {
+    if (filters.recruiterId !== "all" && candidate.owner_id !== filters.recruiterId) {
+      continue;
+    }
+    if (filters.familyId !== "all" && candidate.family_id !== filters.familyId) {
+      continue;
+    }
+    if (!candidate.source_id) {
+      continue;
+    }
+    filteredCandidatesById.set(candidate.id, candidate);
+  }
+
+  interface SourceAccumulator {
+    source: AdminSourceRowInput;
+    registeredCandidates: Set<string>;
+    scheduledCount: number;
+    attendedCount: number;
+    workStartedCandidates: Set<string>;
+    maturedCandidates: Set<string>;
+    retainedCandidates: Set<string>;
+  }
+
+  const accBySource = new Map<string, SourceAccumulator>();
+  for (const source of sources) {
+    accBySource.set(source.id, {
+      source,
+      registeredCandidates: new Set<string>(),
+      scheduledCount: 0,
+      attendedCount: 0,
+      workStartedCandidates: new Set<string>(),
+      maturedCandidates: new Set<string>(),
+      retainedCandidates: new Set<string>(),
+    });
+  }
+
+  const employmentsByCandidateId = new Map<string, AdminEmploymentRowInput>();
+  for (const employment of employments) {
+    employmentsByCandidateId.set(employment.candidate_id, employment);
+  }
+
+  const candidatesWithRegisteredEvent = new Set<string>();
+
+  for (const event of events) {
+    const candidate = filteredCandidatesById.get(event.candidate_id);
+    if (!candidate || !candidate.source_id) {
+      continue;
+    }
+    const acc = accBySource.get(candidate.source_id);
+    if (!acc) {
+      continue;
+    }
+
+    if (event.event_type === "registered") {
+      candidatesWithRegisteredEvent.add(candidate.id);
+      if (isTimestampInCairoRange(event.occurred_at, fromMs, toMs)) {
+        acc.registeredCandidates.add(candidate.id);
+      }
+    }
+
+    if (!isTimestampInCairoRange(event.occurred_at, fromMs, toMs)) {
+      continue;
+    }
+
+    if (event.to_stage === "interview_scheduled") {
+      acc.scheduledCount += 1;
+    } else if (event.to_stage === "interview_attended") {
+      acc.attendedCount += 1;
+    } else if (event.to_stage === "working") {
+      acc.workStartedCandidates.add(candidate.id);
+    } else if (
+      !employmentsByCandidateId.has(candidate.id) &&
+      (event.to_stage === "retained_30d" || event.to_stage === "left_before_30d")
+    ) {
+      acc.maturedCandidates.add(candidate.id);
+      if (event.to_stage === "retained_30d") {
+        acc.retainedCandidates.add(candidate.id);
+      }
+    }
+  }
+
+  // Fallback for candidates whose registration timestamp comes from `created_at` without a registered event
+  for (const candidate of filteredCandidatesById.values()) {
+    if (candidatesWithRegisteredEvent.has(candidate.id) || !candidate.source_id) {
+      continue;
+    }
+    const acc = accBySource.get(candidate.source_id);
+    if (!acc) {
+      continue;
+    }
+    if (isTimestampInCairoRange(candidate.created_at, fromMs, toMs)) {
+      acc.registeredCandidates.add(candidate.id);
+    }
+  }
+
+  for (const employment of employments) {
+    const candidate = filteredCandidatesById.get(employment.candidate_id);
+    if (!candidate || !candidate.source_id) {
+      continue;
+    }
+    const acc = accBySource.get(candidate.source_id);
+    if (!acc) {
+      continue;
+    }
+
+    if (
+      employment.work_started_at &&
+      isTimestampInCairoRange(employment.work_started_at, fromMs, toMs)
+    ) {
+      acc.workStartedCandidates.add(candidate.id);
+    }
+
+    const dueMs = employment.retention_due_at ? Date.parse(employment.retention_due_at) : Number.NaN;
+    const isMatured =
+      Boolean(employment.work_started_at) &&
+      (employment.retention_status === "retained" ||
+        employment.retention_status === "left" ||
+        (Number.isFinite(dueMs) && dueMs <= nowMs));
+
+    if (isMatured) {
+      const maturedAt = employment.retention_due_at ?? employment.work_started_at;
+      if (isTimestampInCairoRange(maturedAt, fromMs, toMs)) {
+        acc.maturedCandidates.add(candidate.id);
+        if (employment.retention_status === "retained") {
+          acc.retainedCandidates.add(candidate.id);
+        }
+      }
+    }
+  }
+
+  let totalRegistered = 0;
+  for (const acc of accBySource.values()) {
+    totalRegistered += acc.registeredCandidates.size;
+  }
+
+  const rows: AdminSourceAnalysisRow[] = [];
+  for (const acc of accBySource.values()) {
+    const registeredCount = acc.registeredCandidates.size;
+    const scheduledCount = acc.scheduledCount;
+    const attendedCount = acc.attendedCount;
+    const workStartedCount = acc.workStartedCandidates.size;
+    const maturedCount = acc.maturedCandidates.size;
+    const retainedCount = acc.retainedCandidates.size;
+
+    const hasActivity =
+      registeredCount > 0 ||
+      scheduledCount > 0 ||
+      attendedCount > 0 ||
+      workStartedCount > 0 ||
+      maturedCount > 0;
+
+    if (!hasActivity) {
+      continue;
+    }
+
+    const sharePct = totalRegistered > 0 ? Math.round((registeredCount / totalRegistered) * 100) : 0;
+    const showRaw =
+      scheduledCount > 0 ? Math.min(100, (attendedCount / scheduledCount) * 100) : null;
+    const retentionRaw =
+      maturedCount > 0 ? Math.min(100, (retainedCount / maturedCount) * 100) : null;
+
+    rows.push({
+      sourceId: acc.source.id,
+      nameAr: acc.source.name_ar,
+      nameEn: acc.source.name_en,
+      isActive: acc.source.is_active,
+      registeredCount,
+      sharePct,
+      scheduledCount,
+      attendedCount,
+      showRate: toRateSummary(attendedCount, scheduledCount, showRaw),
+      workStartedCount,
+      maturedCount,
+      retainedCount,
+      retentionRate: toRateSummary(retainedCount, maturedCount, retentionRaw),
+      hasSufficientRetentionSample: maturedCount >= minSample,
+      retentionPending: workStartedCount > 0 && maturedCount === 0,
+    });
+  }
+
+  rows.sort((a, b) => {
+    if (b.registeredCount !== a.registeredCount) {
+      return b.registeredCount - a.registeredCount;
+    }
+    if (b.retainedCount !== a.retainedCount) {
+      return b.retainedCount - a.retainedCount;
+    }
+    if (b.attendedCount !== a.attendedCount) {
+      return b.attendedCount - a.attendedCount;
+    }
+    return a.nameAr.localeCompare(b.nameAr, "ar");
+  });
+
+  const topVolumeSource = rows[0] ?? null;
+
+  const maturedSources = rows.filter((row) => row.maturedCount > 0);
+  maturedSources.sort((a, b) => {
+    if (a.hasSufficientRetentionSample !== b.hasSufficientRetentionSample) {
+      return a.hasSufficientRetentionSample ? -1 : 1;
+    }
+    if (b.retentionRate.ratePct !== a.retentionRate.ratePct) {
+      return b.retentionRate.ratePct - a.retentionRate.ratePct;
+    }
+    if (b.retainedCount !== a.retainedCount) {
+      return b.retainedCount - a.retainedCount;
+    }
+    if (b.maturedCount !== a.maturedCount) {
+      return b.maturedCount - a.maturedCount;
+    }
+    return a.nameAr.localeCompare(b.nameAr, "ar");
+  });
+
+  const bestRetentionSource = maturedSources[0] ?? null;
+
+  return {
+    sources: rows,
+    totalRegistered,
+    topVolumeSource,
+    bestRetentionSource,
   };
 }
 
@@ -685,6 +1009,9 @@ export function buildAdminAnalyticsData(
     filters,
     events = [],
     candidates = [],
+    sources = [],
+    employments = [],
+    now,
   } = input;
 
   const profileById = new Map<string, AdminProfileRowInput>();
@@ -949,6 +1276,16 @@ export function buildAdminAnalyticsData(
     candidatesById,
   });
 
+  const sourceAnalysis = buildSourceAnalysis({
+    sources,
+    candidates,
+    events,
+    employments,
+    filters,
+    minSample: config.minSample,
+    now,
+  });
+
   return {
     filters,
     minSample: config.minSample,
@@ -960,6 +1297,7 @@ export function buildAdminAnalyticsData(
     recruiterBreakdown,
     familyBreakdown,
     timeInStage,
+    sourceAnalysis,
   };
 }
 

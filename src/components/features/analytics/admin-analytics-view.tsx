@@ -16,7 +16,9 @@ import {
   PhoneCall,
   RefreshCw,
   RotateCcw,
+  Share2,
   ShieldCheck,
+  TrendingUp,
   Users,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -55,12 +57,14 @@ import {
 import type { DateLocale } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import {
+  ADMIN_ANALYTICS_TABS,
   buildAdminAnalyticsHref,
   type AdminAnalyticsFilters,
   type AdminAnalyticsTab,
   type AdminFamilyBreakdownRow,
   type AdminRateSummary,
   type AdminRecruiterBreakdownRow,
+  type AdminSourceAnalysisRow,
   type BuildAdminAnalyticsResult,
 } from "./analytics-helpers";
 
@@ -100,6 +104,7 @@ export function AdminAnalyticsView({ data, loadError = false }: AdminAnalyticsVi
     recruiterBreakdown,
     familyBreakdown,
     timeInStage,
+    sourceAnalysis,
   } = data;
 
   const [activeTab, setActiveTab] = React.useState<AdminAnalyticsTab>(filters.tab);
@@ -345,6 +350,146 @@ export function AdminAnalyticsView({ data, loadError = false }: AdminAnalyticsVi
     [timeInStage.stages],
   );
 
+  const sourceColumns = React.useMemo<TableColumn<AdminSourceAnalysisRow>[]>(
+    () => [
+      {
+        id: "source",
+        header: t("admin.sources.columns.source"),
+        cell: (row) => {
+          const label = dateLocale === "en" ? row.nameEn : row.nameAr;
+          return (
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
+              <span className="text-text font-semibold">{label}</span>
+              {!row.isActive && (
+                <Badge variant="neutral">{t("admin.sources.inactiveBadge")}</Badge>
+              )}
+            </div>
+          );
+        },
+      },
+      {
+        id: "registered",
+        header: t("admin.sources.columns.registered"),
+        numeric: true,
+        cell: (row) => {
+          const label = dateLocale === "en" ? row.nameEn : row.nameAr;
+          return (
+            <div className="flex min-w-32 flex-col gap-1.5">
+              <div className="flex items-center justify-between gap-2 text-xs tabular-nums">
+                <span className="text-text text-sm font-semibold">{row.registeredCount}</span>
+                <span className="text-text-muted font-medium">
+                  {t("admin.sources.shareLabel", { share: row.sharePct })}
+                </span>
+              </div>
+              <ProgressBar
+                value={row.sharePct}
+                max={100}
+                size="sm"
+                tone="brand"
+                ariaLabel={t("admin.sources.shareProgressAria", {
+                  source: label,
+                  share: row.sharePct,
+                })}
+              />
+            </div>
+          );
+        },
+      },
+      {
+        id: "scheduled",
+        header: t("admin.sources.columns.scheduled"),
+        numeric: true,
+        cell: (row) => <span className="font-medium tabular-nums">{row.scheduledCount}</span>,
+      },
+      {
+        id: "attended",
+        header: t("admin.sources.columns.attended"),
+        numeric: true,
+        cell: (row) => <span className="font-medium tabular-nums">{row.attendedCount}</span>,
+      },
+      {
+        id: "showRate",
+        header: t("admin.sources.columns.showRate"),
+        numeric: true,
+        cell: (row) => {
+          const label = dateLocale === "en" ? row.nameEn : row.nameAr;
+          if (row.showRate.denominator === 0) {
+            return <span className="text-text-muted tabular-nums">—</span>;
+          }
+          return (
+            <div className="flex min-w-28 flex-col gap-1.5">
+              <span className="text-xs font-medium tabular-nums">
+                {t("admin.kpis.rateDetail", {
+                  rate: row.showRate.ratePct,
+                  numerator: row.showRate.numerator,
+                  denominator: row.showRate.denominator,
+                })}
+              </span>
+              <ProgressBar
+                value={row.showRate.ratePct}
+                max={100}
+                size="sm"
+                tone="brand"
+                ariaLabel={t("admin.sources.showProgressAria", {
+                  source: label,
+                  rate: row.showRate.ratePct,
+                })}
+              />
+            </div>
+          );
+        },
+      },
+      {
+        id: "workStarted",
+        header: t("admin.sources.columns.workStarted"),
+        numeric: true,
+        cell: (row) => <span className="font-medium tabular-nums">{row.workStartedCount}</span>,
+      },
+      {
+        id: "retentionRate",
+        header: t("admin.sources.columns.retentionRate"),
+        numeric: true,
+        cell: (row) => {
+          const label = dateLocale === "en" ? row.nameEn : row.nameAr;
+          if (row.retentionRate.denominator === 0) {
+            return row.retentionPending ? (
+              <Badge variant="neutral">{t("admin.kpis.retentionPending")}</Badge>
+            ) : (
+              <span className="text-text-muted tabular-nums">—</span>
+            );
+          }
+          return (
+            <div className="flex min-w-28 flex-col gap-1.5">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-xs font-medium tabular-nums">
+                  {t("admin.kpis.rateDetail", {
+                    rate: row.retentionRate.ratePct,
+                    numerator: row.retentionRate.numerator,
+                    denominator: row.retentionRate.denominator,
+                  })}
+                </span>
+                {!row.hasSufficientRetentionSample && (
+                  <Badge variant="neutral">{t("admin.sources.insufficientSample")}</Badge>
+                )}
+              </div>
+              <ProgressBar
+                value={row.retentionRate.ratePct}
+                max={100}
+                size="sm"
+                tone="success"
+                ariaLabel={t("admin.sources.retentionProgressAria", {
+                  source: label,
+                  rate: row.retentionRate.ratePct,
+                })}
+              />
+            </div>
+          );
+        },
+      },
+    ],
+    [dateLocale, t],
+  );
+
   return (
     <div className="flex min-w-0 flex-col gap-6">
       {/* Page Header */}
@@ -459,8 +604,8 @@ export function AdminAnalyticsView({ data, loadError = false }: AdminAnalyticsVi
         <Tabs
           value={activeTab}
           onValueChange={(value) => {
-            if (value === "funnel" || value === "timeInStage") {
-              setActiveTab(value);
+            if ((ADMIN_ANALYTICS_TABS as readonly string[]).includes(value)) {
+              setActiveTab(value as AdminAnalyticsTab);
             }
           }}
         >
@@ -472,6 +617,10 @@ export function AdminAnalyticsView({ data, loadError = false }: AdminAnalyticsVi
             <TabsTrigger value="timeInStage">
               <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{t("admin.tabs.timeInStage")}</span>
+            </TabsTrigger>
+            <TabsTrigger value="sources">
+              <Share2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{t("admin.tabs.sources")}</span>
             </TabsTrigger>
           </TabsList>
 
@@ -707,6 +856,98 @@ export function AdminAnalyticsView({ data, loadError = false }: AdminAnalyticsVi
                         </li>
                       ))}
                     </ol>
+                  </CardContent>
+                </Card>
+              </>
+            )}
+          </TabsContent>
+
+          {/* Tab 3: Sources & Platforms */}
+          <TabsContent value="sources" className="flex min-w-0 flex-col gap-6">
+            {sourceAnalysis.sources.length === 0 ? (
+              <EmptyState
+                icon={Share2}
+                title={t("admin.sources.emptyTitle")}
+                description={t("admin.sources.emptyDescription")}
+              />
+            ) : (
+              <>
+                <section
+                  aria-label={t("admin.sources.title")}
+                  className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+                >
+                  <Stat
+                    title={t("admin.sources.stats.topVolumeTitle")}
+                    value={
+                      sourceAnalysis.topVolumeSource
+                        ? dateLocale === "en"
+                          ? sourceAnalysis.topVolumeSource.nameEn
+                          : sourceAnalysis.topVolumeSource.nameAr
+                        : "—"
+                    }
+                    subtitle={
+                      sourceAnalysis.topVolumeSource
+                        ? t("admin.sources.stats.topVolumeSub", {
+                            count: sourceAnalysis.topVolumeSource.registeredCount,
+                            share: sourceAnalysis.topVolumeSource.sharePct,
+                          })
+                        : undefined
+                    }
+                    icon={TrendingUp}
+                  />
+                  <Stat
+                    title={t("admin.sources.stats.bestRetentionTitle")}
+                    value={
+                      sourceAnalysis.bestRetentionSource
+                        ? dateLocale === "en"
+                          ? sourceAnalysis.bestRetentionSource.nameEn
+                          : sourceAnalysis.bestRetentionSource.nameAr
+                        : "—"
+                    }
+                    subtitle={
+                      sourceAnalysis.bestRetentionSource
+                        ? t("admin.kpis.rateDetail", {
+                            rate: sourceAnalysis.bestRetentionSource.retentionRate.ratePct,
+                            numerator: sourceAnalysis.bestRetentionSource.retentionRate.numerator,
+                            denominator: sourceAnalysis.bestRetentionSource.retentionRate.denominator,
+                          })
+                        : t("admin.sources.stats.noMaturedRetention")
+                    }
+                    delta={
+                      sourceAnalysis.bestRetentionSource &&
+                      !sourceAnalysis.bestRetentionSource.hasSufficientRetentionSample
+                        ? { value: t("admin.sources.insufficientSample"), tone: "neutral" }
+                        : undefined
+                    }
+                    icon={ShieldCheck}
+                  />
+                  <Stat
+                    title={t("admin.sources.stats.totalLeadsTitle")}
+                    value={sourceAnalysis.totalRegistered}
+                    subtitle={t("admin.sources.stats.totalLeadsSub", {
+                      count: sourceAnalysis.sources.length,
+                    })}
+                    icon={Share2}
+                  />
+                </section>
+
+                <Card data-testid="sources-analysis-card">
+                  <CardHeader>
+                    <div className="flex items-center gap-2">
+                      <Share2 className="text-brand-600 h-5 w-5 shrink-0" aria-hidden="true" />
+                      <CardTitle>{t("admin.sources.title")}</CardTitle>
+                    </div>
+                    <CardDescription>{t("admin.sources.subtitle")}</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <Table
+                      data={sourceAnalysis.sources}
+                      columns={sourceColumns}
+                      getRowKey={(row) => row.sourceId}
+                      caption={t("admin.sources.caption")}
+                      emptyTitle={t("admin.sources.emptyTitle")}
+                      emptyDescription={t("admin.sources.emptyDescription")}
+                    />
                   </CardContent>
                 </Card>
               </>

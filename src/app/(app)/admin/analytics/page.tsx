@@ -18,6 +18,7 @@ import { parseScoringConfig } from "@/lib/scoring";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isSupabaseConfigured } from "@/lib/supabase/middleware";
 import { createClient } from "@/lib/supabase/server";
+import type { Database } from "@/types/database.types";
 
 export const dynamic = "force-dynamic";
 
@@ -30,6 +31,9 @@ interface SafeCandidateQueryRow {
   owner_id: string;
   job_id: string;
   request_id: string;
+  source_id: string;
+  created_at: string;
+  stage: Database["public"]["Enums"]["candidate_stage"];
   jobs: { family_id: string } | { family_id: string }[] | null;
 }
 
@@ -102,6 +106,8 @@ export default async function AdminAnalyticsPage({ searchParams }: AdminAnalytic
     behaviorRatings,
     eventsRes,
     candidatesRes,
+    sourcesRes,
+    employmentsRes,
   ] = await Promise.all([
     supabase
       .from("v_recruiter_funnel")
@@ -124,7 +130,14 @@ export default async function AdminAnalyticsPage({ searchParams }: AdminAnalytic
       .order("occurred_at", { ascending: true }),
     supabase
       .from("v_candidates_safe")
-      .select("id, owner_id, job_id, request_id, jobs(family_id)"),
+      .select("id, owner_id, job_id, request_id, source_id, created_at, stage, jobs(family_id)"),
+    supabase
+      .from("sources")
+      .select("id, name_ar, name_en, is_active")
+      .order("name_ar", { ascending: true }),
+    supabase
+      .from("employments")
+      .select("candidate_id, retention_status, work_started_at, retention_due_at"),
   ]);
 
   const profileRows: AdminProfileRowInput[] = profilesRes.data ?? [];
@@ -148,7 +161,13 @@ export default async function AdminAnalyticsPage({ searchParams }: AdminAnalytic
   );
 
   const loadError = Boolean(
-    funnelRes.error || familiesRes.error || profilesRes.error || eventsRes.error || candidatesRes.error,
+    funnelRes.error ||
+      familiesRes.error ||
+      profilesRes.error ||
+      eventsRes.error ||
+      candidatesRes.error ||
+      sourcesRes.error ||
+      employmentsRes.error,
   );
 
   const data = buildAdminAnalyticsData({
@@ -160,6 +179,8 @@ export default async function AdminAnalyticsPage({ searchParams }: AdminAnalytic
     filters,
     events: eventsRes.data ?? [],
     candidates: safeCandidates,
+    sources: sourcesRes.data ?? [],
+    employments: employmentsRes.data ?? [],
   });
 
   return <AdminAnalyticsView data={data} loadError={loadError} />;

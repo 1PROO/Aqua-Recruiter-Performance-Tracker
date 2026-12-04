@@ -171,7 +171,8 @@
       "tabs": {
         "label": "أقسام التحليلات",
         "funnel": "تحليلات القمع",
-        "timeInStage": "الوقت في المراحل"
+        "timeInStage": "الوقت في المراحل",
+        "sources": "المصادر والمنصات"
       },
       "kpis": {
         "sectionLabel": "مؤشرات التحويل الرئيسية",
@@ -249,6 +250,36 @@
         "progressAria": "{stage} - متوسط {avg} يوم",
         "emptyTitle": "لا توجد انتقالات مراحل كافية للقياس",
         "emptyDescription": "سيظهر تحليل الوقت المستغرق في كل مرحلة بمجرد انتقال المرشحين بين المراحل ضمن هذه الفترة."
+      },
+      "sources": {
+        "title": "تحليل المصادر والمنصات",
+        "subtitle": "حجم المرشحين ونسبة الحضور والاستمرارية 30 يوم لكل منصة استقطاب",
+        "caption": "جدول تحليل مصادر المرشحين",
+        "stats": {
+          "topVolumeTitle": "أعلى مصدر في الحجم",
+          "topVolumeSub": "{count} مرشح · {share}% من الإجمالي",
+          "bestRetentionTitle": "أفضل مصدر في الاستمرارية",
+          "noMaturedRetention": "بانتظار إتمام 30 يوم",
+          "totalLeadsTitle": "إجمالي المرشحين عبر المصادر",
+          "totalLeadsSub": "عبر {count} منصة ومصدر"
+        },
+        "columns": {
+          "source": "المصدر / المنصة",
+          "registered": "المسجلون والحصة",
+          "scheduled": "مقابلات محددة",
+          "attended": "حضر المقابلة",
+          "showRate": "نسبة الحضور",
+          "workStarted": "بدأ العمل",
+          "retentionRate": "الاستمرارية 30 يوم"
+        },
+        "shareLabel": "{share}% من الإجمالي",
+        "shareProgressAria": "{source} - {share}% من إجمالي المرشحين",
+        "showProgressAria": "{source} - نسبة الحضور {rate}%",
+        "retentionProgressAria": "{source} - الاستمرارية 30 يوم {rate}%",
+        "inactiveBadge": "غير نشط",
+        "insufficientSample": "عينة صغيرة",
+        "emptyTitle": "لا توجد بيانات مصادر للفترة والفلاتر المختارة",
+        "emptyDescription": "جرّب توسيع الفترة الزمنية أو تغيير أخصائي التوظيف أو المجال الوظيفي."
       },
       "errorTitle": "تعذر تحميل تحليلات الإدارة",
       "errorDescription": "حدث خطأ مؤقت أثناء تحميل بيانات التحليلات، يرجى المحاولة مرة أخرى.",

@@ -41,6 +41,53 @@
       "rejected": "Rejected",
       "did_not_start": "Did Not Start",
       "left_before_30d": "Left Before 30d"
+    },
+    "batch2": {
+      "table": {
+        "noData": "No rows to display",
+        "loading": "Loading table data"
+      },
+      "avatar": {
+        "fallbackAlt": "User avatar"
+      },
+      "dateRange": {
+        "label": "Date range",
+        "presets": {
+          "today": "Today",
+          "this_week": "This week",
+          "this_month": "This month",
+          "last_month": "Last month",
+          "all_time": "All time",
+          "custom": "Custom"
+        },
+        "from": "From date",
+        "to": "To date",
+        "invalidRange": "Start date must be on or before end date"
+      },
+      "progress": {
+        "of": "of"
+      },
+      "rank": {
+        "you": "You",
+        "provisional": "Provisional",
+        "scoreUnit": "pts"
+      },
+      "funnel": {
+        "stage": "Stage",
+        "count": "Count",
+        "conversion": "Conversion",
+        "sharpestDrop": "Sharpest drop-off",
+        "emptyTitle": "No funnel data yet",
+        "summaryLabel": "Funnel stages summary",
+        "of": "of"
+      },
+      "trend": {
+        "emptyTitle": "No trend data yet",
+        "summaryLabel": "Trend data summary",
+        "date": "Date",
+        "value": "Value",
+        "secondaryValue": "Secondary value"
+      }
     }
   }
 }

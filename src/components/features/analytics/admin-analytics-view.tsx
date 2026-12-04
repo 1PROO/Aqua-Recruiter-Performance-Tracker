@@ -55,6 +55,7 @@ import {
   type FunnelStep,
   type TableColumn,
 } from "@/components/ui";
+import { ExportReportsPanel } from "@/components/features/admin/export/export-reports-panel";
 import type { DateLocale } from "@/lib/dates";
 import { HEATMAP_SCALE } from "@/lib/theme/theme";
 import { cn } from "@/lib/utils";
@@ -73,6 +74,7 @@ import {
 export interface AdminAnalyticsViewProps {
   data: BuildAdminAnalyticsResult;
   loadError?: boolean;
+  canViewPhones?: boolean;
 }
 
 function toDateRangeValue(filters: AdminAnalyticsFilters): DateRangeValue {
@@ -86,7 +88,11 @@ function toDateRangeValue(filters: AdminAnalyticsFilters): DateRangeValue {
   return resolveDateRangePreset(filters.preset);
 }
 
-export function AdminAnalyticsView({ data, loadError = false }: AdminAnalyticsViewProps) {
+export function AdminAnalyticsView({
+  data,
+  loadError = false,
+  canViewPhones = false,
+}: AdminAnalyticsViewProps) {
   const t = useTranslations("analytics");
   const rawLocale = useLocale();
   const dateLocale: DateLocale = rawLocale === "en" ? "en" : "ar";
@@ -604,8 +610,9 @@ export function AdminAnalyticsView({ data, loadError = false }: AdminAnalyticsVi
           />
         </div>
       ) : (
-        <Tabs
-          value={activeTab}
+        <>
+          <Tabs
+            value={activeTab}
           onValueChange={(value) => {
             if ((ADMIN_ANALYTICS_TABS as readonly string[]).includes(value)) {
               setActiveTab(value as AdminAnalyticsTab);
@@ -1100,6 +1107,9 @@ export function AdminAnalyticsView({ data, loadError = false }: AdminAnalyticsVi
             )}
           </TabsContent>
         </Tabs>
+
+          <ExportReportsPanel canViewPhones={canViewPhones} filters={filters} />
+        </>
       )}
     </div>
   );

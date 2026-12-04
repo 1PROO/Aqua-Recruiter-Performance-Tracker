@@ -2,6 +2,7 @@ import * as React from "react";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import adminAr from "../../../../messages/admin.ar.json";
 import analyticsAr from "../../../../messages/analytics.ar.json";
 import uiAr from "../../../../messages/ui.ar.json";
 import { DEFAULT_SCORING_CONFIG } from "@/lib/scoring";
@@ -34,7 +35,7 @@ beforeEach(() => {
 
 function renderWithIntl(ui: React.ReactElement) {
   return render(
-    <NextIntlClientProvider locale="ar" messages={{ ...uiAr, ...analyticsAr }}>
+    <NextIntlClientProvider locale="ar" messages={{ ...uiAr, ...analyticsAr, ...adminAr }}>
       {ui}
     </NextIntlClientProvider>,
   );
@@ -472,5 +473,29 @@ describe("AdminAnalyticsView (E-05)", () => {
     });
     fireEvent.click(retryButton);
     expect(mockRefresh).toHaveBeenCalledTimes(1);
+  });
+
+  it("renders ExportReportsPanel with active filters and respects canViewPhones flag (E-08)", () => {
+    const data = buildSampleData();
+    const { rerender } = renderWithIntl(<AdminAnalyticsView data={data} />);
+
+    // Default canViewPhones = false shows viewer phone-omission notice
+    const panel = screen.getByTestId("export-reports-panel");
+    expect(within(panel).getByTestId("viewer-phone-omission-notice")).toBeTruthy();
+
+    const funnelLink = within(panel).getByRole("link", {
+      name: adminAr.admin.export.reports.funnel.label,
+    });
+    expect(funnelLink.getAttribute("href")).toBe(
+      "/api/reports/export?report=funnel&locale=ar&preset=this_month",
+    );
+
+    // When canViewPhones = true (admin), notice is omitted
+    rerender(
+      <NextIntlClientProvider locale="ar" messages={{ ...uiAr, ...analyticsAr, ...adminAr }}>
+        <AdminAnalyticsView data={data} canViewPhones={true} />
+      </NextIntlClientProvider>,
+    );
+    expect(screen.queryByTestId("viewer-phone-omission-notice")).toBeNull();
   });
 });

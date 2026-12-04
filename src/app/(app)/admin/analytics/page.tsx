@@ -10,6 +10,7 @@ import { AdminAnalyticsView } from "@/components/features/analytics/admin-analyt
 import type { BehaviorRatingServerRow } from "@/components/features/analytics/leaderboard-helpers";
 import {
   canAccessAdmin,
+  canViewPhoneNumbers,
   getHomeRouteForRole,
   isValidRole,
   isViewer,
@@ -183,5 +184,7 @@ export default async function AdminAnalyticsPage({ searchParams }: AdminAnalytic
     employments: employmentsRes.data ?? [],
   });
 
-  return <AdminAnalyticsView data={data} loadError={loadError} />;
+  const canViewPhones = canViewPhoneNumbers(profile.role);
+
+  return <AdminAnalyticsView data={data} loadError={loadError} canViewPhones={canViewPhones} />;
 }

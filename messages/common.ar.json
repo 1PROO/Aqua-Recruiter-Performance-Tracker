@@ -44,11 +44,11 @@
       "adminAnalytics": "التحليلات",
       "adminSettings": "الإعدادات",
       "adminAudit": "سجل المراجعة",
-      "preferences": "المظهر واللغة"
+      "preferences": "الإعدادات والتطبيق"
     },
     "preferences": {
-      "title": "المظهر واللغة",
-      "subtitle": "خصّص لغة الواجهة ووضع الألوان المفضل لحسابك",
+      "title": "الإعدادات والتطبيق",
+      "subtitle": "خصّص لغة الواجهة ووضع الألوان وثبّت التطبيق على جهازك",
       "languageTitle": "لغة الواجهة",
       "languageDescription": "اختر اللغة واتجاه العرض في التطبيق",
       "arabicLabel": "العربية",
@@ -62,7 +62,31 @@
       "darkLabel": "الوضع الداكن",
       "darkDescription": "ألوان داكنة هادئة مناسبة للإضاءة المنخفضة",
       "activeBadge": "مفعّل",
-      "savedToast": "تم حفظ التفضيل بنجاح"
+      "savedToast": "تم حفظ التفضيل بنجاح",
+      "pwa": {
+        "title": "تثبيت التطبيق على جهازك",
+        "description": "أضف تطبيق أكوا إلى شاشتك الرئيسية للوصول السريع كتطبيق مستقل بدون شريط المتصفح.",
+        "installedBadge": "التطبيق مثبّت ويعمل كوضع مستقل",
+        "readyBadge": "جاهز للتثبيت",
+        "installButton": "تثبيت التطبيق الآن",
+        "installedNote": "تم تثبيت التطبيق بنجاح على هذا الجهاز وتفتحه الآن من الشاشة الرئيسية.",
+        "installAcceptedToast": "تم بدء تثبيت التطبيق بنجاح",
+        "installDismissedToast": "تم إلغاء تثبيت التطبيق",
+        "androidFallbackTitle": "في متصفح Chrome أو Edge (أندرويد أو الكمبيوتر)",
+        "androidFallbackDescription": "إذا لم يظهر زر التثبيت المباشر، افتح قائمة المتصفح ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».",
+        "iosGuideTitle": "طريقة التثبيت على iPhone و iPad (Safari)",
+        "iosGuideBadge": "iOS Safari",
+        "iosSteps": {
+          "step1Title": "افتح التطبيق في Safari",
+          "step1Description": "تأكد أنك تستخدم متصفح Safari وليس متصفحاً داخل تطبيق آخر.",
+          "step2Title": "اضغط على زر المشاركة (Share)",
+          "step2Description": "اضغط أيقونة المشاركة في شريط متصفح Safari.",
+          "step3Title": "اختر «إضافة إلى الشاشة الرئيسية»",
+          "step3Description": "مرّر القائمة لأسفل واختر Add to Home Screen.",
+          "step4Title": "اضغط «إضافة» للتأكيد",
+          "step4Description": "سيظهر تطبيق أكوا على شاشتك الرئيسية بأيقونته المستقلة."
+        }
+      }
     }
   }
 }

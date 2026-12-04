@@ -44,11 +44,11 @@
       "adminAnalytics": "Analytics",
       "adminSettings": "Settings",
       "adminAudit": "Audit Log",
-      "preferences": "Theme & Language"
+      "preferences": "Preferences & App"
     },
     "preferences": {
-      "title": "Theme & Language",
-      "subtitle": "Customize your preferred interface language and color appearance",
+      "title": "Preferences & App",
+      "subtitle": "Customize your display language, color theme, and install the app on your device",
       "languageTitle": "Interface Language",
       "languageDescription": "Choose the display language and layout direction",
       "arabicLabel": "العربية",
@@ -62,7 +62,31 @@
       "darkLabel": "Dark Mode",
       "darkDescription": "Low-glare dark appearance for low-light environments",
       "activeBadge": "Active",
-      "savedToast": "Preference saved"
+      "savedToast": "Preference saved",
+      "pwa": {
+        "title": "Install App on Your Device",
+        "description": "Add Aqua Tracker to your home screen for quick standalone access without browser bars.",
+        "installedBadge": "Installed · Standalone mode",
+        "readyBadge": "Ready to install",
+        "installButton": "Install App Now",
+        "installedNote": "Aqua Tracker is installed on this device and running as a standalone app.",
+        "installAcceptedToast": "App installation started",
+        "installDismissedToast": "App installation was cancelled",
+        "androidFallbackTitle": "In Chrome or Edge (Android & Desktop)",
+        "androidFallbackDescription": "If the install button is unavailable, open the browser menu and choose \"Install app\" or \"Add to Home screen\".",
+        "iosGuideTitle": "How to Install on iPhone & iPad (Safari)",
+        "iosGuideBadge": "iOS Safari",
+        "iosSteps": {
+          "step1Title": "Open the app in Safari",
+          "step1Description": "Make sure you are browsing in Safari rather than an in-app browser.",
+          "step2Title": "Tap the Share button",
+          "step2Description": "Tap the Share icon in the Safari toolbar.",
+          "step3Title": "Choose \"Add to Home Screen\"",
+          "step3Description": "Scroll down the share sheet and tap Add to Home Screen.",
+          "step4Title": "Tap \"Add\" to confirm",
+          "step4Description": "Aqua Tracker will appear on your home screen as a standalone app."
+        }
+      }
     }
   }
 }

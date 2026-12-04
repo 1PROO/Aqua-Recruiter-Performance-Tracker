@@ -901,6 +901,7 @@ export type Database = {
       };
       is_active_user: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
+      is_developer: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_recruiter: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_viewer: { Args: Record<PropertyKey, never>; Returns: boolean };
       register_candidate: {
@@ -960,7 +961,7 @@ export type Database = {
       request_status: "open" | "closed" | "cancelled";
       retention_status: "pending" | "retained" | "left";
       training_status: "pending" | "attended" | "not_attended";
-      user_role: "admin" | "viewer" | "recruiter";
+      user_role: "admin" | "viewer" | "recruiter" | "developer";
       volume_type: "bulk" | "single";
     };
     CompositeTypes: {
@@ -1112,7 +1113,7 @@ export const Constants = {
       request_status: ["open", "closed", "cancelled"],
       retention_status: ["pending", "retained", "left"],
       training_status: ["pending", "attended", "not_attended"],
-      user_role: ["admin", "viewer", "recruiter"],
+      user_role: ["admin", "viewer", "recruiter", "developer"],
       volume_type: ["bulk", "single"],
     },
   },

@@ -1,0 +1,71 @@
+{
+  "analytics": {
+    "badges": {
+      "sectionTitle": "أوسمة التميز الشهرية",
+      "sectionSubtitle": "تقدير لأبرز الإنجازات خلال الفترة المختارة",
+      "emptyPeriod": "لم تُحسم أوسمة هذه الفترة بعد — كل خطوة جديدة تقرّبك من الصدارة.",
+      "items": {
+        "top_scorer": {
+          "title": "أعلى تقييم شامل",
+          "metric": "{value} من {denominator}"
+        },
+        "top_interviews": {
+          "title": "الأكثر حضوراً للمقابلات",
+          "metric": "{value} مقابلة",
+          "metricWithTotal": "{value} من {denominator} مقابلة"
+        },
+        "best_retention": {
+          "title": "أفضل استمرارية 30 يوم",
+          "metric": "{value}% · من {denominator}"
+        },
+        "most_improved": {
+          "title": "الأكثر تطوراً",
+          "metric": "+{value} نقطة"
+        },
+        "call_champion": {
+          "title": "بطل المكالمات",
+          "metric": "{value} مكالمة"
+        }
+      }
+    },
+    "leaderboard": {
+      "title": "لوحة صدارة الفريق",
+      "subtitle": "ترتيب الأداء العام والأرقام الرئيسية لتشجيع الفريق",
+      "periodLabel": "فترة الترتيب",
+      "periods": {
+        "this_month": "هذا الشهر",
+        "last_month": "الشهر الماضي",
+        "all_time": "كل الوقت"
+      },
+      "summary": {
+        "teamCount": "أخصائيو التوظيف النشطون",
+        "teamCountSub": "في التصنيف الحالي",
+        "totalRegistered": "إجمالي المرشحين المسجلين",
+        "totalInterviews": "المقابلات التي تم حضورها",
+        "totalContracts": "العقود الموقعة",
+        "totalRetained": "المستمرون 30 يوم"
+      },
+      "yourStandingTitle": "ترتيبك الحالي",
+      "yourRankBadge": "المركز #{rank} من {total}",
+      "top3Notice": "يتم عرض المراكز الثلاثة الأولى وترتيبك الحالي وفق إعدادات الإدارة ({shown} من أصل {total}).",
+      "rankingTitle": "الترتيب العام",
+      "rankingCount": "{count} مشارك",
+      "noScoreYet": "لا يوجد تقييم بعد",
+      "provisionalLabel": "مؤقت",
+      "youLabel": "أنت",
+      "scoreUnit": "نقطة",
+      "viewProfileLabel": "عرض ملف {name}",
+      "counts": {
+        "registered": "{count} مرشح",
+        "interviews": "{count} مقابلة",
+        "contracts": "{count} عقد",
+        "retained": "{count} مستمر 30 يوم"
+      },
+      "emptyTitle": "لا توجد بيانات ترتيب لهذه الفترة بعد",
+      "emptyDescription": "بمجرد بدء تسجيل المرشحين والمكالمات ستظهر أرقام الفريق وترتيبهم هنا.",
+      "errorTitle": "تعذر تحميل لوحة الصدارة",
+      "errorDescription": "حدث خطأ مؤقت أثناء تحميل بيانات الترتيب، يرجى المحاولة مرة أخرى.",
+      "retry": "إعادة المحاولة"
+    }
+  }
+}

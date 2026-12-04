@@ -1,0 +1,719 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import {
+  AlertCircle,
+  AlertTriangle,
+  BarChart3,
+  Briefcase,
+  CalendarCheck,
+  Clock,
+  FileCheck2,
+  Filter,
+  GitBranch,
+  PhoneCall,
+  RefreshCw,
+  RotateCcw,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  DateRangePicker,
+  EmptyState,
+  FunnelChart,
+  Label,
+  ProgressBar,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  StageChip,
+  Stat,
+  Table,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  formatCairoDateInput,
+  parseCairoDateInput,
+  resolveDateRangePreset,
+  type DateRangeValue,
+  type FunnelStep,
+  type TableColumn,
+} from "@/components/ui";
+import type { DateLocale } from "@/lib/dates";
+import { cn } from "@/lib/utils";
+import {
+  buildAdminAnalyticsHref,
+  type AdminAnalyticsFilters,
+  type AdminAnalyticsTab,
+  type AdminFamilyBreakdownRow,
+  type AdminRateSummary,
+  type AdminRecruiterBreakdownRow,
+  type BuildAdminAnalyticsResult,
+} from "./analytics-helpers";
+
+export interface AdminAnalyticsViewProps {
+  data: BuildAdminAnalyticsResult;
+  loadError?: boolean;
+}
+
+function toDateRangeValue(filters: AdminAnalyticsFilters): DateRangeValue {
+  if (filters.preset === "custom") {
+    return {
+      preset: "custom",
+      from: filters.fromDateStr ? parseCairoDateInput(filters.fromDateStr, "start") : null,
+      to: filters.toDateStr ? parseCairoDateInput(filters.toDateStr, "end") : null,
+    };
+  }
+  return resolveDateRangePreset(filters.preset);
+}
+
+export function AdminAnalyticsView({ data, loadError = false }: AdminAnalyticsViewProps) {
+  const t = useTranslations("analytics");
+  const rawLocale = useLocale();
+  const dateLocale: DateLocale = rawLocale === "en" ? "en" : "ar";
+  const router = useRouter();
+
+  const recruiterSelectId = React.useId();
+  const familySelectId = React.useId();
+
+  const {
+    filters,
+    minSample,
+    recruiterOptions,
+    familyOptions,
+    hasFunnelData,
+    kpis,
+    funnel,
+    recruiterBreakdown,
+    familyBreakdown,
+    timeInStage,
+  } = data;
+
+  const [activeTab, setActiveTab] = React.useState<AdminAnalyticsTab>(filters.tab);
+
+  const dateRangeValue = React.useMemo(() => toDateRangeValue(filters), [filters]);
+
+  const hasNonDefaultFilters =
+    filters.preset !== "this_month" ||
+    filters.recruiterId !== "all" ||
+    filters.familyId !== "all";
+
+  function navigateWithFilters(patch: Partial<AdminAnalyticsFilters>) {
+    const next: AdminAnalyticsFilters = {
+      ...filters,
+      ...patch,
+      tab: activeTab,
+    };
+    router.replace(buildAdminAnalyticsHref(next));
+  }
+
+  function handleDateRangeChange(next: DateRangeValue) {
+    const fromDateStr =
+      next.preset === "custom" ? (formatCairoDateInput(next.from) || null) : null;
+    const toDateStr =
+      next.preset === "custom" ? (formatCairoDateInput(next.to) || null) : null;
+    navigateWithFilters({
+      preset: next.preset,
+      fromDateStr,
+      toDateStr,
+    });
+  }
+
+  function handleClearFilters() {
+    navigateWithFilters({
+      preset: "this_month",
+      fromDateStr: null,
+      toDateStr: null,
+      recruiterId: "all",
+      familyId: "all",
+    });
+  }
+
+  const funnelSteps: FunnelStep[] = React.useMemo(() => {
+    if (!funnel) {
+      return [];
+    }
+    return [
+      { id: "registered", label: t("admin.funnelChart.steps.registered"), count: funnel.registered },
+      {
+        id: "interview_scheduled",
+        label: t("admin.funnelChart.steps.interview_scheduled"),
+        count: funnel.interview_scheduled,
+      },
+      {
+        id: "interview_attended",
+        label: t("admin.funnelChart.steps.interview_attended"),
+        count: funnel.interview_attended,
+      },
+      { id: "accepted", label: t("admin.funnelChart.steps.accepted"), count: funnel.accepted },
+      {
+        id: "contract_signed",
+        label: t("admin.funnelChart.steps.contract_signed"),
+        count: funnel.contract_signed,
+      },
+      { id: "working", label: t("admin.funnelChart.steps.working"), count: funnel.working },
+      {
+        id: "retained_30d",
+        label: t("admin.funnelChart.steps.retained_30d"),
+        count: funnel.retained_30d,
+      },
+    ];
+  }, [funnel, t]);
+
+  const recruiterColumns = React.useMemo<TableColumn<AdminRecruiterBreakdownRow>[]>(
+    () => [
+      {
+        id: "recruiter",
+        header: t("admin.recruiterTable.columns.recruiter"),
+        cell: (row) => (
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <Link
+              href={`/profile/${row.recruiterId}`}
+              className="text-brand-700 hover:text-brand-600 focus-visible:outline-brand-600 inline-flex min-h-11 items-center font-semibold underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              {row.displayName}
+            </Link>
+            <Badge variant="neutral" className="tabular-nums">
+              {t("admin.recruiterTable.sampleBadge", { count: row.sampleCount })}
+            </Badge>
+          </div>
+        ),
+      },
+      {
+        id: "score",
+        header: t("admin.recruiterTable.columns.score"),
+        numeric: true,
+        cell: (row) => (
+          <div className="flex flex-wrap items-center gap-2 tabular-nums">
+            <span className="font-semibold">
+              {row.score !== null
+                ? t("admin.recruiterTable.scoreValue", { score: row.score })
+                : t("admin.recruiterTable.noScoreYet")}
+            </span>
+            {row.score !== null && row.isProvisional && (
+              <Badge variant="warning">{t("admin.recruiterTable.provisional")}</Badge>
+            )}
+          </div>
+        ),
+      },
+      {
+        id: "registered",
+        header: t("admin.recruiterTable.columns.registered"),
+        numeric: true,
+        cell: (row) => <span className="font-medium tabular-nums">{row.registeredCount}</span>,
+      },
+      {
+        id: "reachRate",
+        header: t("admin.recruiterTable.columns.reachRate"),
+        numeric: true,
+        cell: (row) => (
+          <span className="tabular-nums">
+            {t("admin.kpis.rateDetail", {
+              rate: row.reachRate.ratePct,
+              numerator: row.reachRate.numerator,
+              denominator: row.reachRate.denominator,
+            })}
+          </span>
+        ),
+      },
+      {
+        id: "showRate",
+        header: t("admin.recruiterTable.columns.showRate"),
+        numeric: true,
+        cell: (row) => (
+          <span className="tabular-nums">
+            {t("admin.kpis.rateDetail", {
+              rate: row.showRate.ratePct,
+              numerator: row.showRate.numerator,
+              denominator: row.showRate.denominator,
+            })}
+          </span>
+        ),
+      },
+      {
+        id: "contracts",
+        header: t("admin.recruiterTable.columns.contracts"),
+        numeric: true,
+        cell: (row) => <span className="font-medium tabular-nums">{row.contractsSignedCount}</span>,
+      },
+      {
+        id: "retained",
+        header: t("admin.recruiterTable.columns.retained"),
+        numeric: true,
+        cell: (row) => <span className="font-medium tabular-nums">{row.retained30dCount}</span>,
+      },
+    ],
+    [t],
+  );
+
+  const renderFamilyRateCell = React.useCallback(
+    (rate: AdminRateSummary, familyMinSample: number) => {
+      if (rate.denominator < familyMinSample) {
+        return (
+          <div className="inline-flex flex-wrap items-center gap-1.5">
+            <Badge variant="neutral">{t("admin.familyTable.insufficientData")}</Badge>
+            <span className="text-text-muted text-xs font-medium tabular-nums">
+              {t("admin.familyTable.sampleCount", { count: rate.denominator })}
+            </span>
+          </div>
+        );
+      }
+
+      return (
+        <span className="tabular-nums">
+          {t("admin.kpis.rateDetail", {
+            rate: rate.ratePct,
+            numerator: rate.numerator,
+            denominator: rate.denominator,
+          })}
+        </span>
+      );
+    },
+    [t],
+  );
+
+  const familyColumns = React.useMemo<TableColumn<AdminFamilyBreakdownRow>[]>(
+    () => [
+      {
+        id: "family",
+        header: t("admin.familyTable.columns.family"),
+        cell: (row) => (
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <span className="text-text font-semibold">
+              {dateLocale === "en" ? row.nameEn : row.nameAr}
+            </span>
+            {!row.hasSufficientSample && (
+              <div className="inline-flex items-center gap-1.5">
+                <Badge variant="neutral">{t("admin.familyTable.insufficientData")}</Badge>
+                <span className="text-text-muted text-xs font-medium tabular-nums">
+                  {t("admin.familyTable.sampleCount", { count: row.sampleCount })}
+                </span>
+              </div>
+            )}
+          </div>
+        ),
+      },
+      {
+        id: "registered",
+        header: t("admin.familyTable.columns.registered"),
+        numeric: true,
+        cell: (row) => <span className="font-medium tabular-nums">{row.registeredCount}</span>,
+      },
+      {
+        id: "reachRate",
+        header: t("admin.familyTable.columns.reachRate"),
+        numeric: true,
+        cell: (row) => renderFamilyRateCell(row.reachRate, row.minSample),
+      },
+      {
+        id: "showRate",
+        header: t("admin.familyTable.columns.showRate"),
+        numeric: true,
+        cell: (row) => renderFamilyRateCell(row.showRate, row.minSample),
+      },
+      {
+        id: "contractRate",
+        header: t("admin.familyTable.columns.contractRate"),
+        numeric: true,
+        cell: (row) => renderFamilyRateCell(row.contractRate, row.minSample),
+      },
+      {
+        id: "retentionRate",
+        header: t("admin.familyTable.columns.retentionRate"),
+        numeric: true,
+        cell: (row) => renderFamilyRateCell(row.retentionRate, row.minSample),
+      },
+    ],
+    [dateLocale, renderFamilyRateCell, t],
+  );
+
+  const bottleneckItem = React.useMemo(
+    () => timeInStage.stages.find((item) => item.isBottleneck) ?? null,
+    [timeInStage.stages],
+  );
+
+  return (
+    <div className="flex min-w-0 flex-col gap-6">
+      {/* Page Header */}
+      <div className="flex min-w-0 items-start gap-3">
+        <span className="bg-brand-100 text-brand-700 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg">
+          <BarChart3 className="h-5 w-5" aria-hidden="true" />
+        </span>
+        <div className="flex min-w-0 flex-col gap-1">
+          <h1 className="text-text text-xl leading-snug font-semibold sm:text-2xl">
+            {t("admin.title")}
+          </h1>
+          <p className="text-text-muted text-sm leading-relaxed">{t("admin.subtitle")}</p>
+        </div>
+      </div>
+
+      {/* Filters Card */}
+      <Card>
+        <CardHeader className="pb-3">
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Filter className="text-brand-600 h-4 w-4 shrink-0" aria-hidden="true" />
+              <CardTitle className="text-base">{t("admin.filters.title")}</CardTitle>
+            </div>
+            {hasNonDefaultFilters && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={handleClearFilters}
+                className="min-h-11"
+              >
+                <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                <span>{t("admin.filters.clearFilters")}</span>
+              </Button>
+            )}
+          </div>
+        </CardHeader>
+        <CardContent className="flex min-w-0 flex-col gap-4">
+          <div className="flex min-w-0 flex-col gap-1.5">
+            <span className="text-text text-sm font-medium">{t("admin.filters.dateRange")}</span>
+            <DateRangePicker
+              value={dateRangeValue}
+              onChange={handleDateRangeChange}
+              label={t("admin.filters.dateRange")}
+            />
+          </div>
+
+          <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="flex min-w-0 flex-col gap-1.5">
+              <Label htmlFor={recruiterSelectId}>{t("admin.filters.recruiter")}</Label>
+              <Select
+                value={filters.recruiterId}
+                onValueChange={(value) => navigateWithFilters({ recruiterId: value })}
+              >
+                <SelectTrigger id={recruiterSelectId}>
+                  <SelectValue placeholder={t("admin.filters.allRecruiters")} />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">{t("admin.filters.allRecruiters")}</SelectItem>
+                  {recruiterOptions.map((option) => (
+                    <SelectItem key={option.id} value={option.id}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="flex min-w-0 flex-col gap-1.5">
+              <Label htmlFor={familySelectId}>{t("admin.filters.family")}</Label>
+              <Select
+                value={filters.familyId}
+                onValueChange={(value) => navigateWithFilters({ familyId: value })}
+              >
+                <SelectTrigger id={familySelectId}>
+                  <SelectValue placeholder={t("admin.filters.allFamilies")} />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">{t("admin.filters.allFamilies")}</SelectItem>
+                  {familyOptions.map((option) => (
+                    <SelectItem key={option.id} value={option.id}>
+                      {dateLocale === "en" && option.labelEn ? option.labelEn : option.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {loadError ? (
+        <div role="alert" className="flex min-w-0 flex-col gap-4">
+          <EmptyState
+            icon={AlertCircle}
+            title={t("admin.errorTitle")}
+            description={t("admin.errorDescription")}
+            action={
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={() => router.refresh()}
+                className="min-h-11"
+              >
+                <RefreshCw className="h-4 w-4" aria-hidden="true" />
+                <span>{t("admin.retry")}</span>
+              </Button>
+            }
+          />
+        </div>
+      ) : (
+        <Tabs
+          value={activeTab}
+          onValueChange={(value) => {
+            if (value === "funnel" || value === "timeInStage") {
+              setActiveTab(value);
+            }
+          }}
+        >
+          <TabsList aria-label={t("admin.tabs.label")}>
+            <TabsTrigger value="funnel">
+              <GitBranch className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{t("admin.tabs.funnel")}</span>
+            </TabsTrigger>
+            <TabsTrigger value="timeInStage">
+              <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{t("admin.tabs.timeInStage")}</span>
+            </TabsTrigger>
+          </TabsList>
+
+          {/* Tab 1: Funnel Analytics */}
+          <TabsContent value="funnel" className="flex min-w-0 flex-col gap-6">
+            {!hasFunnelData ? (
+              <EmptyState
+                icon={BarChart3}
+                title={t("admin.funnelChart.emptyTitle")}
+                description={t("admin.funnelChart.emptyDescription")}
+              />
+            ) : (
+              <>
+                <section
+                  aria-label={t("admin.kpis.sectionLabel")}
+                  className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5"
+                >
+                  <Stat
+                    title={t("admin.kpis.registered")}
+                    value={kpis.registeredCount}
+                    subtitle={t("admin.kpis.registeredSub", { calls: kpis.callsCount })}
+                    icon={Users}
+                  />
+                  <Stat
+                    title={t("admin.kpis.reachRate")}
+                    value={`${kpis.reachRate.ratePct}%`}
+                    subtitle={t("admin.kpis.rateDetail", {
+                      rate: kpis.reachRate.ratePct,
+                      numerator: kpis.reachRate.numerator,
+                      denominator: kpis.reachRate.denominator,
+                    })}
+                    icon={PhoneCall}
+                  />
+                  <Stat
+                    title={t("admin.kpis.showRate")}
+                    value={`${kpis.showRate.ratePct}%`}
+                    subtitle={t("admin.kpis.rateDetail", {
+                      rate: kpis.showRate.ratePct,
+                      numerator: kpis.showRate.numerator,
+                      denominator: kpis.showRate.denominator,
+                    })}
+                    icon={CalendarCheck}
+                  />
+                  <Stat
+                    title={t("admin.kpis.contractRate")}
+                    value={`${kpis.contractRate.ratePct}%`}
+                    subtitle={t("admin.kpis.rateDetail", {
+                      rate: kpis.contractRate.ratePct,
+                      numerator: kpis.contractRate.numerator,
+                      denominator: kpis.contractRate.denominator,
+                    })}
+                    icon={FileCheck2}
+                  />
+                  <Stat
+                    title={t("admin.kpis.retentionRate")}
+                    value={`${kpis.retentionRate.ratePct}%`}
+                    subtitle={t("admin.kpis.rateDetail", {
+                      rate: kpis.retentionRate.ratePct,
+                      numerator: kpis.retentionRate.numerator,
+                      denominator: kpis.retentionRate.denominator,
+                    })}
+                    delta={
+                      kpis.retentionPending
+                        ? { value: t("admin.kpis.retentionPending"), tone: "neutral" }
+                        : undefined
+                    }
+                    icon={ShieldCheck}
+                  />
+                </section>
+
+                <FunnelChart
+                  title={t("admin.funnelChart.title")}
+                  steps={funnelSteps}
+                  emptyTitle={t("admin.funnelChart.emptyTitle")}
+                  emptyDescription={t("admin.funnelChart.emptyDescription")}
+                />
+
+                {/* Breakdown by Recruiter */}
+                <Card data-testid="recruiter-breakdown-card">
+                  <CardHeader>
+                    <div className="flex items-center gap-2">
+                      <Users className="text-brand-600 h-5 w-5 shrink-0" aria-hidden="true" />
+                      <CardTitle>{t("admin.recruiterTable.title")}</CardTitle>
+                    </div>
+                    <CardDescription>{t("admin.recruiterTable.subtitle")}</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <Table
+                      data={recruiterBreakdown}
+                      columns={recruiterColumns}
+                      getRowKey={(row) => row.recruiterId}
+                      caption={t("admin.recruiterTable.caption")}
+                      emptyTitle={t("admin.recruiterTable.emptyTitle")}
+                      emptyDescription={t("admin.recruiterTable.emptyDescription")}
+                    />
+                  </CardContent>
+                </Card>
+
+                {/* Breakdown by Job Family */}
+                <Card data-testid="family-breakdown-card">
+                  <CardHeader>
+                    <div className="flex items-center gap-2">
+                      <Briefcase className="text-brand-600 h-5 w-5 shrink-0" aria-hidden="true" />
+                      <CardTitle>{t("admin.familyTable.title")}</CardTitle>
+                    </div>
+                    <CardDescription>
+                      {t("admin.familyTable.subtitle", { minSample })}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <Table
+                      data={familyBreakdown}
+                      columns={familyColumns}
+                      getRowKey={(row) => row.familyId}
+                      caption={t("admin.familyTable.caption")}
+                      emptyTitle={t("admin.familyTable.emptyTitle")}
+                      emptyDescription={t("admin.familyTable.emptyDescription")}
+                    />
+                  </CardContent>
+                </Card>
+              </>
+            )}
+          </TabsContent>
+
+          {/* Tab 2: Time in Stage */}
+          <TabsContent value="timeInStage" className="flex min-w-0 flex-col gap-6">
+            {timeInStage.stages.length === 0 ? (
+              <EmptyState
+                icon={Clock}
+                title={t("admin.timeInStage.emptyTitle")}
+                description={t("admin.timeInStage.emptyDescription")}
+              />
+            ) : (
+              <>
+                {bottleneckItem && (
+                  <Card
+                    data-testid="bottleneck-highlight-card"
+                    className="border-warning bg-warning-bg/35"
+                  >
+                    <CardContent className="flex min-w-0 flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="flex min-w-0 items-center gap-3">
+                        <span className="bg-warning-bg text-warning inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg">
+                          <AlertTriangle className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <div className="flex min-w-0 flex-col gap-1">
+                          <span className="text-warning text-xs font-semibold">
+                            {t("admin.timeInStage.bottleneckLabel")}
+                          </span>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <StageChip stage={bottleneckItem.stage} />
+                            <span className="text-text text-sm font-medium tabular-nums">
+                              {t("admin.timeInStage.bottleneckSummary", {
+                                avg: bottleneckItem.avgDays,
+                                median: bottleneckItem.medianDays,
+                                count: bottleneckItem.sampleCount,
+                              })}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <Badge variant="neutral" className="self-start tabular-nums sm:self-auto">
+                        {t("admin.timeInStage.totalTransitions", {
+                          count: timeInStage.totalTransitions,
+                        })}
+                      </Badge>
+                    </CardContent>
+                  </Card>
+                )}
+
+                <Card data-testid="time-in-stage-card">
+                  <CardHeader>
+                    <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <Clock className="text-brand-600 h-5 w-5 shrink-0" aria-hidden="true" />
+                        <CardTitle>{t("admin.timeInStage.title")}</CardTitle>
+                      </div>
+                      <Badge variant="neutral" className="tabular-nums">
+                        {t("admin.timeInStage.totalTransitions", {
+                          count: timeInStage.totalTransitions,
+                        })}
+                      </Badge>
+                    </div>
+                    <CardDescription>{t("admin.timeInStage.subtitle")}</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <ol className="flex min-w-0 flex-col gap-3">
+                      {timeInStage.stages.map((item) => (
+                        <li
+                          key={item.stage}
+                          data-stage-duration={item.stage}
+                          data-bottleneck={item.isBottleneck ? "true" : "false"}
+                          className={cn(
+                            "flex min-w-0 flex-col gap-3 rounded-lg border p-3.5",
+                            item.isBottleneck
+                              ? "border-warning bg-warning-bg/25"
+                              : "border-border bg-surface-subtle/40",
+                          )}
+                        >
+                          <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+                            <div className="flex min-w-0 flex-wrap items-center gap-2">
+                              <StageChip stage={item.stage} />
+                              {item.isBottleneck && (
+                                <Badge variant="warning">
+                                  <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                                  <span>{t("admin.timeInStage.bottleneckBadge")}</span>
+                                </Badge>
+                              )}
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-3 text-xs tabular-nums">
+                              <Badge variant="neutral">
+                                {t("admin.timeInStage.sampleCount", { count: item.sampleCount })}
+                              </Badge>
+                              <span className="text-text font-semibold">
+                                {t("admin.timeInStage.avgDays", { days: item.avgDays })}
+                              </span>
+                              <span className="text-text-muted font-medium">
+                                {t("admin.timeInStage.medianDays", { days: item.medianDays })}
+                              </span>
+                            </div>
+                          </div>
+
+                          <ProgressBar
+                            value={item.avgDays}
+                            max={timeInStage.maxAvgDays > 0 ? timeInStage.maxAvgDays : 1}
+                            tone={item.isBottleneck ? "warning" : "brand"}
+                            ariaLabel={t("admin.timeInStage.progressAria", {
+                              stage: item.stage,
+                              avg: item.avgDays,
+                            })}
+                          />
+                        </li>
+                      ))}
+                    </ol>
+                  </CardContent>
+                </Card>
+              </>
+            )}
+          </TabsContent>
+        </Tabs>
+      )}
+    </div>
+  );
+}

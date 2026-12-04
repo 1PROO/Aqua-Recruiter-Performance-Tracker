@@ -1,0 +1,413 @@
+import { describe, expect, it } from "vitest";
+import { DEFAULT_SCORING_CONFIG } from "@/lib/scoring";
+import {
+  buildAdminAnalyticsData,
+  buildAdminAnalyticsHref,
+  computeStageDurations,
+  parseAdminAnalyticsFilters,
+  type AdminAnalyticsEventInput,
+  type AdminProfileRowInput,
+  type AdminSafeCandidateInput,
+} from "./analytics-helpers";
+import type { JobFamilyRowInput, RecruiterFunnelRowInput } from "./profile-helpers";
+
+const RECRUITER_A = "11111111-1111-4111-8111-111111111111";
+const RECRUITER_B = "22222222-2222-4222-8222-222222222222";
+const ADMIN_ID = "33333333-3333-4333-8333-333333333333";
+
+const FAMILY_SALES = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+const FAMILY_TECH = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
+
+const PROFILES: AdminProfileRowInput[] = [
+  { id: RECRUITER_A, display_name: "سارة محمود", role: "recruiter", is_active: true },
+  { id: RECRUITER_B, display_name: "كريم عادل", role: "recruiter", is_active: true },
+  { id: ADMIN_ID, display_name: "المدير", role: "admin", is_active: true },
+];
+
+const FAMILIES: JobFamilyRowInput[] = [
+  { id: FAMILY_SALES, name_ar: "المبيعات", name_en: "Sales", sort_order: 1 },
+  { id: FAMILY_TECH, name_ar: "الفنيين", name_en: "Technicians", sort_order: 2 },
+];
+
+function makeFunnelRow(
+  overrides: Partial<RecruiterFunnelRowInput> = {},
+): RecruiterFunnelRowInput {
+  return {
+    recruiter_id: RECRUITER_A,
+    family_id: FAMILY_SALES,
+    decision_track: "recruiter",
+    volume_type: "bulk",
+    period_date: "2026-12-10",
+    registered_count: 0,
+    calls_count: 0,
+    answered_calls_count: 0,
+    interviews_scheduled_count: 0,
+    interviews_attended_count: 0,
+    no_show_count: 0,
+    sent_to_manager_count: 0,
+    accepted_count: 0,
+    rejected_count: 0,
+    contracts_signed_count: 0,
+    training_attended_count: 0,
+    work_started_count: 0,
+    did_not_start_count: 0,
+    retained_30d_count: 0,
+    left_before_30d_count: 0,
+    retention_matured_count: 0,
+    speed_days_sum: 0,
+    speed_sample_count: 0,
+    ...overrides,
+  };
+}
+
+describe("analytics-helpers (E-05)", () => {
+  describe("parseAdminAnalyticsFilters", () => {
+    it("defaults to this_month in Africa/Cairo across UTC midnight boundaries", () => {
+      // 2026-11-30T22:30:00Z is 2026-12-01 00:30:00 in Africa/Cairo
+      const filters = parseAdminAnalyticsFilters(
+        {},
+        { now: new Date("2026-11-30T22:30:00.000Z") },
+      );
+
+      expect(filters).toEqual({
+        preset: "this_month",
+        fromDateStr: "2026-12-01",
+        toDateStr: "2026-12-01",
+        recruiterId: "all",
+        familyId: "all",
+        tab: "funnel",
+      });
+    });
+
+    it("parses valid custom range and validates recruiter/family UUIDs", () => {
+      const filters = parseAdminAnalyticsFilters(
+        {
+          preset: "custom",
+          from: "2026-12-01",
+          to: "2026-12-15",
+          recruiter: RECRUITER_A,
+          family: "not-a-uuid",
+          tab: "timeInStage",
+        },
+        {
+          validRecruiterIds: new Set([RECRUITER_A, RECRUITER_B]),
+          validFamilyIds: new Set([FAMILY_SALES, FAMILY_TECH]),
+        },
+      );
+
+      expect(filters).toEqual({
+        preset: "custom",
+        fromDateStr: "2026-12-01",
+        toDateStr: "2026-12-15",
+        recruiterId: RECRUITER_A,
+        familyId: "all",
+        tab: "timeInStage",
+      });
+    });
+
+    it("falls back to this_month when custom from > to", () => {
+      const filters = parseAdminAnalyticsFilters(
+        {
+          preset: "custom",
+          from: "2026-12-20",
+          to: "2026-12-05",
+        },
+        { now: new Date("2026-12-15T12:00:00.000Z") },
+      );
+
+      expect(filters.preset).toBe("this_month");
+      expect(filters.fromDateStr).toBe("2026-12-01");
+      expect(filters.toDateStr).toBe("2026-12-15");
+    });
+
+    it("builds clean analytics hrefs", () => {
+      expect(
+        buildAdminAnalyticsHref({
+          preset: "custom",
+          fromDateStr: "2026-12-01",
+          toDateStr: "2026-12-10",
+          recruiterId: RECRUITER_A,
+          familyId: FAMILY_TECH,
+          tab: "timeInStage",
+        }),
+      ).toBe(
+        `/admin/analytics?preset=custom&from=2026-12-01&to=2026-12-10&recruiter=${RECRUITER_A}&family=${FAMILY_TECH}&tab=timeInStage`,
+      );
+    });
+  });
+
+  describe("computeStageDurations", () => {
+    const candidatesById = new Map<
+      string,
+      Pick<AdminSafeCandidateInput, "owner_id" | "family_id">
+    >([
+      ["cand-1", { owner_id: RECRUITER_A, family_id: FAMILY_SALES }],
+      ["cand-2", { owner_id: RECRUITER_A, family_id: FAMILY_SALES }],
+      ["cand-3", { owner_id: RECRUITER_B, family_id: FAMILY_TECH }],
+    ]);
+
+    const events: AdminAnalyticsEventInput[] = [
+      // Candidate 1 (unsorted order intentionally):
+      // new -> contacted: 1 day, contacted -> interview_scheduled: 5 days, interview_scheduled -> interview_attended: 2 days
+      {
+        candidate_id: "cand-1",
+        event_type: "stage_changed",
+        from_stage: "contacted",
+        to_stage: "interview_scheduled",
+        occurred_at: "2026-12-07T10:00:00.000Z",
+      },
+      {
+        candidate_id: "cand-1",
+        event_type: "registered",
+        from_stage: null,
+        to_stage: "new",
+        occurred_at: "2026-12-01T10:00:00.000Z",
+      },
+      {
+        candidate_id: "cand-1",
+        event_type: "stage_changed",
+        from_stage: "new",
+        to_stage: "contacted",
+        occurred_at: "2026-12-02T10:00:00.000Z",
+      },
+      {
+        candidate_id: "cand-1",
+        event_type: "stage_changed",
+        from_stage: "interview_scheduled",
+        to_stage: "interview_attended",
+        occurred_at: "2026-12-09T10:00:00.000Z",
+      },
+      // Candidate 2:
+      // new -> contacted: 2 days, contacted -> interview_scheduled: 7 days
+      {
+        candidate_id: "cand-2",
+        event_type: "registered",
+        from_stage: null,
+        to_stage: "new",
+        occurred_at: "2026-12-03T10:00:00.000Z",
+      },
+      {
+        candidate_id: "cand-2",
+        event_type: "stage_changed",
+        from_stage: "new",
+        to_stage: "contacted",
+        occurred_at: "2026-12-05T10:00:00.000Z",
+      },
+      {
+        candidate_id: "cand-2",
+        event_type: "stage_changed",
+        from_stage: "contacted",
+        to_stage: "interview_scheduled",
+        occurred_at: "2026-12-12T10:00:00.000Z",
+      },
+      // Candidate 3 (Recruiter B / Tech):
+      // new -> contacted: 4 days (transition in Nov, outside Dec range when filtered)
+      {
+        candidate_id: "cand-3",
+        event_type: "registered",
+        from_stage: null,
+        to_stage: "new",
+        occurred_at: "2026-11-20T10:00:00.000Z",
+      },
+      {
+        candidate_id: "cand-3",
+        event_type: "stage_changed",
+        from_stage: "new",
+        to_stage: "contacted",
+        occurred_at: "2026-11-24T10:00:00.000Z",
+      },
+    ];
+
+    it("computes average and median days per stage and detects the slowest bottleneck", () => {
+      const result = computeStageDurations(events, {
+        fromDateStr: "2026-12-01",
+        toDateStr: "2026-12-31",
+        candidatesById,
+      });
+
+      expect(result.bottleneckStage).toBe("contacted");
+      expect(result.maxAvgDays).toBe(6);
+      expect(result.totalTransitions).toBe(5);
+      expect(result.stages).toEqual([
+        {
+          stage: "new",
+          sampleCount: 2,
+          avgDays: 1.5,
+          medianDays: 1.5,
+          minDays: 1,
+          maxDays: 2,
+          isBottleneck: false,
+        },
+        {
+          stage: "contacted",
+          sampleCount: 2,
+          avgDays: 6,
+          medianDays: 6,
+          minDays: 5,
+          maxDays: 7,
+          isBottleneck: true,
+        },
+        {
+          stage: "interview_scheduled",
+          sampleCount: 1,
+          avgDays: 2,
+          medianDays: 2,
+          minDays: 2,
+          maxDays: 2,
+          isBottleneck: false,
+        },
+      ]);
+    });
+
+    it("filters durations by recruiterId and familyId and includes all_time events", () => {
+      const result = computeStageDurations(events, {
+        recruiterId: RECRUITER_B,
+        familyId: FAMILY_TECH,
+        candidatesById,
+      });
+
+      expect(result.totalTransitions).toBe(1);
+      expect(result.bottleneckStage).toBe("new");
+      expect(result.stages[0]).toEqual({
+        stage: "new",
+        sampleCount: 1,
+        avgDays: 4,
+        medianDays: 4,
+        minDays: 4,
+        maxDays: 4,
+        isBottleneck: true,
+      });
+    });
+
+    it("returns empty summary when there are no valid transitions", () => {
+      const result = computeStageDurations([], { candidatesById });
+      expect(result).toEqual({
+        stages: [],
+        bottleneckStage: null,
+        maxAvgDays: 0,
+        totalTransitions: 0,
+      });
+    });
+  });
+
+  describe("buildAdminAnalyticsData", () => {
+    it("computes KPIs with exact denominators, recruiter scores, min-sample job family flags, and time-in-stage", () => {
+      const funnelRows: RecruiterFunnelRowInput[] = [
+        // Recruiter A / Sales: sufficient sample (n=12 >= 5)
+        makeFunnelRow({
+          recruiter_id: RECRUITER_A,
+          family_id: FAMILY_SALES,
+          period_date: "2026-12-05",
+          registered_count: 12,
+          calls_count: 40,
+          answered_calls_count: 32,
+          interviews_scheduled_count: 10,
+          interviews_attended_count: 8,
+          accepted_count: 6,
+          contracts_signed_count: 5,
+          work_started_count: 4,
+          retained_30d_count: 3,
+          retention_matured_count: 4,
+        }),
+        // Recruiter B / Tech: insufficient sample (n=3 < 5)
+        makeFunnelRow({
+          recruiter_id: RECRUITER_B,
+          family_id: FAMILY_TECH,
+          period_date: "2026-12-08",
+          registered_count: 3,
+          calls_count: 10,
+          answered_calls_count: 8,
+          interviews_scheduled_count: 2,
+          interviews_attended_count: 1,
+          accepted_count: 0,
+          contracts_signed_count: 0,
+        }),
+        // Outside selected period (November) - should be excluded
+        makeFunnelRow({
+          recruiter_id: RECRUITER_A,
+          family_id: FAMILY_SALES,
+          period_date: "2026-11-18",
+          registered_count: 50,
+          calls_count: 100,
+        }),
+      ];
+
+      const filters = parseAdminAnalyticsFilters(
+        { preset: "this_month" },
+        { now: new Date("2026-12-15T12:00:00.000Z") },
+      );
+
+      const data = buildAdminAnalyticsData({
+        funnelRows,
+        profiles: PROFILES,
+        jobFamilies: FAMILIES,
+        behaviorRatings: [{ recruiter_id: RECRUITER_A, month: "2026-12-01", score: 90 }],
+        config: DEFAULT_SCORING_CONFIG,
+        filters,
+        events: [
+          {
+            candidate_id: "cand-1",
+            event_type: "registered",
+            from_stage: null,
+            to_stage: "new",
+            occurred_at: "2026-12-01T10:00:00.000Z",
+          },
+          {
+            candidate_id: "cand-1",
+            event_type: "stage_changed",
+            from_stage: "new",
+            to_stage: "contacted",
+            occurred_at: "2026-12-04T10:00:00.000Z",
+          },
+        ],
+        candidates: [
+          {
+            id: "cand-1",
+            owner_id: RECRUITER_A,
+            job_id: "job-1",
+            request_id: "req-1",
+            family_id: FAMILY_SALES,
+          },
+        ],
+      });
+
+      expect(data.hasFunnelData).toBe(true);
+      expect(data.kpis).toEqual({
+        registeredCount: 15,
+        callsCount: 50,
+        reachRate: { ratePct: 80, numerator: 40, denominator: 50 },
+        showRate: { ratePct: 75, numerator: 9, denominator: 12 },
+        contractRate: { ratePct: 83, numerator: 5, denominator: 6 },
+        retentionRate: { ratePct: 75, numerator: 3, denominator: 4 },
+        retentionPending: false,
+      });
+
+      expect(data.funnel).toEqual({
+        registered: 15,
+        interview_scheduled: 12,
+        interview_attended: 9,
+        accepted: 6,
+        contract_signed: 5,
+        working: 4,
+        retained_30d: 3,
+      });
+
+      expect(data.recruiterBreakdown).toHaveLength(2);
+      expect(data.recruiterBreakdown[0]?.recruiterId).toBe(RECRUITER_A);
+      expect(data.recruiterBreakdown[0]?.hasSufficientSample).toBe(true);
+      expect(data.recruiterBreakdown[1]?.recruiterId).toBe(RECRUITER_B);
+      expect(data.recruiterBreakdown[1]?.hasSufficientSample).toBe(false);
+      expect(data.recruiterBreakdown[1]?.isProvisional).toBe(true);
+
+      expect(data.familyBreakdown).toHaveLength(2);
+      expect(data.familyBreakdown[0]?.familyId).toBe(FAMILY_SALES);
+      expect(data.familyBreakdown[0]?.hasSufficientSample).toBe(true);
+      expect(data.familyBreakdown[1]?.familyId).toBe(FAMILY_TECH);
+      expect(data.familyBreakdown[1]?.hasSufficientSample).toBe(false);
+      expect(data.familyBreakdown[1]?.sampleCount).toBe(3);
+
+      expect(data.timeInStage.bottleneckStage).toBe("new");
+      expect(data.timeInStage.stages[0]?.avgDays).toBe(3);
+    });
+  });
+});

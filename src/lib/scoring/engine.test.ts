@@ -24,6 +24,7 @@ import {
   scoreTrackFunnel,
   type FunnelCounts,
 } from "./index";
+import { parseLeaderboardMode } from "./weights";
 
 function makeCounts(overrides: Partial<FunnelCounts> = {}): FunnelCounts {
   return {
@@ -159,6 +160,20 @@ describe("weights & parseScoringConfig", () => {
     expect(config.claimWindowDays).toBe(DEFAULT_CLAIM_WINDOW_DAYS);
     expect(config.retentionDays).toBe(DEFAULT_RETENTION_DAYS);
     expect(config.leaderboardMode).toBe("full");
+  });
+
+  it("normalizes both top3_me and top3_plus_me to top3_plus_me", () => {
+    expect(parseLeaderboardMode("top3_me")).toBe("top3_plus_me");
+    expect(parseLeaderboardMode("top3_plus_me")).toBe("top3_plus_me");
+    expect(parseLeaderboardMode("full")).toBe("full");
+    expect(parseLeaderboardMode("other")).toBe("full");
+
+    expect(parseScoringConfig([{ key: "leaderboard_mode", value: "top3_me" }]).leaderboardMode).toBe(
+      "top3_plus_me",
+    );
+    expect(
+      parseScoringConfig([{ key: "leaderboard_mode", value: "top3_plus_me" }]).leaderboardMode,
+    ).toBe("top3_plus_me");
   });
 });
 

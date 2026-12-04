@@ -112,9 +112,12 @@ function parseScoreTargets(raw: unknown): ScoreTargets {
   };
 }
 
-function parseLeaderboardMode(raw: unknown): LeaderboardMode {
-  if (raw === "full" || raw === "top3_plus_me") {
-    return raw;
+export function parseLeaderboardMode(raw: unknown): LeaderboardMode {
+  if (raw === "full") {
+    return "full";
+  }
+  if (raw === "top3_plus_me" || raw === "top3_me") {
+    return "top3_plus_me";
   }
   return DEFAULT_LEADERBOARD_MODE;
 }

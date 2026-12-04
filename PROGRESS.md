@@ -1,7 +1,7 @@
 # PROGRESS.md — Living state (edited by the orchestrator only)
 
 ## Current phase
-Phase 1 — MVP COMPLETE (released as `v0.1.0`; `25` test files, `128/128` Vitest tests passing)
+Phase 2 — Scoring, Profiles & Leaderboard (`A-06` & `F-03` done, `142/142` Vitest tests passing; starting Wave 2: `E-01`, `D-06`, `B-03`)
 
 ## Decisions log
 - 2026-12-03: Internal tool for Aqua Technology International; single company, not multi-tenant.

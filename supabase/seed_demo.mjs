@@ -55,11 +55,12 @@ function cairoMonthStart(monthsAgo = 0) {
 }
 
 const DEMO_USERS = [
-  { username: "admin", display_name: "أحمد — مدير النظام", role: "admin" },
-  { username: "owner", display_name: "الإدارة العليا", role: "viewer" },
-  { username: "sara", display_name: "سارة محمود", role: "recruiter" },
-  { username: "omar", display_name: "عمر حسن", role: "recruiter" },
-  { username: "nadia", display_name: "نادية عادل", role: "recruiter" },
+  { username: "1PROO", display_name: "1PROO — مطور النظام", role: "developer", password: "Admin@12345" },
+  { username: "admin", display_name: "أحمد — مدير النظام", role: "admin", password: DEMO_PIN },
+  { username: "owner", display_name: "الإدارة العليا", role: "viewer", password: DEMO_PIN },
+  { username: "sara", display_name: "سارة محمود", role: "recruiter", password: DEMO_PIN },
+  { username: "omar", display_name: "عمر حسن", role: "recruiter", password: DEMO_PIN },
+  { username: "nadia", display_name: "نادية عادل", role: "recruiter", password: DEMO_PIN },
 ];
 
 const DEMO_REQUESTS = [
@@ -446,7 +447,7 @@ async function ensureDemoUsers() {
     if (!authUser) {
       const { data: created, error: createErr } = await supabase.auth.admin.createUser({
         email,
-        password: DEMO_PIN,
+        password: userDef.password ?? DEMO_PIN,
         email_confirm: true,
         user_metadata: {
           username: userDef.username,

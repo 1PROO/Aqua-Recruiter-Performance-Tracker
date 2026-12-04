@@ -42,15 +42,15 @@ Parallel rule: run at most 3 tasks at once, from different lanes, with no depend
 | ID | Lane | Task | Depends | Status |
 |---|---|---|---|---|
 | A-06 | A | Views `v_recruiter_funnel`, `v_team_leaderboard` (aggregate-only), `behavior_ratings` table + RLS | A-05 | done |
-| E-01 | E | `lib/scoring`: metrics, normalization, weights (bulk vs single), min-sample rule, provisional flag; full unit tests | A-06 | doing |
-| D-06 | D | Settings: weights, targets, min sample, claim window, leaderboard mode, job families/jobs/sources editor | A-06 | doing |
-| D-07 | D | Monthly behavior rating screen (admin only) | A-06 | todo |
+| E-01 | E | `lib/scoring`: metrics, normalization, weights (bulk vs single), min-sample rule, provisional flag; full unit tests | A-06 | done |
+| D-06 | D | Settings: weights, targets, min sample, claim window, leaderboard mode, job families/jobs/sources editor | A-06 | done |
+| D-07 | D | Monthly behavior rating screen (admin only) | A-06 | done |
 | F-03 | F | UI primitives batch 2: Stat, Tabs, Table (responsive), Avatar, DateRangePicker, ProgressBar, RankRow, FunnelChart, TrendChart | F-02 | done |
-| E-02 | E | Recruiter profile page (stats, history chart, badges, own behavior score visible to self) | E-01, F-03 | todo |
-| E-03 | E | Team leaderboard (all roles), period selector, pinned own row, mode from settings | E-01, F-03 | todo |
-| E-04 | E | Badges engine (monthly) | E-01 | todo |
-| B-03 | B | Viewer role: read-only nav and guards, hide phone numbers everywhere | A-06 | doing |
-| 2-99 | Orchestrator | Phase 2 QA, tag `v0.2.0` | all Phase 2 | todo |
+| E-02 | E | Recruiter profile page (stats, history chart, badges, own behavior score visible to self) | E-01, F-03 | done |
+| E-03 | E | Team leaderboard (all roles), period selector, pinned own row, mode from settings | E-01, F-03 | done |
+| E-04 | E | Badges engine (monthly) | E-01 | done |
+| B-03 | B | Viewer role: read-only nav and guards, hide phone numbers everywhere | A-06 | done |
+| 2-99 | Orchestrator | Phase 2 QA, tag `v0.2.0` | all Phase 2 | done |
 
 ## Phase 3 — Analytics and polish
 

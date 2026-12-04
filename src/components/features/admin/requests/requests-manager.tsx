@@ -6,12 +6,14 @@ import {
   Briefcase,
   Calendar,
   CheckCircle2,
+  ChevronDown,
   Layers,
   Pencil,
   Plus,
   RefreshCw,
   RotateCcw,
   Search,
+  Sparkles,
   Users,
   X,
   XCircle,
@@ -23,6 +25,7 @@ import {
   createHiringRequestAction,
   updateHiringRequestAction,
 } from "@/app/(app)/admin/requests/actions";
+import { RecruiterRecommendationCard } from "@/components/features/analytics/recruiter-recommendation-card";
 import {
   Badge,
   Button,
@@ -55,6 +58,7 @@ import {
   toast,
 } from "@/components/ui";
 import { formatCairoDate } from "@/lib/dates";
+import type { RecruiterRecommendation } from "@/lib/scoring";
 import { cn } from "@/lib/utils";
 import {
   computeHeadcountProgress,
@@ -71,6 +75,7 @@ import {
 export interface RequestsManagerProps {
   initialRequests: AdminHiringRequestItem[];
   jobs: AdminRequestJobOption[];
+  recommendationsByFamily?: Record<string, RecruiterRecommendation[]>;
   loadError?: boolean;
 }
 
@@ -130,6 +135,7 @@ function getFamilyName(
 export function RequestsManager({
   initialRequests,
   jobs,
+  recommendationsByFamily = {},
   loadError = false,
 }: RequestsManagerProps) {
   const t = useTranslations("admin.requests");
@@ -168,6 +174,9 @@ export function RequestsManager({
   // Status mutations & cancel confirmation
   const [pendingStatusId, setPendingStatusId] = React.useState<string | null>(null);
   const [cancelTarget, setCancelTarget] = React.useState<AdminHiringRequestItem | null>(null);
+  const [expandedRecommendationIds, setExpandedRecommendationIds] = React.useState<
+    Record<string, boolean>
+  >({});
 
   const selectableJobs = React.useMemo(() => {
     if (!editingRequest?.job) {
@@ -185,6 +194,24 @@ export function RequestsManager({
       ...jobs,
     ];
   }, [jobs, editingRequest]);
+
+  const selectedJob = React.useMemo(
+    () => selectableJobs.find((job) => job.id === jobId) ?? null,
+    [selectableJobs, jobId],
+  );
+  const selectedFamily = selectedJob?.job_families ?? null;
+  const selectedFamilyId = selectedFamily?.id ?? null;
+  const selectedFamilyTitle = getFamilyName(selectedFamily, locale) ?? undefined;
+  const selectedFamilyRecommendations = selectedFamilyId
+    ? (recommendationsByFamily[selectedFamilyId] ?? [])
+    : [];
+
+  function toggleRequestRecommendations(requestId: string) {
+    setExpandedRecommendationIds((prev) => ({
+      ...prev,
+      [requestId]: !prev[requestId],
+    }));
+  }
 
   const statusCounts = React.useMemo(() => {
     const counts: Record<StatusFilter, number> = {
@@ -630,6 +657,12 @@ export function RequestsManager({
           {filteredRequests.map((req) => {
             const jobTitle = getJobTitle(req.job, locale);
             const familyName = getFamilyName(req.job?.job_families, locale);
+            const reqFamilyId = req.job?.job_families?.id ?? null;
+            const reqFamilyRecommendations = reqFamilyId
+              ? (recommendationsByFamily[reqFamilyId] ?? [])
+              : [];
+            const topRecommendation = reqFamilyRecommendations[0] ?? null;
+            const isRecommendationsExpanded = Boolean(expandedRecommendationIds[req.id]);
             const progress = computeHeadcountProgress(req.hiredCount, req.headcount);
             const isBusy = pendingStatusId === req.id;
 
@@ -745,6 +778,55 @@ export function RequestsManager({
                       date: formatCairoDate(req.created_at, dateLocale),
                     })}
                   </p>
+
+                  {req.status === "open" && reqFamilyId && (
+                    <div className="flex min-w-0 flex-col gap-2 pt-1">
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        aria-expanded={isRecommendationsExpanded}
+                        aria-controls={`request-recommendations-${req.id}`}
+                        onClick={() => toggleRequestRecommendations(req.id)}
+                        className="border-border bg-surface-subtle/40 hover:bg-surface-subtle text-text w-full justify-between border px-3 text-xs font-medium"
+                      >
+                        <span className="inline-flex min-w-0 items-center gap-1.5 truncate">
+                          <Sparkles className="text-brand-600 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          <span className="truncate">
+                            {isRecommendationsExpanded
+                              ? t("recommendations.hideCardTrigger")
+                              : t("recommendations.showCardTrigger")}
+                          </span>
+                        </span>
+                        <span className="inline-flex shrink-0 items-center gap-1.5">
+                          {topRecommendation && (
+                            <Badge variant="brand" className="max-w-36 truncate">
+                              {topRecommendation.displayName}
+                            </Badge>
+                          )}
+                          <ChevronDown
+                            className={cn(
+                              "text-text-muted h-4 w-4 shrink-0 transition-transform duration-150",
+                              isRecommendationsExpanded && "rotate-180",
+                            )}
+                            aria-hidden="true"
+                          />
+                        </span>
+                      </Button>
+
+                      {isRecommendationsExpanded && (
+                        <div id={`request-recommendations-${req.id}`} className="min-w-0">
+                          <RecruiterRecommendationCard
+                            familyTitle={familyName ?? undefined}
+                            recommendations={reqFamilyRecommendations}
+                            compact
+                            maxItems={3}
+                            emptyActionHref="/admin/recruiters"
+                          />
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </CardContent>
 
                 <CardFooter className="justify-between gap-2 p-4 sm:px-5">
@@ -877,6 +959,27 @@ export function RequestsManager({
                 </p>
               )}
             </div>
+
+            {selectedJob && selectedFamilyId && (
+              <div className="flex min-w-0 flex-col gap-2" data-testid="drawer-job-recommendations">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <Badge variant={selectedJob.decision_track === "recruiter" ? "accent" : "info"}>
+                      {t(`track.${selectedJob.decision_track}`)}
+                    </Badge>
+                    <Badge variant="neutral">{t(`volume.${selectedJob.volume_type}`)}</Badge>
+                  </div>
+                  <span className="text-text-muted">{t("recommendations.drawerHint")}</span>
+                </div>
+                <RecruiterRecommendationCard
+                  familyTitle={selectedFamilyTitle}
+                  recommendations={selectedFamilyRecommendations}
+                  compact
+                  maxItems={3}
+                  emptyActionHref="/admin/recruiters"
+                />
+              </div>
+            )}
 
             <Input
               id="request-department"

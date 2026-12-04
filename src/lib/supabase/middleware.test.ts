@@ -201,4 +201,65 @@ describe("supabase middleware route guards", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("location")).toBeNull();
   });
+
+  it("returns 401 JSON for unauthenticated requests to /api/reports/export", async () => {
+    getUserMock.mockResolvedValue({ data: { user: null } });
+
+    const response = await updateSession(makeRequest("/api/reports/export?report=funnel"));
+
+    expect(response.status).toBe(401);
+    expect(response.headers.get("location")).toBeNull();
+    await expect(response.json()).resolves.toEqual({ error: "Unauthorized" });
+  });
+
+  it("allows viewer and admin on /api/reports/export without redirect", async () => {
+    getUserMock.mockResolvedValue({ data: { user: { id: "viewer-1" } } });
+    maybeSingleMock.mockResolvedValueOnce({
+      data: { role: "viewer" satisfies UserRole, is_active: true },
+      error: null,
+    });
+
+    const viewerRes = await updateSession(makeRequest("/api/reports/export?report=funnel"));
+    expect(viewerRes.status).toBe(200);
+    expect(viewerRes.headers.get("location")).toBeNull();
+
+    getUserMock.mockResolvedValue({ data: { user: { id: "admin-1" } } });
+    maybeSingleMock.mockResolvedValueOnce({
+      data: { role: "admin" satisfies UserRole, is_active: true },
+      error: null,
+    });
+
+    const adminRes = await updateSession(makeRequest("/api/reports/export?report=funnel"));
+    expect(adminRes.status).toBe(200);
+    expect(adminRes.headers.get("location")).toBeNull();
+  });
+
+  it("returns 403 JSON for recruiter requests to /api/reports/export", async () => {
+    getUserMock.mockResolvedValue({ data: { user: { id: "rec-1" } } });
+    maybeSingleMock.mockResolvedValue({
+      data: { role: "recruiter" satisfies UserRole, is_active: true },
+      error: null,
+    });
+
+    const response = await updateSession(makeRequest("/api/reports/export?report=funnel"));
+
+    expect(response.status).toBe(403);
+    expect(response.headers.get("location")).toBeNull();
+    await expect(response.json()).resolves.toEqual({ error: "Forbidden" });
+  });
+
+  it("returns 401 JSON and signs out inactive users on /api/reports/export", async () => {
+    getUserMock.mockResolvedValue({ data: { user: { id: "inactive-1" } } });
+    maybeSingleMock.mockResolvedValue({
+      data: { role: "viewer" satisfies UserRole, is_active: false },
+      error: null,
+    });
+
+    const response = await updateSession(makeRequest("/api/reports/export"));
+
+    expect(signOutMock).toHaveBeenCalledTimes(1);
+    expect(response.status).toBe(401);
+    expect(response.headers.get("location")).toBeNull();
+    await expect(response.json()).resolves.toEqual({ error: "Unauthorized" });
+  });
 });

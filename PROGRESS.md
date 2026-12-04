@@ -1,7 +1,7 @@
 # PROGRESS.md — Living state (edited by the orchestrator only)
 
 ## Current phase
-Phase 2 — Scoring, Profiles & Leaderboard COMPLETE (released as `v0.2.0`; `35` test files, `225/225` Vitest tests + all 3 SQL suites passing; starting Phase 3)
+Phase 3 — Analytics & Polish COMPLETE (released as `v1.0.0` on `main`; `43` test files + all 3 SQL suites passing locally; production cloud deploy awaits linked Supabase/Vercel env)
 
 ## Decisions log
 - 2026-12-03: Internal tool for Aqua Technology International; single company, not multi-tenant.
@@ -50,9 +50,10 @@ Attendance entry for recruiter-track, 14-day claim window, behavior rating caden
 - `v0.0.1`: Phase 0 initial Next.js 16 + Tailwind v4 + Vitest + CI scaffold and verified design system (`2026-12-03`).
 - `v0.1.0`: Phase 1 MVP complete — Auth & AppShell (`B-01`..`B-02`), Supabase schema/RLS/RPCs/demo seed (`A-01`..`A-05`), UI primitives (`F-01`..`F-02`), Admin recruiters/requests/audit/pending queue & confirmations (`D-01`..`D-05`, merge `b221a98`), Recruiter quick-add/candidates/detail/interviews/open requests/home (`C-01`..`C-06`, merge `679b228`), Graphify & Flash subagent workflow (`083432d`, graph sync `b7b127f`) (`2026-12-04`).
 - `v0.2.0`: Phase 2 Scoring, Profiles & Leaderboard complete — Scoring views & `behavior_ratings` (`A-06`), UI batch 2 (`F-03`), Pure scoring engine (`E-01`), Viewer route guards (`B-03`, merge `210b1e4`), Admin Settings (`D-06`, merge `51e4bf4`), Monthly Behavior Rating (`D-07`), Monthly Badges & Leaderboard (`/leaderboard`, `E-04`/`E-03`, merge `0f762ad`), Recruiter Profile (`/profile/[id]`, `E-02`, merge `2b8be0d`) (`2026-12-04`).
+- `v1.0.0`: Phase 3 Analytics, Recommendations, CSV Export & Final Polish complete — Admin/Viewer Analytics Funnel & Time-in-Stage (`E-05`), Source/Platform Analysis & Recruiters × Families Heatmap (`E-06`/`E-07`, merge `0a0061e`), Phone-safe CSV Export (`/api/reports/export`, `D-08`, merge `3543e1a`), Viewer `/api/reports/export` route guard (`B-04`), Recommendation Engine + Analytics CSV wiring (`E-08`, merge `ad9b400`), Admin Requests Recommendations UI (`D-09`), Final Polish & Codebase Design/Privacy/A11y Audit Suite (`F-04`) (`2026-12-04`).
 
 ## Known issues
-(none)
+- Production cloud deployment (dedicated Supabase project + Vercel hosting) is deferred until Ahmed links/provisions production credentials; all features, SQL suites, builds, and demo seed are running and verified on local Supabase + Next.js production server (`http://localhost:3000` / Tailscale `http://100.70.15.49:3000`).
 
 ## Notes for next session
-Phase 3 — Analytics, Heatmap, Recommendations, CSV Export & Final Polish (`E-05` -> `E-06`, `E-07`, `D-08` -> `E-08` -> `F-04` -> `3-99` `v1.0.0`).
+All v1 phases (`Phase 0`, `Phase 1`, `Phase 2`, `Phase 3`) are complete and tagged `v1.0.0`. Next optional milestones: create dedicated production Supabase project, push migrations, set Vercel env vars, and optionally install Playwright browser binaries (`pnpm exec playwright install chromium`) for automated E2E browser runs.

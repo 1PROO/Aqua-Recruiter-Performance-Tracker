@@ -155,6 +155,178 @@
       "errorTitle": "تعذر تحميل ملف الأداء",
       "errorDescription": "حدث خطأ مؤقت أثناء تحميل بيانات الملف الشخصي، يرجى المحاولة مرة أخرى.",
       "retry": "إعادة المحاولة"
+    },
+    "admin": {
+      "title": "تحليلات القمع وسرعة المراحل",
+      "subtitle": "تحليل معدلات التحويل حسب أخصائي التوظيف والمجال الوظيفي، وقياس متوسط الوقت داخل كل مرحلة",
+      "filters": {
+        "title": "تصفية التحليلات",
+        "dateRange": "الفترة الزمنية",
+        "recruiter": "أخصائي التوظيف",
+        "allRecruiters": "كل أخصائيي التوظيف",
+        "family": "المجال الوظيفي",
+        "allFamilies": "كل المجالات الوظيفية",
+        "clearFilters": "إعادة ضبط الفلاتر"
+      },
+      "tabs": {
+        "label": "أقسام التحليلات",
+        "funnel": "تحليلات القمع",
+        "timeInStage": "الوقت في المراحل",
+        "sources": "المصادر والمنصات",
+        "heatmap": "الخريطة الحرارية"
+      },
+      "kpis": {
+        "sectionLabel": "مؤشرات التحويل الرئيسية",
+        "registered": "المرشحون المسجلون",
+        "registeredSub": "{calls} مكالمة مسجلة",
+        "reachRate": "نسبة الرد",
+        "showRate": "نسبة الحضور",
+        "contractRate": "نسبة التعاقد",
+        "retentionRate": "الاستمرارية 30 يوم",
+        "retentionPending": "بانتظار إتمام 30 يوم",
+        "rateDetail": "{rate}% · {numerator} / {denominator}"
+      },
+      "funnelChart": {
+        "title": "مسار تحويل المرشحين",
+        "emptyTitle": "لا توجد بيانات قمع للفترة والفلاتر المختارة",
+        "emptyDescription": "جرّب توسيع الفترة الزمنية أو اختيار أخصائي توظيف أو مجال وظيفي آخر.",
+        "steps": {
+          "registered": "مسجّل",
+          "interview_scheduled": "مقابلة محددة",
+          "interview_attended": "حضر المقابلة",
+          "accepted": "مقبول",
+          "contract_signed": "وقّع العقد",
+          "working": "بدأ العمل",
+          "retained_30d": "مستمر 30 يوم"
+        }
+      },
+      "recruiterTable": {
+        "title": "الأداء حسب أخصائي التوظيف",
+        "subtitle": "مقارنة التقييم العام والعينة والمؤشرات لكل أخصائي توظيف",
+        "caption": "جدول أداء أخصائيي التوظيف",
+        "columns": {
+          "recruiter": "أخصائي التوظيف",
+          "score": "التقييم",
+          "registered": "المسجلون",
+          "reachRate": "نسبة الرد",
+          "showRate": "نسبة الحضور",
+          "contracts": "العقود",
+          "retained": "مستمر 30 يوم"
+        },
+        "provisional": "مؤقت",
+        "noScoreYet": "لا يوجد تقييم",
+        "scoreValue": "{score} / 100",
+        "sampleBadge": "n={count}",
+        "viewProfile": "عرض الملف",
+        "emptyTitle": "لا توجد بيانات أخصائيي توظيف",
+        "emptyDescription": "لم يتم تسجيل نشاط يطابق الفلاتر الحالية."
+      },
+      "familyTable": {
+        "title": "الأداء حسب المجال الوظيفي",
+        "subtitle": "معدلات التحويل لكل مجال وظيفي (يُميَّز ما دون الحد الأدنى للعينة {minSample})",
+        "caption": "جدول أداء المجالات الوظيفية",
+        "columns": {
+          "family": "المجال الوظيفي",
+          "registered": "المسجلون",
+          "reachRate": "نسبة الرد",
+          "showRate": "نسبة الحضور",
+          "contractRate": "نسبة التعاقد",
+          "retentionRate": "الاستمرارية 30 يوم"
+        },
+        "insufficientData": "بيانات غير كافية",
+        "sampleCount": "n={count}",
+        "emptyTitle": "لا توجد بيانات للمجالات الوظيفية",
+        "emptyDescription": "لم يتم تسجيل نشاط للمجالات الوظيفية ضمن الفلاتر الحالية."
+      },
+      "timeInStage": {
+        "title": "متوسط والوسيط الزمني داخل كل مرحلة",
+        "subtitle": "مقاس بالأيام من انتقالات سجل المرشحين للفترة والفلاتر المختارة",
+        "bottleneckLabel": "أبطأ مرحلة (نقطة اختناق)",
+        "bottleneckBadge": "نقطة اختناق",
+        "bottleneckSummary": "متوسط {avg} يوم · الوسيط {median} يوم · n={count}",
+        "avgDays": "المتوسط: {days} يوم",
+        "medianDays": "الوسيط: {days} يوم",
+        "sampleCount": "n={count}",
+        "totalTransitions": "{count} انتقال مسجل",
+        "progressAria": "{stage} - متوسط {avg} يوم",
+        "emptyTitle": "لا توجد انتقالات مراحل كافية للقياس",
+        "emptyDescription": "سيظهر تحليل الوقت المستغرق في كل مرحلة بمجرد انتقال المرشحين بين المراحل ضمن هذه الفترة."
+      },
+      "sources": {
+        "title": "تحليل المصادر والمنصات",
+        "subtitle": "حجم المرشحين ونسبة الحضور والاستمرارية 30 يوم لكل منصة استقطاب",
+        "caption": "جدول تحليل مصادر المرشحين",
+        "stats": {
+          "topVolumeTitle": "أعلى مصدر في الحجم",
+          "topVolumeSub": "{count} مرشح · {share}% من الإجمالي",
+          "bestRetentionTitle": "أفضل مصدر في الاستمرارية",
+          "noMaturedRetention": "بانتظار إتمام 30 يوم",
+          "totalLeadsTitle": "إجمالي المرشحين عبر المصادر",
+          "totalLeadsSub": "عبر {count} منصة ومصدر"
+        },
+        "columns": {
+          "source": "المصدر / المنصة",
+          "registered": "المسجلون والحصة",
+          "scheduled": "مقابلات محددة",
+          "attended": "حضر المقابلة",
+          "showRate": "نسبة الحضور",
+          "workStarted": "بدأ العمل",
+          "retentionRate": "الاستمرارية 30 يوم"
+        },
+        "shareLabel": "{share}% من الإجمالي",
+        "shareProgressAria": "{source} - {share}% من إجمالي المرشحين",
+        "showProgressAria": "{source} - نسبة الحضور {rate}%",
+        "retentionProgressAria": "{source} - الاستمرارية 30 يوم {rate}%",
+        "inactiveBadge": "غير نشط",
+        "insufficientSample": "عينة صغيرة",
+        "emptyTitle": "لا توجد بيانات مصادر للفترة والفلاتر المختارة",
+        "emptyDescription": "جرّب توسيع الفترة الزمنية أو تغيير أخصائي التوظيف أو المجال الوظيفي."
+      },
+      "heatmap": {
+        "title": "خريطة الكفاءة: أخصائيو التوظيف × المجالات الوظيفية",
+        "subtitle": "تقييم الأداء لكل أخصائي توظيف داخل كل مجال وظيفي (الحد الأدنى للعينة n={minSample})",
+        "gridLabel": "جدول الخريطة الحرارية لأخصائيي التوظيف والمجالات الوظيفية",
+        "recruiterColumn": "أخصائي التوظيف",
+        "cellValue": "{score} · n={count}",
+        "cellInsufficient": "بيانات غير كافية · n={count}",
+        "legendLabel": "دليل ألوان التقييم",
+        "legendRange": "{label} ({min}–{max})",
+        "legendInsufficient": "بيانات غير كافية (أقل من {minSample})",
+        "steps": {
+          "danger": "ضعيف",
+          "warning": "تحت المتوسط",
+          "neutral": "متوسط",
+          "mint": "جيد",
+          "success": "ممتاز"
+        },
+        "emptyTitle": "لا توجد بيانات للخريطة الحرارية",
+        "emptyDescription": "يلزم وجود أخصائيي توظيف نشطين ومجالات وظيفية لعرض الخريطة الحرارية."
+      },
+      "errorTitle": "تعذر تحميل تحليلات الإدارة",
+      "errorDescription": "حدث خطأ مؤقت أثناء تحميل بيانات التحليلات، يرجى المحاولة مرة أخرى.",
+      "retry": "إعادة المحاولة"
+    },
+    "recommendations": {
+      "title": "أخصائيو التوظيف المقترحون",
+      "titleWithFamily": "أخصائيو التوظيف المقترحون · {family}",
+      "subtitle": "مرتبون حسب قوة الأداء في المجال الوظيفي وحجم العينة وعبء العمل الحالي",
+      "scoreLabel": "درجة الترشيح",
+      "scoreOf100": "{score} / 100",
+      "familyScoreLabel": "تقييم المجال: {score}",
+      "overallScoreLabel": "التقييم العام: {score}",
+      "sampleCount": "n={count}",
+      "insufficientSample": "بيانات غير كافية · n={count}",
+      "workloadLabel": "مرشحون نشطون: {count}",
+      "rankLabel": "الترتيب #{rank}",
+      "viewProfile": "عرض ملف {name}",
+      "reasons": {
+        "strong_specialist": "متخصص قوي في المجال",
+        "balanced_fit": "ملاءمة متوازنة",
+        "low_workload_fallback": "متاح بعبء عمل منخفض"
+      },
+      "emptyTitle": "لا توجد ترشيحات متاحة حالياً",
+      "emptyDescription": "سيظهر ترتيب أخصائيي التوظيف المقترحين عند توفر بيانات نشاط أو حسابات توظيف نشطة.",
+      "emptyAction": "إدارة فريق التوظيف"
     }
   }
 }

@@ -103,6 +103,7 @@ describe("permissions", () => {
         "/admin/analytics",
         "/admin/settings",
         "/admin/audit",
+        "/api/reports/export",
       ];
       for (const path of paths) {
         expect(canAccessPath("admin", path)).toBe(true);
@@ -122,6 +123,7 @@ describe("permissions", () => {
         "/admin/analytics",
         "/admin/analytics/overview",
         "/candidates/",
+        "/api/reports/export",
       ];
       for (const path of allowed) {
         expect(canAccessPath("viewer", path)).toBe(true);
@@ -169,6 +171,7 @@ describe("permissions", () => {
         "/admin/analytics",
         "/admin/settings",
         "/admin/audit",
+        "/api/reports/export",
         "/unknown",
       ];
       for (const path of blocked) {

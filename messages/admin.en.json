@@ -181,6 +181,11 @@
         "editSubmit": "Save changes",
         "submitting": "Saving..."
       },
+      "recommendations": {
+        "drawerHint": "Ranked by family score & active workload",
+        "showCardTrigger": "View recommended recruiters",
+        "hideCardTrigger": "Hide recommended recruiters"
+      },
       "empty": {
         "title": "No hiring requests yet",
         "description": "Open your first hiring request so recruiters can start registering candidates.",
@@ -705,6 +710,26 @@
         "serviceUnavailable": "Behavior rating service is not configured",
         "recruiterNotFound": "Recruiter not found or inactive",
         "saveFailed": "Could not save behavior rating. Please try again."
+      }
+    },
+    "export": {
+      "title": "Export Reports (CSV)",
+      "subtitle": "Download funnel, source, and candidate reports as Excel-ready UTF-8 CSV files.",
+      "formatBadge": "UTF-8 · Excel",
+      "viewerNotice": "Read-only mode: all candidate phone numbers are omitted from CSV exports.",
+      "reports": {
+        "funnel": {
+          "label": "Export Funnel Report",
+          "description": "Recruiter breakdown of stages, reach, show, contract, and retention rates"
+        },
+        "sources": {
+          "label": "Export Sources Report",
+          "description": "Platform performance from registration through 30-day retention"
+        },
+        "candidates": {
+          "label": "Export Candidates List",
+          "description": "Candidate pipeline records with jobs, sources, and Cairo timestamps"
+        }
       }
     }
   }

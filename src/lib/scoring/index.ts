@@ -37,6 +37,20 @@ export {
   type MonthlyBadgeInputEntry,
 } from "./badges";
 
+export {
+  buildRecommendationsByFamily,
+  DEFAULT_RECOMMENDATION_LIMIT,
+  getTopRecruiterRecommendations,
+  recommendRecruitersForFamily,
+  type BuildRecommendationsByFamilyInput,
+  type NumericLookup,
+  type RecommendationFunnelRow,
+  type RecommendationReasonCode,
+  type RecommendationRecruiterInput,
+  type RecommendRecruitersForFamilyInput,
+  type RecruiterRecommendation,
+} from "./recommendations";
+
 export type {
   BulkMetricKey,
   BulkWeights,

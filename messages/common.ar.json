@@ -29,6 +29,7 @@
       "viewer": "المالك (عرض فقط)",
       "recruiter": "أخصائي توظيف"
     },
+    "viewerReadOnlyBadge": "وضع عرض فقط · بدون أرقام هواتف",
     "nav": {
       "home": "الرئيسية",
       "candidates": "المرشحون",

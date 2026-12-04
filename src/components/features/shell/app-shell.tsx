@@ -5,6 +5,7 @@ import {
   BarChart3,
   Briefcase,
   Clock,
+  Eye,
   Home,
   LogOut,
   Menu,
@@ -30,7 +31,7 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "@/components/ui";
-import type { UserRole } from "@/lib/permissions";
+import { isReadOnlyRole, type UserRole } from "@/lib/permissions";
 import { cn } from "@/lib/utils";
 import { LocaleSwitcher } from "./locale-switcher";
 import {
@@ -272,6 +273,14 @@ export function AppShell({ user, children }: AppShellProps) {
       {/* Main Content Container */}
       <main className="min-w-0 flex-1">
         <div className="mx-auto max-w-[1200px] min-w-0 px-4 py-4 pb-24 sm:px-6 md:pb-8">
+          {isReadOnlyRole(user.role) && (
+            <div className="mb-4 flex items-center">
+              <Badge variant="info" className="py-1.5">
+                <Eye className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>{tCommon("viewerReadOnlyBadge")}</span>
+              </Badge>
+            </div>
+          )}
           {children}
         </div>
       </main>

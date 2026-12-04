@@ -63,6 +63,73 @@ export type Database = {
             referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
+          {
+            foreignKeyName: "audit_log_actor_id_fkey";
+            columns: ["actor_id"];
+            isOneToOne: false;
+            referencedRelation: "v_team_leaderboard";
+            referencedColumns: ["recruiter_id"];
+          },
+        ];
+      };
+      behavior_ratings: {
+        Row: {
+          created_at: string;
+          id: string;
+          month: string;
+          note: string | null;
+          rated_by: string;
+          recruiter_id: string;
+          score: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          month: string;
+          note?: string | null;
+          rated_by: string;
+          recruiter_id: string;
+          score: number;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          month?: string;
+          note?: string | null;
+          rated_by?: string;
+          recruiter_id?: string;
+          score?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "behavior_ratings_rated_by_fkey";
+            columns: ["rated_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "behavior_ratings_rated_by_fkey";
+            columns: ["rated_by"];
+            isOneToOne: false;
+            referencedRelation: "v_team_leaderboard";
+            referencedColumns: ["recruiter_id"];
+          },
+          {
+            foreignKeyName: "behavior_ratings_recruiter_id_fkey";
+            columns: ["recruiter_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "behavior_ratings_recruiter_id_fkey";
+            columns: ["recruiter_id"];
+            isOneToOne: false;
+            referencedRelation: "v_team_leaderboard";
+            referencedColumns: ["recruiter_id"];
+          },
         ];
       };
       call_logs: {
@@ -119,6 +186,13 @@ export type Database = {
             referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
+          {
+            foreignKeyName: "call_logs_recruiter_id_fkey";
+            columns: ["recruiter_id"];
+            isOneToOne: false;
+            referencedRelation: "v_team_leaderboard";
+            referencedColumns: ["recruiter_id"];
+          },
         ];
       };
       candidate_events: {
@@ -169,6 +243,13 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "candidate_events_actor_id_fkey";
+            columns: ["actor_id"];
+            isOneToOne: false;
+            referencedRelation: "v_team_leaderboard";
+            referencedColumns: ["recruiter_id"];
           },
           {
             foreignKeyName: "candidate_events_candidate_id_fkey";
@@ -241,6 +322,13 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "candidates_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "v_team_leaderboard";
+            referencedColumns: ["recruiter_id"];
           },
           {
             foreignKeyName: "candidates_request_id_fkey";
@@ -363,6 +451,13 @@ export type Database = {
             referencedColumns: ["id"];
           },
           {
+            foreignKeyName: "hiring_requests_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "v_team_leaderboard";
+            referencedColumns: ["recruiter_id"];
+          },
+          {
             foreignKeyName: "hiring_requests_job_id_fkey";
             columns: ["job_id"];
             isOneToOne: false;
@@ -430,6 +525,13 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "interviews_decided_recorded_by_fkey";
+            columns: ["decided_recorded_by"];
+            isOneToOne: false;
+            referencedRelation: "v_team_leaderboard";
+            referencedColumns: ["recruiter_id"];
           },
         ];
       };
@@ -611,6 +713,60 @@ export type Database = {
       };
     };
     Views: {
+      v_call_logs_safe: {
+        Row: {
+          called_at: string;
+          candidate_id: string;
+          id: string;
+          outcome: Database["public"]["Enums"]["call_outcome"];
+          recruiter_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          called_at?: string | null;
+          candidate_id?: string | null;
+          id?: string | null;
+          outcome?: Database["public"]["Enums"]["call_outcome"] | null;
+          recruiter_id?: string | null;
+        };
+        Update: {
+          called_at?: string | null;
+          candidate_id?: string | null;
+          id?: string | null;
+          outcome?: Database["public"]["Enums"]["call_outcome"] | null;
+          recruiter_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "call_logs_candidate_id_fkey";
+            columns: ["candidate_id"];
+            isOneToOne: false;
+            referencedRelation: "candidates";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "call_logs_candidate_id_fkey";
+            columns: ["candidate_id"];
+            isOneToOne: false;
+            referencedRelation: "v_candidates_safe";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "call_logs_recruiter_id_fkey";
+            columns: ["recruiter_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "call_logs_recruiter_id_fkey";
+            columns: ["recruiter_id"];
+            isOneToOne: false;
+            referencedRelation: "v_team_leaderboard";
+            referencedColumns: ["recruiter_id"];
+          },
+        ];
+      };
       v_candidates_safe: {
         Row: {
           created_at: string;
@@ -662,6 +818,13 @@ export type Database = {
             referencedColumns: ["id"];
           },
           {
+            foreignKeyName: "candidates_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "v_team_leaderboard";
+            referencedColumns: ["recruiter_id"];
+          },
+          {
             foreignKeyName: "candidates_request_id_fkey";
             columns: ["request_id"];
             isOneToOne: false;
@@ -676,6 +839,59 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ];
+      };
+      v_recruiter_funnel: {
+        Row: {
+          accepted_count: number | null;
+          answered_calls_count: number | null;
+          calls_count: number | null;
+          contracts_signed_count: number | null;
+          decision_track: Database["public"]["Enums"]["decision_track"] | null;
+          did_not_start_count: number | null;
+          family_id: string | null;
+          interviews_attended_count: number | null;
+          interviews_scheduled_count: number | null;
+          left_before_30d_count: number | null;
+          no_show_count: number | null;
+          period_date: string | null;
+          recruiter_id: string | null;
+          registered_count: number | null;
+          rejected_count: number | null;
+          retained_30d_count: number | null;
+          retention_matured_count: number | null;
+          sent_to_manager_count: number | null;
+          speed_days_sum: number | null;
+          speed_sample_count: number | null;
+          training_attended_count: number | null;
+          volume_type: Database["public"]["Enums"]["volume_type"] | null;
+          work_started_count: number | null;
+        };
+        ComputedFields: never;
+        Relationships: [];
+      };
+      v_team_leaderboard: {
+        Row: {
+          accepted_count: number | null;
+          answered_calls_count: number | null;
+          avatar_url: string | null;
+          calls_count: number | null;
+          contracts_signed_count: number | null;
+          display_name: string;
+          interviews_attended_count: number | null;
+          interviews_scheduled_count: number | null;
+          month_cairo: string | null;
+          recruiter_id: string;
+          registered_count: number | null;
+          retained_30d_count: number | null;
+          retention_matured_count: number | null;
+          sent_to_manager_count: number | null;
+          speed_days_sum: number | null;
+          speed_sample_count: number | null;
+          volume_type: Database["public"]["Enums"]["volume_type"] | null;
+          work_started_count: number | null;
+        };
+        ComputedFields: never;
+        Relationships: [];
       };
     };
     Functions: {

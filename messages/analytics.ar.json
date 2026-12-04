@@ -155,6 +155,104 @@
       "errorTitle": "تعذر تحميل ملف الأداء",
       "errorDescription": "حدث خطأ مؤقت أثناء تحميل بيانات الملف الشخصي، يرجى المحاولة مرة أخرى.",
       "retry": "إعادة المحاولة"
+    },
+    "admin": {
+      "title": "تحليلات القمع وسرعة المراحل",
+      "subtitle": "تحليل معدلات التحويل حسب أخصائي التوظيف والمجال الوظيفي، وقياس متوسط الوقت داخل كل مرحلة",
+      "filters": {
+        "title": "تصفية التحليلات",
+        "dateRange": "الفترة الزمنية",
+        "recruiter": "أخصائي التوظيف",
+        "allRecruiters": "كل أخصائيي التوظيف",
+        "family": "المجال الوظيفي",
+        "allFamilies": "كل المجالات الوظيفية",
+        "clearFilters": "إعادة ضبط الفلاتر"
+      },
+      "tabs": {
+        "label": "أقسام التحليلات",
+        "funnel": "تحليلات القمع",
+        "timeInStage": "الوقت في المراحل"
+      },
+      "kpis": {
+        "sectionLabel": "مؤشرات التحويل الرئيسية",
+        "registered": "المرشحون المسجلون",
+        "registeredSub": "{calls} مكالمة مسجلة",
+        "reachRate": "نسبة الرد",
+        "showRate": "نسبة الحضور",
+        "contractRate": "نسبة التعاقد",
+        "retentionRate": "الاستمرارية 30 يوم",
+        "retentionPending": "بانتظار إتمام 30 يوم",
+        "rateDetail": "{rate}% · {numerator} / {denominator}"
+      },
+      "funnelChart": {
+        "title": "مسار تحويل المرشحين",
+        "emptyTitle": "لا توجد بيانات قمع للفترة والفلاتر المختارة",
+        "emptyDescription": "جرّب توسيع الفترة الزمنية أو اختيار أخصائي توظيف أو مجال وظيفي آخر.",
+        "steps": {
+          "registered": "مسجّل",
+          "interview_scheduled": "مقابلة محددة",
+          "interview_attended": "حضر المقابلة",
+          "accepted": "مقبول",
+          "contract_signed": "وقّع العقد",
+          "working": "بدأ العمل",
+          "retained_30d": "مستمر 30 يوم"
+        }
+      },
+      "recruiterTable": {
+        "title": "الأداء حسب أخصائي التوظيف",
+        "subtitle": "مقارنة التقييم العام والعينة والمؤشرات لكل أخصائي توظيف",
+        "caption": "جدول أداء أخصائيي التوظيف",
+        "columns": {
+          "recruiter": "أخصائي التوظيف",
+          "score": "التقييم",
+          "registered": "المسجلون",
+          "reachRate": "نسبة الرد",
+          "showRate": "نسبة الحضور",
+          "contracts": "العقود",
+          "retained": "مستمر 30 يوم"
+        },
+        "provisional": "مؤقت",
+        "noScoreYet": "لا يوجد تقييم",
+        "scoreValue": "{score} / 100",
+        "sampleBadge": "n={count}",
+        "viewProfile": "عرض الملف",
+        "emptyTitle": "لا توجد بيانات أخصائيي توظيف",
+        "emptyDescription": "لم يتم تسجيل نشاط يطابق الفلاتر الحالية."
+      },
+      "familyTable": {
+        "title": "الأداء حسب المجال الوظيفي",
+        "subtitle": "معدلات التحويل لكل مجال وظيفي (يُميَّز ما دون الحد الأدنى للعينة {minSample})",
+        "caption": "جدول أداء المجالات الوظيفية",
+        "columns": {
+          "family": "المجال الوظيفي",
+          "registered": "المسجلون",
+          "reachRate": "نسبة الرد",
+          "showRate": "نسبة الحضور",
+          "contractRate": "نسبة التعاقد",
+          "retentionRate": "الاستمرارية 30 يوم"
+        },
+        "insufficientData": "بيانات غير كافية",
+        "sampleCount": "n={count}",
+        "emptyTitle": "لا توجد بيانات للمجالات الوظيفية",
+        "emptyDescription": "لم يتم تسجيل نشاط للمجالات الوظيفية ضمن الفلاتر الحالية."
+      },
+      "timeInStage": {
+        "title": "متوسط والوسيط الزمني داخل كل مرحلة",
+        "subtitle": "مقاس بالأيام من انتقالات سجل المرشحين للفترة والفلاتر المختارة",
+        "bottleneckLabel": "أبطأ مرحلة (نقطة اختناق)",
+        "bottleneckBadge": "نقطة اختناق",
+        "bottleneckSummary": "متوسط {avg} يوم · الوسيط {median} يوم · n={count}",
+        "avgDays": "المتوسط: {days} يوم",
+        "medianDays": "الوسيط: {days} يوم",
+        "sampleCount": "n={count}",
+        "totalTransitions": "{count} انتقال مسجل",
+        "progressAria": "{stage} - متوسط {avg} يوم",
+        "emptyTitle": "لا توجد انتقالات مراحل كافية للقياس",
+        "emptyDescription": "سيظهر تحليل الوقت المستغرق في كل مرحلة بمجرد انتقال المرشحين بين المراحل ضمن هذه الفترة."
+      },
+      "errorTitle": "تعذر تحميل تحليلات الإدارة",
+      "errorDescription": "حدث خطأ مؤقت أثناء تحميل بيانات التحليلات، يرجى المحاولة مرة أخرى.",
+      "retry": "إعادة المحاولة"
     }
   }
 }

@@ -155,6 +155,104 @@
       "errorTitle": "Unable to load recruiter profile",
       "errorDescription": "A temporary issue prevented loading profile metrics. Please try again.",
       "retry": "Retry"
+    },
+    "admin": {
+      "title": "Funnel & Stage Velocity Analytics",
+      "subtitle": "Conversion rates by recruiter and job family, plus average and median time spent per stage",
+      "filters": {
+        "title": "Analytics Filters",
+        "dateRange": "Date range",
+        "recruiter": "Recruiter",
+        "allRecruiters": "All recruiters",
+        "family": "Job family",
+        "allFamilies": "All job families",
+        "clearFilters": "Reset filters"
+      },
+      "tabs": {
+        "label": "Analytics sections",
+        "funnel": "Funnel Analytics",
+        "timeInStage": "Time in Stage"
+      },
+      "kpis": {
+        "sectionLabel": "Key Conversion Metrics",
+        "registered": "Registered",
+        "registeredSub": "{calls} logged calls",
+        "reachRate": "Reach Rate",
+        "showRate": "Show Rate",
+        "contractRate": "Contract Rate",
+        "retentionRate": "30-Day Retention",
+        "retentionPending": "Pending 30d maturation",
+        "rateDetail": "{rate}% · {numerator} / {denominator}"
+      },
+      "funnelChart": {
+        "title": "Candidate Conversion Funnel",
+        "emptyTitle": "No funnel data for the selected period and filters",
+        "emptyDescription": "Try expanding the date range or selecting another recruiter or job family.",
+        "steps": {
+          "registered": "Registered",
+          "interview_scheduled": "Interview Scheduled",
+          "interview_attended": "Interview Attended",
+          "accepted": "Accepted",
+          "contract_signed": "Contract Signed",
+          "working": "Started Work",
+          "retained_30d": "Retained 30d"
+        }
+      },
+      "recruiterTable": {
+        "title": "Breakdown by Recruiter",
+        "subtitle": "Overall score, sample size, and conversion counts per recruiter",
+        "caption": "Recruiter analytics breakdown table",
+        "columns": {
+          "recruiter": "Recruiter",
+          "score": "Score",
+          "registered": "Registered",
+          "reachRate": "Reach Rate",
+          "showRate": "Show Rate",
+          "contracts": "Contracts",
+          "retained": "Retained 30d"
+        },
+        "provisional": "Provisional",
+        "noScoreYet": "No score yet",
+        "scoreValue": "{score} / 100",
+        "sampleBadge": "n={count}",
+        "viewProfile": "View profile",
+        "emptyTitle": "No recruiter breakdown data",
+        "emptyDescription": "No recruiter activity matches the current filters."
+      },
+      "familyTable": {
+        "title": "Breakdown by Job Family",
+        "subtitle": "Conversion rates by job family (cells below minimum sample {minSample} are flagged)",
+        "caption": "Job family analytics breakdown table",
+        "columns": {
+          "family": "Job Family",
+          "registered": "Registered",
+          "reachRate": "Reach Rate",
+          "showRate": "Show Rate",
+          "contractRate": "Contract Rate",
+          "retentionRate": "Retention-30"
+        },
+        "insufficientData": "Insufficient data",
+        "sampleCount": "n={count}",
+        "emptyTitle": "No job family breakdown data",
+        "emptyDescription": "No job family activity matches the current filters."
+      },
+      "timeInStage": {
+        "title": "Time-in-Stage Velocity Breakdown",
+        "subtitle": "Measured in days from candidate stage transitions for the selected period and filters",
+        "bottleneckLabel": "Slowest Bottleneck Stage",
+        "bottleneckBadge": "Bottleneck",
+        "bottleneckSummary": "Avg {avg}d · Median {median}d · n={count}",
+        "avgDays": "Avg: {days}d",
+        "medianDays": "Median: {days}d",
+        "sampleCount": "n={count}",
+        "totalTransitions": "{count} recorded transitions",
+        "progressAria": "{stage} - average {avg} days",
+        "emptyTitle": "No stage transitions recorded yet",
+        "emptyDescription": "Time-in-stage metrics will appear once candidates transition between stages in this period."
+      },
+      "errorTitle": "Unable to load analytics",
+      "errorDescription": "A temporary issue prevented loading analytics data. Please try again.",
+      "retry": "Retry"
     }
   }
 }

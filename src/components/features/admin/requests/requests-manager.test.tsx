@@ -1,10 +1,12 @@
 import * as React from "react";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import adminAr from "../../../../../messages/admin.ar.json";
+import analyticsAr from "../../../../../messages/analytics.ar.json";
 import commonAr from "../../../../../messages/common.ar.json";
 import uiAr from "../../../../../messages/ui.ar.json";
+import type { RecruiterRecommendation } from "@/lib/scoring";
 import type { AdminHiringRequestItem, AdminRequestJobOption } from "./request-schemas";
 import { RequestsManager } from "./requests-manager";
 
@@ -18,6 +20,21 @@ vi.mock("@/app/(app)/admin/requests/actions", () => ({
   changeHiringRequestStatusAction: vi.fn(),
 }));
 
+beforeAll(() => {
+  if (!Element.prototype.hasPointerCapture) {
+    Element.prototype.hasPointerCapture = () => false;
+  }
+  if (!Element.prototype.setPointerCapture) {
+    Element.prototype.setPointerCapture = () => {};
+  }
+  if (!Element.prototype.releasePointerCapture) {
+    Element.prototype.releasePointerCapture = () => {};
+  }
+  if (!Element.prototype.scrollIntoView) {
+    Element.prototype.scrollIntoView = () => {};
+  }
+});
+
 afterEach(() => {
   cleanup();
 });
@@ -26,6 +43,7 @@ const messages = {
   ...commonAr,
   ...uiAr,
   ...adminAr,
+  ...analyticsAr,
 };
 
 const sampleJobs: AdminRequestJobOption[] = [
@@ -94,10 +112,77 @@ const sampleRequests: AdminHiringRequestItem[] = [
   },
 ];
 
-function renderManager(requests: AdminHiringRequestItem[] = sampleRequests, loadError = false) {
+const sampleRecommendationsByFamily: Record<string, RecruiterRecommendation[]> = {
+  "aaaa1111-1111-4111-8111-111111111111": [
+    {
+      rank: 1,
+      recruiterId: "rec-1",
+      displayName: "سارة محمود",
+      avatarUrl: null,
+      familyId: "aaaa1111-1111-4111-8111-111111111111",
+      recommendationScore: 88,
+      familyScore: 86,
+      familySampleCount: 14,
+      hasSufficientSample: true,
+      isProvisional: false,
+      minSample: 5,
+      overallScore: 84,
+      overallSampleCount: 22,
+      activeWorkloadCount: 4,
+      reasonCode: "strong_specialist",
+    },
+    {
+      rank: 2,
+      recruiterId: "rec-2",
+      displayName: "كريم عادل",
+      avatarUrl: null,
+      familyId: "aaaa1111-1111-4111-8111-111111111111",
+      recommendationScore: 71,
+      familyScore: 69,
+      familySampleCount: 3,
+      hasSufficientSample: false,
+      isProvisional: true,
+      minSample: 5,
+      overallScore: 73,
+      overallSampleCount: 11,
+      activeWorkloadCount: 2,
+      reasonCode: "balanced_fit",
+    },
+  ],
+  "bbbb2222-2222-4222-8222-222222222222": [
+    {
+      rank: 1,
+      recruiterId: "rec-3",
+      displayName: "ندى حسن",
+      avatarUrl: null,
+      familyId: "bbbb2222-2222-4222-8222-222222222222",
+      recommendationScore: 91,
+      familyScore: 90,
+      familySampleCount: 9,
+      hasSufficientSample: true,
+      isProvisional: false,
+      minSample: 5,
+      overallScore: 85,
+      overallSampleCount: 16,
+      activeWorkloadCount: 1,
+      reasonCode: "strong_specialist",
+    },
+  ],
+};
+
+function renderManager(
+  requests: AdminHiringRequestItem[] = sampleRequests,
+  loadError = false,
+  recommendationsByFamily?: Record<string, RecruiterRecommendation[]>,
+) {
   return render(
     <NextIntlClientProvider locale="ar" messages={messages}>
-      <RequestsManager initialRequests={requests} jobs={sampleJobs} loadError={loadError} />
+      <RequestsManager
+        initialRequests={requests}
+        jobs={sampleJobs}
+        recommendationsByFamily={recommendationsByFamily}
+        loadError={loadError}
+      />
     </NextIntlClientProvider>,
   );
 }
@@ -166,5 +251,65 @@ describe("RequestsManager", () => {
     renderManager([], true);
     expect(screen.getByRole("alert")).toBeTruthy();
     expect(screen.getByText("تعذر تحميل طلبات التوظيف")).toBeTruthy();
+  });
+
+  it("displays recommended recruiters inside the Drawer when selecting or editing a job", () => {
+    renderManager(sampleRequests, false, sampleRecommendationsByFamily);
+
+    fireEvent.click(screen.getByRole("button", { name: "فتح طلب توظيف" }));
+
+    const drawerRecommendations = screen.getByTestId("drawer-job-recommendations");
+    expect(
+      within(drawerRecommendations).getByText(
+        "أخصائيو التوظيف المقترحون · الصيانة والتركيبات",
+      ),
+    ).toBeTruthy();
+    expect(within(drawerRecommendations).getByText("سارة محمود")).toBeTruthy();
+    expect(within(drawerRecommendations).getByText("n=14")).toBeTruthy();
+    expect(within(drawerRecommendations).getByText("مرشحون نشطون: 4")).toBeTruthy();
+    expect(within(drawerRecommendations).getByText("كريم عادل")).toBeTruthy();
+    expect(within(drawerRecommendations).getByText("بيانات غير كافية · n=3")).toBeTruthy();
+
+    // Switch selected job in the Radix Select to Accountant (Collection & Finance family)
+    const jobTrigger = document.getElementById("request-job");
+    expect(jobTrigger).toBeTruthy();
+    fireEvent.keyDown(jobTrigger!, { key: "ArrowDown" });
+    const accountantOption = screen.getByRole("option", { name: /محاسب/ });
+    fireEvent.click(accountantOption);
+
+    const updatedDrawerRecommendations = screen.getByTestId("drawer-job-recommendations");
+    expect(
+      within(updatedDrawerRecommendations).getByText(
+        "أخصائيو التوظيف المقترحون · التحصيل والمالية",
+      ),
+    ).toBeTruthy();
+    expect(within(updatedDrawerRecommendations).getByText("ندى حسن")).toBeTruthy();
+    expect(within(updatedDrawerRecommendations).getByText("n=9")).toBeTruthy();
+    expect(within(updatedDrawerRecommendations).getByText("مرشحون نشطون: 1")).toBeTruthy();
+    expect(within(updatedDrawerRecommendations).queryByText("سارة محمود")).toBeNull();
+  });
+
+  it("allows expanding and collapsing recommendations on open request cards", () => {
+    renderManager(sampleRequests, false, sampleRecommendationsByFamily);
+
+    // Only open request (req-1) gets the recommendation trigger, not closed request (req-2)
+    const toggleButtons = screen.getAllByRole("button", {
+      name: /عرض أخصائيي التوظيف المقترحين/,
+    });
+    expect(toggleButtons).toHaveLength(1);
+    expect(toggleButtons[0]!.getAttribute("aria-expanded")).toBe("false");
+    expect(screen.queryByTestId("recruiter-recommendation-card")).toBeNull();
+
+    fireEvent.click(toggleButtons[0]!);
+    expect(toggleButtons[0]!.getAttribute("aria-expanded")).toBe("true");
+
+    const card = screen.getByTestId("recruiter-recommendation-card");
+    expect(within(card).getByText("أخصائيو التوظيف المقترحون · الصيانة والتركيبات")).toBeTruthy();
+    expect(within(card).getByText("n=14")).toBeTruthy();
+    expect(within(card).getByText("مرشحون نشطون: 4")).toBeTruthy();
+
+    fireEvent.click(toggleButtons[0]!);
+    expect(toggleButtons[0]!.getAttribute("aria-expanded")).toBe("false");
+    expect(screen.queryByTestId("recruiter-recommendation-card")).toBeNull();
   });
 });

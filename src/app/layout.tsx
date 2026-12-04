@@ -17,6 +17,7 @@ const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
 export const metadata: Metadata = {
   title: "أكوا — متابعة أداء التوظيف",
   description: "نظام متابعة أداء فريق التوظيف — أكوا تكنولوجي إنترناشيونال",
+  icons: { icon: "/brand/aqua-icon.png" },
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
@@ -28,7 +29,13 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const dir = locale === "ar" ? "rtl" : "ltr";
 
   return (
-    <html lang={locale} dir={dir} data-theme={theme} className={ibmPlexSansArabic.variable}>
+    <html
+      lang={locale}
+      dir={dir}
+      data-theme={theme}
+      className={ibmPlexSansArabic.variable}
+      suppressHydrationWarning
+    >
       <body className="bg-bg text-text min-h-dvh overflow-x-clip font-sans antialiased">
         <NextIntlClientProvider messages={messages} locale={locale}>
           {children}

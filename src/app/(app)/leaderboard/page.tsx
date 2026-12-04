@@ -5,7 +5,7 @@ import {
   type BehaviorRatingServerRow,
 } from "@/components/features/analytics/leaderboard-helpers";
 import { LeaderboardView } from "@/components/features/analytics/leaderboard-view";
-import { isValidRole } from "@/lib/permissions";
+import { isValidRole, type UserRole } from "@/lib/permissions";
 import { parseScoringConfig } from "@/lib/scoring";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isSupabaseConfigured } from "@/lib/supabase/middleware";
@@ -68,33 +68,54 @@ export default async function LeaderboardPage({ searchParams }: LeaderboardPageP
     .eq("id", user.id)
     .maybeSingle();
 
-  if (!profile || !profile.is_active || !isValidRole(profile.role)) {
+  if (!profile || !profile.is_active) {
+    redirect("/login");
+  }
+
+  const effectiveRole: UserRole | null =
+    profile.role === "developer"
+      ? "admin"
+      : isValidRole(profile.role)
+        ? profile.role
+        : null;
+
+  if (!effectiveRole) {
     redirect("/login");
   }
 
   const resolvedSearchParams = await searchParams;
   const period = parseLeaderboardPeriod(resolvedSearchParams.period);
 
-  const [leaderboardRes, settingsRes, behaviorRatings] = await Promise.all([
+  const [leaderboardRes, settingsRes, recruitersRes, behaviorRatings] = await Promise.all([
     supabase
       .from("v_team_leaderboard")
       .select(
         "recruiter_id, display_name, avatar_url, month_cairo, volume_type, registered_count, calls_count, answered_calls_count, interviews_scheduled_count, interviews_attended_count, sent_to_manager_count, accepted_count, contracts_signed_count, work_started_count, retained_30d_count, retention_matured_count, speed_days_sum, speed_sample_count",
       ),
     supabase.from("settings").select("key, value"),
+    supabase.from("profiles").select("id").eq("role", "recruiter").eq("is_active", true),
     fetchServerBehaviorRatings(supabase),
   ]);
 
   const config = parseScoringConfig(settingsRes.data);
   const loadError = Boolean(leaderboardRes.error);
 
+  const activeRecruiterIds =
+    !recruitersRes.error && Array.isArray(recruitersRes.data)
+      ? new Set(recruitersRes.data.map((row) => row.id))
+      : null;
+
+  const filteredLeaderboardRows = (leaderboardRes.data ?? []).filter(
+    (row) => !activeRecruiterIds || activeRecruiterIds.has(row.recruiter_id),
+  );
+
   const data = buildLeaderboardData({
-    rows: leaderboardRes.data ?? [],
+    rows: filteredLeaderboardRows,
     behaviorRatings,
     config,
     period,
     currentUserId: profile.id,
-    currentUserRole: profile.role,
+    currentUserRole: effectiveRole,
   });
 
   return (

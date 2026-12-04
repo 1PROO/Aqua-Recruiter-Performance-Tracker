@@ -231,7 +231,7 @@ describe("AdminAnalyticsView (E-05)", () => {
       within(familyCard).getAllByText(analyticsAr.analytics.admin.familyTable.insufficientData)
         .length,
     ).toBeGreaterThanOrEqual(1);
-    expect(within(familyCard).getAllByText("n=3").length).toBeGreaterThanOrEqual(1);
+    expect(within(familyCard).getAllByText("3 مرشح").length).toBeGreaterThanOrEqual(1);
   });
 
   it("updates URL searchParams when DateRangePicker preset is clicked", () => {
@@ -265,7 +265,7 @@ describe("AdminAnalyticsView (E-05)", () => {
     expect(
       within(stagesCard).getByText(analyticsAr.analytics.admin.timeInStage.bottleneckBadge),
     ).toBeTruthy();
-    expect(within(stagesCard).getAllByText("n=1").length).toBeGreaterThanOrEqual(2);
+    expect(within(stagesCard).getAllByText("1 انتقال").length).toBeGreaterThanOrEqual(2);
     expect(within(stagesCard).getByText("المتوسط: 5 يوم")).toBeTruthy();
     expect(within(stagesCard).getByText("الوسيط: 5 يوم")).toBeTruthy();
     expect(within(stagesCard).getAllByRole("progressbar").length).toBe(2);
@@ -402,22 +402,22 @@ describe("AdminAnalyticsView (E-05)", () => {
     expect(within(legend).getByText(/ممتاز/)).toBeTruthy();
     expect(within(legend).getByText(/بيانات غير كافية/)).toBeTruthy();
 
-    // Sufficient cell (Recruiter A x Sales, n=12 >= 5) prints score · n=12 and scale class
+    // Sufficient cell (Recruiter A x Sales, 12 >= 5) prints score · 12 مرشح and scale class
     const sufficientCell = heatmapCard.querySelector(
       `[data-heatmap-cell="${RECRUITER_A}:${FAMILY_SALES}"]`,
     );
     expect(sufficientCell).toBeTruthy();
     expect(sufficientCell?.getAttribute("data-insufficient")).toBe("false");
-    expect(sufficientCell?.textContent).toMatch(/^\d+ · n=12$/);
+    expect(sufficientCell?.textContent).toMatch(/^\d+ · 12 مرشح$/);
     expect(sufficientCell?.className).not.toContain("heatmap-insufficient");
 
-    // Insufficient cell (Recruiter B x Tech, n=3 < 5) uses .heatmap-insufficient and explicit text
+    // Insufficient cell (Recruiter B x Tech, 3 < 5) uses .heatmap-insufficient and explicit text
     const insufficientCell = heatmapCard.querySelector(
       `[data-heatmap-cell="${RECRUITER_B}:${FAMILY_TECH}"]`,
     );
     expect(insufficientCell).toBeTruthy();
     expect(insufficientCell?.getAttribute("data-insufficient")).toBe("true");
-    expect(insufficientCell?.textContent).toBe("بيانات غير كافية · n=3");
+    expect(insufficientCell?.textContent).toBe("بيانات غير كافية · 3 مرشح");
     expect(insufficientCell?.className).toContain("heatmap-insufficient");
   });
 

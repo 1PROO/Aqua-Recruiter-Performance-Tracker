@@ -58,12 +58,12 @@ const BADGE_ICON_MAP: Record<MonthlyBadgeId, LucideIcon> = {
   call_champion: PhoneCall,
 };
 
-const BADGE_TONE_CLASSES: Record<MonthlyBadgeId, string> = {
-  top_scorer: "bg-warning-bg text-warning",
-  top_interviews: "bg-brand-100 text-brand-700",
-  best_retention: "bg-accent-100 text-accent-700",
-  most_improved: "bg-success-bg text-success",
-  call_champion: "bg-info-bg text-info",
+const BADGE_ICON_TONE_CLASSES: Record<MonthlyBadgeId, string> = {
+  top_scorer: "text-warning",
+  top_interviews: "text-brand-700",
+  best_retention: "text-accent-700",
+  most_improved: "text-success",
+  call_champion: "text-info",
 };
 
 function formatBadgeMetric(
@@ -177,16 +177,14 @@ export function LeaderboardView({
   return (
     <div className="flex min-w-0 flex-col gap-6">
       <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex min-w-0 items-start gap-3">
-          <span className="bg-brand-100 text-brand-700 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg">
-            <Trophy className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <div className="flex min-w-0 flex-col gap-1">
+        <div className="flex min-w-0 flex-col gap-1">
+          <div className="flex min-w-0 items-center gap-2">
+            <Trophy className="text-brand-600 h-5 w-5 shrink-0" aria-hidden="true" />
             <h1 className="text-text text-xl leading-snug font-semibold sm:text-2xl">
               {t("leaderboard.title")}
             </h1>
-            <p className="text-text-muted text-sm leading-relaxed">{t("leaderboard.subtitle")}</p>
           </div>
+          <p className="text-text-muted text-sm leading-relaxed">{t("leaderboard.subtitle")}</p>
         </div>
 
         <nav
@@ -321,27 +319,26 @@ export function LeaderboardView({
                       <div
                         key={`${award.badgeId}-${award.recruiterId}`}
                         data-badge-id={award.badgeId}
-                        className="border-border bg-surface-subtle/60 flex min-w-0 items-center gap-3 rounded-lg border p-3"
+                        className="border-border bg-surface-subtle/60 flex min-w-0 flex-col gap-1 rounded-lg border p-3"
                       >
-                        <span
-                          className={cn(
-                            "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg",
-                            BADGE_TONE_CLASSES[award.badgeId],
-                          )}
-                        >
-                          <Icon className="h-5 w-5" aria-hidden="true" />
-                        </span>
-                        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                        <div className="flex min-w-0 items-center gap-1.5">
+                          <Icon
+                            className={cn(
+                              "h-4 w-4 shrink-0",
+                              BADGE_ICON_TONE_CLASSES[award.badgeId],
+                            )}
+                            aria-hidden="true"
+                          />
                           <span className="text-text-muted truncate text-xs font-medium">
                             {t(`badges.items.${award.badgeId}.title`)}
                           </span>
-                          <span className="text-text truncate text-sm font-semibold">
-                            {award.displayName}
-                          </span>
-                          <span className="text-brand-700 text-xs font-medium tabular-nums">
-                            {formatBadgeMetric(award, t)}
-                          </span>
                         </div>
+                        <span className="text-text truncate text-sm font-semibold">
+                          {award.displayName}
+                        </span>
+                        <span className="text-brand-700 text-xs font-medium tabular-nums">
+                          {formatBadgeMetric(award, t)}
+                        </span>
                       </div>
                     );
                   })}

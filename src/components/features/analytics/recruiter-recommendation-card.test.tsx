@@ -125,10 +125,10 @@ describe("RecruiterRecommendationCard (E-08)", () => {
     expect(within(card).getByText("44 / 100")).toBeTruthy();
     expect(within(card).getAllByRole("progressbar")).toHaveLength(3);
 
-    // Explicit sample sizes (sufficient vs insufficient)
-    expect(within(card).getByText("n=12")).toBeTruthy();
-    expect(within(card).getByText("بيانات غير كافية · n=2")).toBeTruthy();
-    expect(within(card).getByText("بيانات غير كافية · n=0")).toBeTruthy();
+    // Explicit candidate counts (sufficient vs early read)
+    expect(within(card).getByText("12 مرشح")).toBeTruthy();
+    expect(within(card).getByText("تقييم أولي (2 مرشح)")).toBeTruthy();
+    expect(within(card).getByText("تقييم أولي (0 مرشح)")).toBeTruthy();
 
     // Active workload & reason pills
     expect(within(card).getByText("مرشحون نشطون: 3")).toBeTruthy();
@@ -159,7 +159,7 @@ describe("RecruiterRecommendationCard (E-08)", () => {
     expect(card.getAttribute("data-compact")).toBe("true");
     expect(within(card).getByText("Recommended Recruiters · Sales")).toBeTruthy();
     expect(within(card).queryByText("ندى حسن")).toBeNull();
-    expect(within(card).getByText("Insufficient data · n=2")).toBeTruthy();
+    expect(within(card).getByText("Early read (2 candidates)")).toBeTruthy();
     expect(
       within(card).getByText(analyticsEn.analytics.recommendations.reasons.strong_specialist),
     ).toBeTruthy();

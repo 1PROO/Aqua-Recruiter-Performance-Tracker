@@ -7,7 +7,6 @@ import {
   getCairoWeekStart,
   toCairoStartOfDayUtc,
 } from "@/lib/dates";
-import type { UserRole } from "@/lib/permissions";
 import {
   aggregateFunnelCounts,
   computeContractsMetric,
@@ -74,7 +73,7 @@ export interface ParseAdminAnalyticsFiltersOptions {
 export interface AdminProfileRowInput {
   id: string;
   display_name: string;
-  role: UserRole | string;
+  role: Database["public"]["Enums"]["user_role"] | string;
   is_active: boolean;
 }
 
@@ -1296,6 +1295,11 @@ export function buildAdminAnalyticsData(
 
   const recruiterBreakdown: AdminRecruiterBreakdownRow[] = [];
   for (const [recruiterId, rows] of rowsByRecruiter.entries()) {
+    const recruiterProfile = profileById.get(recruiterId);
+    if (recruiterProfile && recruiterProfile.role !== "recruiter") {
+      continue;
+    }
+
     const counts = aggregateFunnelCounts(rows);
     if (!hasFunnelActivity(counts)) {
       continue;

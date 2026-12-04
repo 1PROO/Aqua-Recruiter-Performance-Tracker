@@ -4,6 +4,7 @@
       "title": "إدارة الفريق والحسابات",
       "subtitle": "إنشاء حسابات أخصائيي التوظيف والمالك، وتحديد الصلاحيات، وإعادة تعيين الرمز السري.",
       "createButton": "إضافة مستخدم",
+      "behaviorButton": "تقييم السلوك الشهري",
       "stats": {
         "total": "إجمالي الحسابات",
         "active": "الحسابات النشطة",
@@ -635,6 +636,75 @@
         "sourceNotFound": "المصدر غير موجود",
         "sourceSaveFailed": "تعذر حفظ بيانات المصدر",
         "sourceToggleFailed": "تعذر تحديث حالة تفعيل المصدر"
+      }
+    },
+    "behavior": {
+      "title": "تقييم السلوك الشهري",
+      "subtitle": "تقييم الالتزام والتعاون المهني لأخصائيي التوظيف من 0 إلى 100 شهرياً بتوقيت القاهرة.",
+      "backToRecruiters": "العودة إلى فريق التوظيف",
+      "monthSelector": {
+        "label": "شهر التقييم",
+        "previousMonth": "الشهر السابق",
+        "nextMonth": "الشهر التالي"
+      },
+      "stats": {
+        "activeRecruiters": "أخصائيو التوظيف النشطون",
+        "ratedCount": "تم تقييمهم",
+        "pendingCount": "بانتظار التقييم",
+        "averageScore": "متوسط التقييم"
+      },
+      "card": {
+        "notRatedYet": "لم يُقيَّم بعد",
+        "notRatedDescription": "لم يُسجل تقييم سلوك لهذا الشهر بعد.",
+        "scoreOutOf": "{score} / 100",
+        "noNote": "لا توجد ملاحظات مسجلة.",
+        "ratedAt": "تاريخ التقييم: {date}"
+      },
+      "actions": {
+        "rateNow": "تقييم الآن",
+        "editRating": "تعديل التقييم",
+        "rateNowLabel": "تقييم سلوك {name}",
+        "editRatingLabel": "تعديل تقييم سلوك {name}"
+      },
+      "drawer": {
+        "createTitle": "إضافة تقييم سلوك شهري",
+        "editTitle": "تعديل تقييم السلوك الشهري",
+        "description": "أخصائي التوظيف: {name} (@{username}) — {month}",
+        "scoreLabel": "درجة السلوك (0 – 100)",
+        "scorePlaceholder": "مثال: 85",
+        "scoreHelper": "رقم صحيح من 0 إلى 100 (تُقبل الأرقام العربية ٠-٩ والإنجليزية).",
+        "noteLabel": "ملاحظات التقييم (اختياري)",
+        "notePlaceholder": "اكتب ملاحظات موجزة حول الالتزام والعمل الجماعي...",
+        "noteHelper": "{count} / {max} حرف",
+        "submitCreate": "حفظ التقييم",
+        "submitEdit": "تحديث التقييم",
+        "submitting": "جاري الحفظ..."
+      },
+      "empty": {
+        "title": "لا يوجد أخصائيو توظيف نشطون",
+        "description": "أضف أخصائي توظيف أو فعّل حساباً من إدارة الفريق لتتمكن من تقييمه شهرياً.",
+        "actionLabel": "الذهاب إلى إدارة الفريق"
+      },
+      "loadError": {
+        "title": "تعذر تحميل بيانات تقييم السلوك",
+        "description": "تحقق من الاتصال وحاول مرة أخرى.",
+        "retry": "إعادة المحاولة"
+      },
+      "validation": {
+        "summaryTitle": "يرجى مراجعة الحقول التالية:",
+        "recruiterIdInvalid": "معرّف أخصائي التوظيف غير صالح",
+        "monthInvalid": "الشهر المحدد غير صالح",
+        "scoreInvalid": "درجة السلوك يجب أن تكون رقماً صحيحاً بين 0 و100",
+        "noteTooLong": "الملاحظات يجب ألا تتجاوز 500 حرف"
+      },
+      "toasts": {
+        "saved": "تم حفظ تقييم {name} لشهر {month} ({score}/100)"
+      },
+      "errors": {
+        "unauthorized": "غير مصرح لك تنفيذ هذا الإجراء",
+        "serviceUnavailable": "خدمة تقييم السلوك غير مهيأة حالياً",
+        "recruiterNotFound": "أخصائي التوظيف غير موجود أو حسابه معطّل",
+        "saveFailed": "تعذر حفظ تقييم السلوك، يرجى المحاولة مرة أخرى"
       }
     }
   }

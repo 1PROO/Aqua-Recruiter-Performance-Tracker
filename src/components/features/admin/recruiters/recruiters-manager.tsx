@@ -5,6 +5,7 @@ import {
   AlertCircle,
   Award,
   KeyRound,
+  Pencil,
   RefreshCw,
   Search,
   ShieldCheck,
@@ -19,6 +20,7 @@ import {
   createUserAccountAction,
   resetUserPinAction,
   toggleUserActiveAction,
+  updateUserAccountAction,
 } from "@/app/(app)/admin/recruiters/actions";
 import {
   Badge,
@@ -46,29 +48,34 @@ import {
   toast,
 } from "@/components/ui";
 import { formatCairoDate } from "@/lib/dates";
-import type { UserRole } from "@/lib/permissions";
 import { cn } from "@/lib/utils";
 import {
+  ADMIN_ASSIGNABLE_ROLES,
   ASSIGNABLE_ROLES,
   createUserSchema,
   resetUserPinSchema,
   sortProfilesByStatusAndDate,
+  updateUserSchema,
   type AdminUserProfile,
   type AssignableRole,
 } from "./user-schemas";
 
 export interface RecruitersManagerProps {
   currentUserId: string;
+  isDeveloper?: boolean;
   initialProfiles: AdminUserProfile[];
   loadError?: boolean;
 }
 
-type RoleFilter = "all" | UserRole;
+type RoleFilter = "all" | AssignableRole;
 type StatusFilter = "all" | "active" | "inactive";
 type CreateFieldKey = "displayName" | "username" | "role" | "pin";
+type EditFieldKey = "displayName" | "role";
 
-function getRoleBadgeVariant(role: UserRole): "brand" | "info" | "accent" {
+function getRoleBadgeVariant(role: AssignableRole): "warning" | "brand" | "info" | "accent" {
   switch (role) {
+    case "developer":
+      return "warning";
     case "admin":
       return "brand";
     case "viewer":
@@ -94,14 +101,18 @@ function getInitials(displayName: string): string {
  */
 export function RecruitersManager({
   currentUserId,
+  isDeveloper = false,
   initialProfiles,
   loadError = false,
 }: RecruitersManagerProps) {
   const t = useTranslations("admin.recruiters");
+  const tRoles = useTranslations("admin.roles");
   const tCommon = useTranslations("common");
   const locale = useLocale();
   const router = useRouter();
   const dateLocale = locale === "en" ? "en" : "ar";
+
+  const assignableRoles = isDeveloper ? ASSIGNABLE_ROLES : ADMIN_ASSIGNABLE_ROLES;
 
   const [profiles, setProfiles] = React.useState<AdminUserProfile[]>(initialProfiles);
   const [prevInitialProfiles, setPrevInitialProfiles] =
@@ -130,14 +141,29 @@ export function RecruitersManager({
   const [isCreating, setIsCreating] = React.useState(false);
   const createErrorSummaryRef = React.useRef<HTMLDivElement>(null);
 
-  // Reset PIN drawer state
+  // Reset password drawer state
   const [resetTarget, setResetTarget] = React.useState<AdminUserProfile | null>(null);
   const [resetPin, setResetPin] = React.useState("");
   const [resetPinError, setResetPinError] = React.useState<string | null>(null);
   const [isResetting, setIsResetting] = React.useState(false);
 
+  // Edit user drawer state
+  const [editTarget, setEditTarget] = React.useState<AdminUserProfile | null>(null);
+  const [editDisplayName, setEditDisplayName] = React.useState("");
+  const [editRole, setEditRole] = React.useState<AssignableRole>("recruiter");
+  const [editErrors, setEditErrors] = React.useState<Partial<Record<EditFieldKey, string>>>({});
+  const [editFormError, setEditFormError] = React.useState<string | null>(null);
+  const [isEditing, setIsEditing] = React.useState(false);
+
   // Active toggle state
   const [pendingToggleId, setPendingToggleId] = React.useState<string | null>(null);
+
+  function canManageProfile(target: Pick<AdminUserProfile, "role">): boolean {
+    if (isDeveloper) {
+      return true;
+    }
+    return target.role === "recruiter" || target.role === "viewer";
+  }
 
   const stats = React.useMemo(() => {
     const total = profiles.length;
@@ -270,6 +296,78 @@ export function RecruitersManager({
       setResetTarget(null);
       setResetPin("");
       setResetPinError(null);
+    }
+  }
+
+  function openEditDrawer(profile: AdminUserProfile) {
+    setEditTarget(profile);
+    setEditDisplayName(profile.display_name);
+    setEditRole(profile.role);
+    setEditErrors({});
+    setEditFormError(null);
+  }
+
+  function handleEditOpenChange(open: boolean) {
+    if (!open && !isEditing) {
+      setEditTarget(null);
+      setEditErrors({});
+      setEditFormError(null);
+    }
+  }
+
+  async function handleEditSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!editTarget || isEditing) {
+      return;
+    }
+
+    const parsed = updateUserSchema.safeParse({
+      userId: editTarget.id,
+      displayName: editDisplayName,
+      role: editRole,
+    });
+
+    if (!parsed.success) {
+      const nextErrors: Partial<Record<EditFieldKey, string>> = {};
+      for (const issue of parsed.error.issues) {
+        const field = issue.path[0];
+        if (field === "displayName" && !nextErrors.displayName) {
+          nextErrors.displayName = t("validation.displayNameInvalid");
+        } else if (field === "role" && !nextErrors.role) {
+          nextErrors.role = t("validation.roleInvalid");
+        }
+      }
+      setEditErrors(nextErrors);
+      setEditFormError(t("validation.summaryTitle"));
+      return;
+    }
+
+    setEditErrors({});
+    setEditFormError(null);
+    setIsEditing(true);
+
+    try {
+      const result = await updateUserAccountAction(parsed.data);
+      if (!result.ok) {
+        if (result.fieldErrors) {
+          setEditErrors(result.fieldErrors);
+        }
+        setEditFormError(result.error);
+        return;
+      }
+
+      setProfiles((prev) =>
+        sortProfilesByStatusAndDate(
+          prev.map((item) => (item.id === result.profile.id ? result.profile : item)),
+        ),
+      );
+      toast.success(t("toasts.updated", { name: result.profile.display_name }));
+      setEditTarget(null);
+      router.refresh();
+    } catch {
+      setEditFormError(t("errors.updateFailed"));
+    } finally {
+      setIsEditing(false);
     }
   }
 
@@ -491,9 +589,12 @@ export function RecruitersManager({
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">{t("filters.roleAll")}</SelectItem>
-                  <SelectItem value="recruiter">{tCommon("roles.recruiter")}</SelectItem>
-                  <SelectItem value="viewer">{tCommon("roles.viewer")}</SelectItem>
-                  <SelectItem value="admin">{tCommon("roles.admin")}</SelectItem>
+                  <SelectItem value="recruiter">{tRoles("recruiter")}</SelectItem>
+                  <SelectItem value="viewer">{tRoles("viewer")}</SelectItem>
+                  <SelectItem value="admin">{tRoles("admin")}</SelectItem>
+                  {isDeveloper && (
+                    <SelectItem value="developer">{tRoles("developer")}</SelectItem>
+                  )}
                 </SelectContent>
               </Select>
             </div>
@@ -559,6 +660,7 @@ export function RecruitersManager({
             {filteredProfiles.map((profile) => {
               const isSelf = profile.id === currentUserId;
               const isToggling = pendingToggleId === profile.id;
+              const canManageTarget = canManageProfile(profile);
               const roleBadgeVariant = getRoleBadgeVariant(profile.role);
 
               return (
@@ -600,7 +702,7 @@ export function RecruitersManager({
 
                   <CardContent className="flex flex-col gap-3 p-4 pt-0">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <Badge variant={roleBadgeVariant}>{tCommon(`roles.${profile.role}`)}</Badge>
+                      <Badge variant={roleBadgeVariant}>{tRoles(profile.role)}</Badge>
                       <span className="text-text-muted tabular-nums">
                         {t("table.joinedAt")}: {formatCairoDate(profile.created_at, dateLocale)}
                       </span>
@@ -610,7 +712,7 @@ export function RecruitersManager({
                       <div className="flex min-w-0 flex-col gap-0.5">
                         <Switch
                           checked={profile.is_active}
-                          disabled={isSelf || isToggling}
+                          disabled={isSelf || isToggling || !canManageTarget}
                           onCheckedChange={(checked) => handleToggleActive(profile, checked)}
                           label={profile.is_active ? t("badges.active") : t("badges.inactive")}
                           aria-label={
@@ -626,15 +728,29 @@ export function RecruitersManager({
                         )}
                       </div>
 
-                      <Button
-                        type="button"
-                        variant="secondary"
-                        size="sm"
-                        onClick={() => openResetDrawer(profile)}
-                      >
-                        <KeyRound className="h-4 w-4" aria-hidden="true" />
-                        <span>{t("actions.resetPin")}</span>
-                      </Button>
+                      {canManageTarget && (
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Button
+                            type="button"
+                            variant="secondary"
+                            size="sm"
+                            onClick={() => openEditDrawer(profile)}
+                            aria-label={t("actions.editUserLabel", { name: profile.display_name })}
+                          >
+                            <Pencil className="h-4 w-4" aria-hidden="true" />
+                            <span>{t("actions.editUser")}</span>
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="secondary"
+                            size="sm"
+                            onClick={() => openResetDrawer(profile)}
+                          >
+                            <KeyRound className="h-4 w-4" aria-hidden="true" />
+                            <span>{t("actions.resetPin")}</span>
+                          </Button>
+                        </div>
+                      )}
                     </div>
                   </CardContent>
                 </Card>
@@ -669,6 +785,7 @@ export function RecruitersManager({
                   {filteredProfiles.map((profile) => {
                     const isSelf = profile.id === currentUserId;
                     const isToggling = pendingToggleId === profile.id;
+                    const canManageTarget = canManageProfile(profile);
                     const roleBadgeVariant = getRoleBadgeVariant(profile.role);
 
                     return (
@@ -711,9 +828,7 @@ export function RecruitersManager({
                           </div>
                         </td>
                         <td className="px-4 py-3">
-                          <Badge variant={roleBadgeVariant}>
-                            {tCommon(`roles.${profile.role}`)}
-                          </Badge>
+                          <Badge variant={roleBadgeVariant}>{tRoles(profile.role)}</Badge>
                         </td>
                         <td className="px-4 py-3">
                           <Badge variant={profile.is_active ? "success" : "neutral"}>
@@ -724,10 +839,10 @@ export function RecruitersManager({
                           {formatCairoDate(profile.created_at, dateLocale)}
                         </td>
                         <td className="px-4 py-3">
-                          <div className="flex items-center justify-end gap-3">
+                          <div className="flex items-center justify-end gap-2">
                             <Switch
                               checked={profile.is_active}
-                              disabled={isSelf || isToggling}
+                              disabled={isSelf || isToggling || !canManageTarget}
                               onCheckedChange={(checked) => handleToggleActive(profile, checked)}
                               title={isSelf ? t("actions.selfDeactivateNote") : undefined}
                               aria-label={
@@ -736,15 +851,31 @@ export function RecruitersManager({
                                   : t("actions.activateLabel", { name: profile.display_name })
                               }
                             />
-                            <Button
-                              type="button"
-                              variant="secondary"
-                              size="sm"
-                              onClick={() => openResetDrawer(profile)}
-                            >
-                              <KeyRound className="h-4 w-4" aria-hidden="true" />
-                              <span>{t("actions.resetPin")}</span>
-                            </Button>
+                            {canManageTarget && (
+                              <>
+                                <Button
+                                  type="button"
+                                  variant="secondary"
+                                  size="sm"
+                                  onClick={() => openEditDrawer(profile)}
+                                  aria-label={t("actions.editUserLabel", {
+                                    name: profile.display_name,
+                                  })}
+                                >
+                                  <Pencil className="h-4 w-4" aria-hidden="true" />
+                                  <span>{t("actions.editUser")}</span>
+                                </Button>
+                                <Button
+                                  type="button"
+                                  variant="secondary"
+                                  size="sm"
+                                  onClick={() => openResetDrawer(profile)}
+                                >
+                                  <KeyRound className="h-4 w-4" aria-hidden="true" />
+                                  <span>{t("actions.resetPin")}</span>
+                                </Button>
+                              </>
+                            )}
                           </div>
                         </td>
                       </tr>
@@ -840,9 +971,9 @@ export function RecruitersManager({
                   <SelectValue placeholder={t("createDrawer.rolePlaceholder")} />
                 </SelectTrigger>
                 <SelectContent>
-                  {ASSIGNABLE_ROLES.map((roleOption) => (
+                  {assignableRoles.map((roleOption) => (
                     <SelectItem key={roleOption} value={roleOption}>
-                      {tCommon(`roles.${roleOption}`)}
+                      {tRoles(roleOption)}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -864,7 +995,8 @@ export function RecruitersManager({
               helperText={t("createDrawer.pinHelper")}
               value={pin}
               onChange={setPin}
-              length={16}
+              allowAlphanumeric
+              maxLength={72}
               autoComplete="new-password"
               disabled={isCreating}
               required
@@ -914,7 +1046,8 @@ export function RecruitersManager({
               helperText={t("resetDrawer.pinHelper")}
               value={resetPin}
               onChange={setResetPin}
-              length={16}
+              allowAlphanumeric
+              maxLength={72}
               autoComplete="new-password"
               disabled={isResetting}
               required
@@ -932,6 +1065,98 @@ export function RecruitersManager({
               </Button>
               <Button type="submit" variant="primary" loading={isResetting}>
                 {isResetting ? t("resetDrawer.submitting") : t("resetDrawer.submit")}
+              </Button>
+            </DrawerFooter>
+          </form>
+        </DrawerContent>
+      </Drawer>
+
+      {/* Edit User Drawer */}
+      <Drawer open={Boolean(editTarget)} onOpenChange={handleEditOpenChange}>
+        <DrawerContent>
+          <DrawerHeader>
+            <DrawerTitle className="flex items-center gap-2">
+              <Pencil className="text-brand-600 h-5 w-5 shrink-0" aria-hidden="true" />
+              <span>{t("editDrawer.title")}</span>
+            </DrawerTitle>
+            {editTarget && (
+              <DrawerDescription>
+                {t("editDrawer.description", {
+                  name: editTarget.display_name,
+                  username: editTarget.username,
+                })}
+              </DrawerDescription>
+            )}
+          </DrawerHeader>
+
+          <form onSubmit={handleEditSubmit} noValidate className="flex min-w-0 flex-col gap-4">
+            {editFormError && (
+              <div
+                role="alert"
+                className="border-danger/30 bg-danger-bg text-danger flex items-center gap-2 rounded-md border p-3 text-sm font-semibold"
+              >
+                <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{editFormError}</span>
+              </div>
+            )}
+
+            <Input
+              id="edit-display-name"
+              name="displayName"
+              label={t("createDrawer.displayNameLabel")}
+              placeholder={t("createDrawer.displayNamePlaceholder")}
+              value={editDisplayName}
+              onChange={(event) => setEditDisplayName(event.target.value)}
+              disabled={isEditing}
+              required
+              minLength={2}
+              maxLength={80}
+              error={editErrors.displayName}
+            />
+
+            <div className="flex min-w-0 flex-col gap-1.5">
+              <Label htmlFor="edit-role" required>
+                {t("createDrawer.roleLabel")}
+              </Label>
+              <Select
+                value={editRole}
+                onValueChange={(value) => setEditRole(value as AssignableRole)}
+                disabled={isEditing || editTarget?.id === currentUserId}
+              >
+                <SelectTrigger id="edit-role">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {assignableRoles.map((roleOption) => (
+                    <SelectItem key={roleOption} value={roleOption}>
+                      {tRoles(roleOption)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              {editTarget?.id === currentUserId && (
+                <p className="text-text-muted text-xs leading-relaxed">
+                  {t("errors.cannotChangeOwnRole")}
+                </p>
+              )}
+              {editErrors.role && (
+                <p role="alert" className="text-danger text-xs leading-relaxed font-medium">
+                  {editErrors.role}
+                </p>
+              )}
+            </div>
+
+            <DrawerFooter>
+              <Button
+                type="button"
+                variant="secondary"
+                disabled={isEditing}
+                onClick={() => handleEditOpenChange(false)}
+              >
+                {tCommon("cancel")}
+              </Button>
+              <Button type="submit" variant="primary" loading={isEditing}>
+                {isEditing ? t("editDrawer.submitting") : t("editDrawer.submit")}
               </Button>
             </DrawerFooter>
           </form>

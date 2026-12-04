@@ -220,6 +220,24 @@ export const saveTargetsRulesSchema = z.object({
 
 export type SaveTargetsRulesInput = z.input<typeof saveTargetsRulesSchema>;
 
+export const saveOperationalTargetsSchema = z.object({
+  monthly_leads: z
+    .number({ message: "monthlyLeadsInvalid" })
+    .int("monthlyLeadsInvalid")
+    .min(1, "monthlyLeadsInvalid"),
+  monthly_calls: z
+    .number({ message: "monthlyCallsInvalid" })
+    .int("monthlyCallsInvalid")
+    .min(1, "monthlyCallsInvalid"),
+  claim_window_days: z
+    .number({ message: "claimWindowDaysInvalid" })
+    .int("claimWindowDaysInvalid")
+    .min(0, "claimWindowDaysInvalid")
+    .max(365, "claimWindowDaysInvalid"),
+});
+
+export type SaveOperationalTargetsInput = z.input<typeof saveOperationalTargetsSchema>;
+
 export const createJobFamilySchema = z.object({
   name_ar: z.string().trim().min(2, "nameArInvalid").max(80, "nameArInvalid"),
   name_en: z.string().trim().min(2, "nameEnInvalid").max(80, "nameEnInvalid"),

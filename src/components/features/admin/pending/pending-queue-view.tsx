@@ -51,10 +51,15 @@ import { formatCairoDate } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import {
   bulkConfirmPendingSchema,
+  cairoDateToOccurredAtIso,
+  computeCairoDaysElapsed,
   confirmPendingSchema,
   getActionsForItem,
   getCompatibleBulkActions,
+  getPendingTabForStage,
+  isValidIsoCalendarDate,
   PENDING_QUEUE_TABS,
+  type AdminPendingTargetStage,
   type GroupedPendingQueue,
   type PendingActionDefinition,
   type PendingActionKey,
@@ -83,7 +88,8 @@ type DrawerTargetState =
 const TAB_ICONS: Record<PendingQueueTab, LucideIcon> = {
   awaiting_manager: Send,
   awaiting_contract: FileSignature,
-  awaiting_training_work: GraduationCap,
+  awaiting_training: GraduationCap,
+  awaiting_work_start: Briefcase,
   retention_due: Award,
 };
 
@@ -189,14 +195,6 @@ export function PendingQueueView({
     [activeTab, selectedItems],
   );
 
-  const hasMixedStagesSelected = React.useMemo(() => {
-    if (selectedItems.length < 2) {
-      return false;
-    }
-    const stages = new Set(selectedItems.map((item) => item.stage));
-    return stages.size > 1;
-  }, [selectedItems]);
-
   const allFilteredSelected =
     filteredItems.length > 0 && filteredItems.every((item) => selectedIdSet.has(item.id));
 
@@ -284,13 +282,76 @@ export function PendingQueueView({
     return errors;
   }
 
-  function removeConfirmedFromQueue(confirmedIds: ReadonlyArray<string>) {
+  function applyConfirmedTransition(
+    confirmedIds: ReadonlyArray<string>,
+    toStage: AdminPendingTargetStage,
+    occurredAtDateStr?: string,
+  ): PendingQueueTab | null {
     const confirmedSet = new Set(confirmedIds);
-    setQueue((prev) => ({
-      ...prev,
-      [activeTab]: prev[activeTab].filter((item) => !confirmedSet.has(item.id)),
-    }));
+    const destinationTab = getPendingTabForStage(toStage);
+    const eventIso =
+      occurredAtDateStr && isValidIsoCalendarDate(occurredAtDateStr)
+        ? cairoDateToOccurredAtIso(occurredAtDateStr)
+        : new Date().toISOString();
+
+    setQueue((prev) => {
+      const sourceItems = prev[activeTab];
+      const remainingSource = sourceItems.filter((item) => !confirmedSet.has(item.id));
+
+      if (!destinationTab || destinationTab === activeTab) {
+        return {
+          ...prev,
+          [activeTab]: remainingSource,
+        };
+      }
+
+      const movedItems: PendingQueueItem[] = sourceItems
+        .filter((item) => confirmedSet.has(item.id))
+        .map((item) => {
+          const nextEmployment =
+            toStage === "contract_signed"
+              ? {
+                  contractSignedAt: eventIso,
+                  trainingStatus: item.employment?.trainingStatus ?? ("pending" as const),
+                  trainingAt: item.employment?.trainingAt ?? null,
+                  workStartedAt: item.employment?.workStartedAt ?? null,
+                  retentionDueAt: item.employment?.retentionDueAt ?? null,
+                  retentionStatus: item.employment?.retentionStatus ?? ("pending" as const),
+                }
+              : toStage === "training_attended"
+                ? {
+                    contractSignedAt: item.employment?.contractSignedAt ?? item.stageChangedAt,
+                    trainingStatus: "attended" as const,
+                    trainingAt: eventIso,
+                    workStartedAt: item.employment?.workStartedAt ?? null,
+                    retentionDueAt: item.employment?.retentionDueAt ?? null,
+                    retentionStatus: item.employment?.retentionStatus ?? ("pending" as const),
+                  }
+                : item.employment;
+
+          return {
+            ...item,
+            stage: toStage,
+            stageChangedAt: eventIso,
+            waitingDays: computeCairoDaysElapsed(eventIso),
+            employment: nextEmployment,
+          };
+        });
+
+      const mergedDestination = [
+        ...prev[destinationTab].filter((item) => !confirmedSet.has(item.id)),
+        ...movedItems,
+      ].sort((a, b) => b.waitingDays - a.waitingDays);
+
+      return {
+        ...prev,
+        [activeTab]: remainingSource,
+        [destinationTab]: mergedDestination,
+      };
+    });
+
     setSelectedIds((prev) => prev.filter((id) => !confirmedSet.has(id)));
+    return destinationTab;
   }
 
   async function handleConfirmSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -344,13 +405,27 @@ export function PendingQueueView({
         }
 
         const displayName = drawerTarget.item.fullName?.trim() || t("card.unnamedCandidate");
-        removeConfirmedFromQueue([drawerTarget.item.id]);
-        toast.success(
-          t("toasts.confirmedSingle", {
-            action: t(`actions.${drawerTarget.action.key}`),
-            name: displayName,
-          }),
+        const destinationTab = applyConfirmedTransition(
+          [drawerTarget.item.id],
+          result.toStage,
+          trimmedOccurredAt,
         );
+        if (destinationTab) {
+          toast.success(
+            t("toasts.confirmedSingleMoved", {
+              action: t(`actions.${drawerTarget.action.key}`),
+              name: displayName,
+              tab: t(`tabs.${destinationTab}`),
+            }),
+          );
+        } else {
+          toast.success(
+            t("toasts.confirmedSingle", {
+              action: t(`actions.${drawerTarget.action.key}`),
+              name: displayName,
+            }),
+          );
+        }
         setDrawerTarget(null);
         router.refresh();
       } catch {
@@ -390,12 +465,24 @@ export function PendingQueueView({
         return;
       }
 
-      removeConfirmedFromQueue(result.confirmedIds);
+      const destinationTab = applyConfirmedTransition(
+        result.confirmedIds,
+        result.toStage,
+        trimmedOccurredAt,
+      );
       if (result.failedIds.length > 0) {
         toast.error(
           t("toasts.partialBulk", {
             confirmed: result.confirmedIds.length,
             failed: result.failedIds.length,
+          }),
+        );
+      } else if (destinationTab) {
+        toast.success(
+          t("toasts.confirmedBulkMoved", {
+            action: t(`actions.${drawerTarget.action.key}`),
+            count: result.confirmedIds.length,
+            tab: t(`tabs.${destinationTab}`),
           }),
         );
       } else {
@@ -423,7 +510,8 @@ export function PendingQueueView({
   const statCards: ReadonlyArray<{ tab: PendingQueueTab; label: string }> = [
     { tab: "awaiting_manager", label: t("stats.awaitingManager") },
     { tab: "awaiting_contract", label: t("stats.awaitingContract") },
-    { tab: "awaiting_training_work", label: t("stats.awaitingTrainingWork") },
+    { tab: "awaiting_training", label: t("stats.awaitingTraining") },
+    { tab: "awaiting_work_start", label: t("stats.awaitingWorkStart") },
     { tab: "retention_due", label: t("stats.retentionDue") },
   ];
 
@@ -461,8 +549,8 @@ export function PendingQueueView({
         </div>
       )}
 
-      {/* 4 Live Group Stat Cards */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      {/* 5 Live Group Stat Cards */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {statCards.map(({ tab, label }) => {
           const TabIcon = TAB_ICONS[tab];
           const count = queue[tab].length;
@@ -607,9 +695,6 @@ export function PendingQueueView({
                     <span className="text-brand-700 text-sm font-semibold tabular-nums">
                       {t("bulk.selectedCount", { count: selectedItems.length })}
                     </span>
-                    {hasMixedStagesSelected && activeTab === "awaiting_training_work" && (
-                      <span className="text-text-muted text-xs">{t("bulk.mixedNote")}</span>
-                    )}
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     {compatibleBulkActions.map((action, index) => {
@@ -762,29 +847,46 @@ export function PendingQueueView({
                       </span>
                     )}
 
-                    {activeTab === "awaiting_training_work" && (
+                    {activeTab === "awaiting_training" && (
+                      <span className="inline-flex items-center gap-1.5">
+                        <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span>
+                          {t("card.contractSignedAt", {
+                            date: formatCairoDate(
+                              item.employment?.contractSignedAt ?? item.stageChangedAt,
+                              dateLocale,
+                            ),
+                          })}
+                        </span>
+                      </span>
+                    )}
+
+                    {activeTab === "awaiting_work_start" && (
                       <>
+                        {item.employment?.contractSignedAt && (
+                          <span className="inline-flex items-center gap-1.5">
+                            <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                            <span>
+                              {t("card.contractSignedAt", {
+                                date: formatCairoDate(
+                                  item.employment.contractSignedAt,
+                                  dateLocale,
+                                ),
+                              })}
+                            </span>
+                          </span>
+                        )}
                         <span className="inline-flex items-center gap-1.5">
-                          <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          <GraduationCap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           <span>
-                            {t("card.contractSignedAt", {
+                            {t("card.trainingAttendedAt", {
                               date: formatCairoDate(
-                                item.employment?.contractSignedAt ?? item.stageChangedAt,
+                                item.employment?.trainingAt ?? item.stageChangedAt,
                                 dateLocale,
                               ),
                             })}
                           </span>
                         </span>
-                        {item.stage === "training_attended" && item.employment?.trainingAt && (
-                          <span className="inline-flex items-center gap-1.5">
-                            <GraduationCap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                            <span>
-                              {t("card.trainingAttendedAt", {
-                                date: formatCairoDate(item.employment.trainingAt, dateLocale),
-                              })}
-                            </span>
-                          </span>
-                        )}
                       </>
                     )}
 

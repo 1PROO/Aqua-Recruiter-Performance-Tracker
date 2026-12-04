@@ -3,13 +3,15 @@
 import { revalidatePath } from "next/cache";
 import { getTranslations } from "next-intl/server";
 import {
+  canActorManageRole,
   createUserSchema,
   resetUserPinSchema,
   toggleUserActiveSchema,
+  updateUserSchema,
   type AdminUserProfile,
   type AssignableRole,
 } from "@/components/features/admin/recruiters/user-schemas";
-import { canAccessAdmin, syntheticEmailForUsername } from "@/lib/permissions";
+import { syntheticEmailForUsername } from "@/lib/permissions";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isSupabaseConfigured } from "@/lib/supabase/middleware";
 import { createClient } from "@/lib/supabase/server";
@@ -20,6 +22,7 @@ type AdminContext =
   | {
       ok: true;
       userId: string;
+      actorRole: "admin" | "developer";
       adminClient: ReturnType<typeof createAdminClient>;
     }
   | {
@@ -33,6 +36,14 @@ export type CreateUserActionResult =
       ok: false;
       error: string;
       fieldErrors?: Partial<Record<"username" | "displayName" | "role" | "pin", string>>;
+    };
+
+export type UpdateUserActionResult =
+  | { ok: true; profile: AdminUserProfile }
+  | {
+      ok: false;
+      error: string;
+      fieldErrors?: Partial<Record<"displayName" | "role", string>>;
     };
 
 export type ToggleUserActiveActionResult =
@@ -68,13 +79,19 @@ async function requireActiveAdmin(t: AdminTranslator): Promise<AdminContext> {
       .eq("id", user.id)
       .maybeSingle();
 
-    if (profileError || !profile || !profile.is_active || !canAccessAdmin(profile.role)) {
+    if (
+      profileError ||
+      !profile ||
+      !profile.is_active ||
+      (profile.role !== "admin" && profile.role !== "developer")
+    ) {
       return { ok: false, error: t("errors.unauthorized") };
     }
 
     return {
       ok: true,
       userId: user.id,
+      actorRole: profile.role,
       adminClient: createAdminClient(),
     };
   } catch {
@@ -134,6 +151,14 @@ export async function createUserAccountAction(input: {
   }
 
   const { username, displayName, role, pin } = parsed.data;
+  if (!canActorManageRole(admin.actorRole, role)) {
+    return {
+      ok: false,
+      error: t("errors.unauthorized"),
+      fieldErrors: { role: t("errors.unauthorized") },
+    };
+  }
+
   const { adminClient, userId: actorId } = admin;
 
   const { data: existingUsername } = await adminClient
@@ -221,6 +246,116 @@ export async function createUserAccountAction(input: {
 }
 
 /**
+ * Updates a user's display name and role while enforcing role hierarchy
+ * (`admin` may only manage `recruiter` and `viewer`; `developer` may manage all).
+ */
+export async function updateUserAccountAction(input: {
+  userId: string;
+  displayName: string;
+  role: AssignableRole;
+}): Promise<UpdateUserActionResult> {
+  const t = await getTranslations("admin.recruiters");
+  const admin = await requireActiveAdmin(t);
+
+  if (!admin.ok) {
+    return { ok: false, error: admin.error };
+  }
+
+  const parsed = updateUserSchema.safeParse(input);
+  if (!parsed.success) {
+    const fieldErrors: Partial<Record<"displayName" | "role", string>> = {};
+    for (const issue of parsed.error.issues) {
+      const field = issue.path[0];
+      if (field === "displayName" && !fieldErrors.displayName) {
+        fieldErrors.displayName = t("validation.displayNameInvalid");
+      } else if (field === "role" && !fieldErrors.role) {
+        fieldErrors.role = t("validation.roleInvalid");
+      }
+    }
+    return {
+      ok: false,
+      error: t("validation.summaryTitle"),
+      fieldErrors,
+    };
+  }
+
+  const { userId, displayName, role } = parsed.data;
+  if (!canActorManageRole(admin.actorRole, role)) {
+    return {
+      ok: false,
+      error: t("errors.unauthorized"),
+      fieldErrors: { role: t("errors.unauthorized") },
+    };
+  }
+
+  const { adminClient, userId: actorId } = admin;
+
+  const { data: existingProfile, error: fetchError } = await adminClient
+    .from("profiles")
+    .select("id, username, display_name, role")
+    .eq("id", userId)
+    .maybeSingle();
+
+  if (fetchError || !existingProfile) {
+    return { ok: false, error: t("errors.userNotFound") };
+  }
+
+  if (!canActorManageRole(admin.actorRole, existingProfile.role)) {
+    return { ok: false, error: t("errors.unauthorized") };
+  }
+
+  if (!canActorManageRole(admin.actorRole, existingProfile.role)) {
+    return { ok: false, error: t("errors.unauthorized") };
+  }
+
+  if (userId === actorId && role !== existingProfile.role) {
+    return {
+      ok: false,
+      error: t("errors.cannotChangeOwnRole"),
+      fieldErrors: { role: t("errors.cannotChangeOwnRole") },
+    };
+  }
+
+  const { data: updatedProfile, error: updateError } = await adminClient
+    .from("profiles")
+    .update({ display_name: displayName, role })
+    .eq("id", userId)
+    .select("id, username, display_name, role, avatar_url, is_active, created_at")
+    .single();
+
+  if (updateError || !updatedProfile) {
+    return { ok: false, error: t("errors.updateFailed") };
+  }
+
+  await adminClient.auth.admin.updateUserById(userId, {
+    user_metadata: {
+      display_name: displayName,
+      role,
+    },
+  });
+
+  await adminClient.from("audit_log").insert({
+    actor_id: actorId,
+    action: "user.update",
+    entity: "profiles",
+    entity_id: updatedProfile.id,
+    before: {
+      username: existingProfile.username,
+      display_name: existingProfile.display_name,
+      role: existingProfile.role,
+    },
+    after: {
+      username: updatedProfile.username,
+      display_name: updatedProfile.display_name,
+      role: updatedProfile.role,
+    },
+  });
+
+  revalidatePath("/admin/recruiters");
+  return { ok: true, profile: updatedProfile };
+}
+
+/**
  * Activates or deactivates a user profile. Prevents an admin from deactivating
  * their own currently authenticated account.
  */
@@ -255,6 +390,10 @@ export async function toggleUserActiveAction(input: {
 
   if (fetchError || !existingProfile) {
     return { ok: false, error: t("errors.userNotFound") };
+  }
+
+  if (!canActorManageRole(admin.actorRole, existingProfile.role)) {
+    return { ok: false, error: t("errors.unauthorized") };
   }
 
   const { data: updatedProfile, error: updateError } = await adminClient
@@ -320,12 +459,16 @@ export async function resetUserPinAction(input: {
 
   const { data: targetProfile, error: fetchError } = await adminClient
     .from("profiles")
-    .select("id, username")
+    .select("id, username, role")
     .eq("id", userId)
     .maybeSingle();
 
   if (fetchError || !targetProfile) {
     return { ok: false, error: t("errors.userNotFound") };
+  }
+
+  if (!canActorManageRole(admin.actorRole, targetProfile.role)) {
+    return { ok: false, error: t("errors.unauthorized") };
   }
 
   const { error: resetError } = await adminClient.auth.admin.updateUserById(userId, {

@@ -9,7 +9,6 @@ import {
   type AuditLogEntry,
   type FetchAuditLogsInput,
 } from "@/components/features/admin/audit/audit-schemas";
-import { canAccessAdmin } from "@/lib/permissions";
 import { isSupabaseConfigured } from "@/lib/supabase/middleware";
 import { createClient } from "@/lib/supabase/server";
 
@@ -61,7 +60,7 @@ export async function fetchAuditLogsAction(
       .eq("id", user.id)
       .maybeSingle();
 
-    if (profileError || !profile || !profile.is_active || !canAccessAdmin(profile.role)) {
+    if (profileError || !profile || !profile.is_active || profile.role !== "developer") {
       return { ok: false, error: t("errors.unauthorized") };
     }
 

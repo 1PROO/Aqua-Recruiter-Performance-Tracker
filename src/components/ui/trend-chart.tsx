@@ -100,6 +100,10 @@ function TrendTooltipContent({
   );
 }
 
+const emptySubscribe = () => () => {};
+const getCanMeasureResize = () => typeof ResizeObserver !== "undefined";
+const getServerCanMeasureResize = () => false;
+
 /**
  * Time-series trend visualization using Recharts (dir="ltr" SVG axes)
  * paired with RTL-safe tooltips, text legend, and accessible screen-reader data table.
@@ -118,7 +122,11 @@ export function TrendChart({
 }: TrendChartProps) {
   const t = useTranslations("ui");
   const gradientId = React.useId().replace(/:/g, "");
-  const canMeasureResize = typeof ResizeObserver !== "undefined";
+  const canMeasureResize = React.useSyncExternalStore(
+    emptySubscribe,
+    getCanMeasureResize,
+    getServerCanMeasureResize,
+  );
 
   if (loading) {
     return (

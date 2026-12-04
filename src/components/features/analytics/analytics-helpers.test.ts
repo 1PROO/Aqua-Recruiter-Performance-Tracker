@@ -1,13 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_SCORING_CONFIG } from "@/lib/scoring";
 import {
+  ADMIN_ANALYTICS_TABS,
   buildAdminAnalyticsData,
   buildAdminAnalyticsHref,
+  buildRecruiterFamilyHeatmap,
+  buildSourceAnalysis,
   computeStageDurations,
+  matchHeatmapScaleStep,
   parseAdminAnalyticsFilters,
   type AdminAnalyticsEventInput,
+  type AdminEmploymentRowInput,
   type AdminProfileRowInput,
   type AdminSafeCandidateInput,
+  type AdminSourceRowInput,
 } from "./analytics-helpers";
 import type { JobFamilyRowInput, RecruiterFunnelRowInput } from "./profile-helpers";
 
@@ -408,6 +414,395 @@ describe("analytics-helpers (E-05)", () => {
 
       expect(data.timeInStage.bottleneckStage).toBe("new");
       expect(data.timeInStage.stages[0]?.avgDays).toBe(3);
+    });
+  });
+
+  describe("buildSourceAnalysis (E-06)", () => {
+    const SRC_LINKEDIN = "cccccccc-cccc-4ccc-8ccc-ccccccccccc1";
+    const SRC_FACEBOOK = "cccccccc-cccc-4ccc-8ccc-ccccccccccc2";
+    const SRC_TIKTOK = "cccccccc-cccc-4ccc-8ccc-ccccccccccc3";
+
+    const SOURCES: AdminSourceRowInput[] = [
+      { id: SRC_LINKEDIN, name_ar: "لينكدإن", name_en: "LinkedIn", is_active: true },
+      { id: SRC_FACEBOOK, name_ar: "فيسبوك", name_en: "Facebook", is_active: true },
+      { id: SRC_TIKTOK, name_ar: "تيك توك", name_en: "TikTok", is_active: false },
+    ];
+
+    const CANDIDATES: AdminSafeCandidateInput[] = [
+      // LinkedIn: 2 candidates in Dec (Recruiter A, Sales)
+      {
+        id: "c-li-1",
+        owner_id: RECRUITER_A,
+        job_id: "job-1",
+        request_id: "req-1",
+        family_id: FAMILY_SALES,
+        source_id: SRC_LINKEDIN,
+        created_at: "2026-12-02T10:00:00.000Z",
+        stage: "retained_30d",
+      },
+      {
+        id: "c-li-2",
+        owner_id: RECRUITER_A,
+        job_id: "job-1",
+        request_id: "req-1",
+        family_id: FAMILY_SALES,
+        source_id: SRC_LINKEDIN,
+        created_at: "2026-12-04T10:00:00.000Z",
+        stage: "left_before_30d",
+      },
+      // Facebook: 3 candidates in Dec (2 Recruiter A Sales, 1 Recruiter B Tech)
+      {
+        id: "c-fb-1",
+        owner_id: RECRUITER_A,
+        job_id: "job-1",
+        request_id: "req-1",
+        family_id: FAMILY_SALES,
+        source_id: SRC_FACEBOOK,
+        created_at: "2026-12-03T10:00:00.000Z",
+        stage: "working",
+      },
+      {
+        id: "c-fb-2",
+        owner_id: RECRUITER_A,
+        job_id: "job-1",
+        request_id: "req-1",
+        family_id: FAMILY_SALES,
+        source_id: SRC_FACEBOOK,
+        created_at: "2026-12-05T10:00:00.000Z",
+        stage: "interview_attended",
+      },
+      {
+        id: "c-fb-3",
+        owner_id: RECRUITER_B,
+        job_id: "job-2",
+        request_id: "req-2",
+        family_id: FAMILY_TECH,
+        source_id: SRC_FACEBOOK,
+        created_at: "2026-12-06T10:00:00.000Z",
+        stage: "no_show",
+      },
+      // Outside Dec (November) - excluded when filtering this_month
+      {
+        id: "c-tt-old",
+        owner_id: RECRUITER_A,
+        job_id: "job-1",
+        request_id: "req-1",
+        family_id: FAMILY_SALES,
+        source_id: SRC_TIKTOK,
+        created_at: "2026-11-10T10:00:00.000Z",
+        stage: "new",
+      },
+    ];
+
+    const EVENTS: AdminAnalyticsEventInput[] = [
+      {
+        candidate_id: "c-li-1",
+        event_type: "registered",
+        from_stage: null,
+        to_stage: "new",
+        occurred_at: "2026-12-02T10:00:00.000Z",
+      },
+      {
+        candidate_id: "c-li-1",
+        event_type: "stage_changed",
+        from_stage: "interested",
+        to_stage: "interview_scheduled",
+        occurred_at: "2026-12-03T10:00:00.000Z",
+      },
+      {
+        candidate_id: "c-li-1",
+        event_type: "stage_changed",
+        from_stage: "interview_scheduled",
+        to_stage: "interview_attended",
+        occurred_at: "2026-12-04T10:00:00.000Z",
+      },
+      {
+        candidate_id: "c-li-2",
+        event_type: "registered",
+        from_stage: null,
+        to_stage: "new",
+        occurred_at: "2026-12-04T10:00:00.000Z",
+      },
+      {
+        candidate_id: "c-li-2",
+        event_type: "stage_changed",
+        from_stage: "interested",
+        to_stage: "interview_scheduled",
+        occurred_at: "2026-12-05T10:00:00.000Z",
+      },
+      {
+        candidate_id: "c-li-2",
+        event_type: "stage_changed",
+        from_stage: "interview_scheduled",
+        to_stage: "interview_attended",
+        occurred_at: "2026-12-06T10:00:00.000Z",
+      },
+      // Facebook events: 3 scheduled, 2 attended
+      {
+        candidate_id: "c-fb-1",
+        event_type: "stage_changed",
+        from_stage: "interested",
+        to_stage: "interview_scheduled",
+        occurred_at: "2026-12-04T10:00:00.000Z",
+      },
+      {
+        candidate_id: "c-fb-1",
+        event_type: "stage_changed",
+        from_stage: "interview_scheduled",
+        to_stage: "interview_attended",
+        occurred_at: "2026-12-05T10:00:00.000Z",
+      },
+      {
+        candidate_id: "c-fb-2",
+        event_type: "stage_changed",
+        from_stage: "interested",
+        to_stage: "interview_scheduled",
+        occurred_at: "2026-12-06T10:00:00.000Z",
+      },
+      {
+        candidate_id: "c-fb-2",
+        event_type: "stage_changed",
+        from_stage: "interview_scheduled",
+        to_stage: "interview_attended",
+        occurred_at: "2026-12-07T10:00:00.000Z",
+      },
+      {
+        candidate_id: "c-fb-3",
+        event_type: "stage_changed",
+        from_stage: "interested",
+        to_stage: "interview_scheduled",
+        occurred_at: "2026-12-07T12:00:00.000Z",
+      },
+    ];
+
+    const EMPLOYMENTS: AdminEmploymentRowInput[] = [
+      {
+        candidate_id: "c-li-1",
+        retention_status: "retained",
+        work_started_at: "2026-12-05T08:00:00.000Z",
+        retention_due_at: "2026-12-20T08:00:00.000Z",
+      },
+      {
+        candidate_id: "c-li-2",
+        retention_status: "left",
+        work_started_at: "2026-12-06T08:00:00.000Z",
+        retention_due_at: "2026-12-21T08:00:00.000Z",
+      },
+      {
+        candidate_id: "c-fb-1",
+        retention_status: "pending",
+        work_started_at: "2026-12-10T08:00:00.000Z",
+        retention_due_at: "2027-01-09T08:00:00.000Z",
+      },
+    ];
+
+    it("computes volume, share %, show rate, and 30-day retention per source sorted by volume", () => {
+      const filters = parseAdminAnalyticsFilters(
+        { preset: "this_month", tab: "sources" },
+        { now: new Date("2026-12-22T12:00:00.000Z") },
+      );
+      expect(filters.tab).toBe("sources");
+
+      const result = buildSourceAnalysis({
+        sources: SOURCES,
+        candidates: CANDIDATES,
+        events: EVENTS,
+        employments: EMPLOYMENTS,
+        filters,
+        minSample: 5,
+        now: new Date("2026-12-22T12:00:00.000Z"),
+      });
+
+      expect(result.totalRegistered).toBe(5);
+      expect(result.sources).toHaveLength(2);
+      expect(result.topVolumeSource?.sourceId).toBe(SRC_FACEBOOK);
+      expect(result.bestRetentionSource?.sourceId).toBe(SRC_LINKEDIN);
+
+      const fb = result.sources[0];
+      expect(fb).toMatchObject({
+        sourceId: SRC_FACEBOOK,
+        registeredCount: 3,
+        sharePct: 60,
+        scheduledCount: 3,
+        attendedCount: 2,
+        showRate: { ratePct: 67, numerator: 2, denominator: 3 },
+        workStartedCount: 1,
+        maturedCount: 0,
+        retainedCount: 0,
+        retentionPending: true,
+      });
+
+      const li = result.sources[1];
+      expect(li).toMatchObject({
+        sourceId: SRC_LINKEDIN,
+        registeredCount: 2,
+        sharePct: 40,
+        scheduledCount: 2,
+        attendedCount: 2,
+        showRate: { ratePct: 100, numerator: 2, denominator: 2 },
+        workStartedCount: 2,
+        maturedCount: 2,
+        retainedCount: 1,
+        retentionRate: { ratePct: 50, numerator: 1, denominator: 2 },
+        retentionPending: false,
+      });
+    });
+
+    it("filters source metrics by recruiterId and familyId and returns empty when none match", () => {
+      const techFilters = parseAdminAnalyticsFilters(
+        { preset: "this_month", recruiter: RECRUITER_B, family: FAMILY_TECH },
+        {
+          validRecruiterIds: new Set([RECRUITER_A, RECRUITER_B]),
+          validFamilyIds: new Set([FAMILY_SALES, FAMILY_TECH]),
+          now: new Date("2026-12-22T12:00:00.000Z"),
+        },
+      );
+
+      const techResult = buildSourceAnalysis({
+        sources: SOURCES,
+        candidates: CANDIDATES,
+        events: EVENTS,
+        employments: EMPLOYMENTS,
+        filters: techFilters,
+      });
+
+      expect(techResult.totalRegistered).toBe(1);
+      expect(techResult.sources).toHaveLength(1);
+      expect(techResult.sources[0]?.sourceId).toBe(SRC_FACEBOOK);
+      expect(techResult.sources[0]?.showRate).toEqual({ ratePct: 0, numerator: 0, denominator: 1 });
+
+      const emptyResult = buildSourceAnalysis({
+        sources: SOURCES,
+        candidates: [],
+        events: [],
+        employments: [],
+        filters: techFilters,
+      });
+      expect(emptyResult.sources).toEqual([]);
+      expect(emptyResult.topVolumeSource).toBeNull();
+      expect(emptyResult.bestRetentionSource).toBeNull();
+    });
+  });
+
+  describe("buildRecruiterFamilyHeatmap (E-07)", () => {
+    const INACTIVE_RECRUITER = "44444444-4444-4444-8444-444444444444";
+
+    it("exposes all 4 analytics tabs and maps all 5 HEATMAP_SCALE bands", () => {
+      expect(ADMIN_ANALYTICS_TABS).toEqual(["funnel", "timeInStage", "sources", "heatmap"]);
+      expect(matchHeatmapScaleStep(20)?.id).toBe("danger");
+      expect(matchHeatmapScaleStep(45)?.id).toBe("warning");
+      expect(matchHeatmapScaleStep(60)?.id).toBe("neutral");
+      expect(matchHeatmapScaleStep(78)?.id).toBe("mint");
+      expect(matchHeatmapScaleStep(92)?.id).toBe("success");
+    });
+
+    it("computes per-cell score, sample size, scaleStep for >= minSample, and marks < minSample as insufficient", () => {
+      const profilesWithInactive: AdminProfileRowInput[] = [
+        ...PROFILES,
+        {
+          id: INACTIVE_RECRUITER,
+          display_name: "غير نشط",
+          role: "recruiter",
+          is_active: false,
+        },
+      ];
+
+      const reversedFamilies: JobFamilyRowInput[] = [
+        { id: FAMILY_TECH, name_ar: "الفنيين", name_en: "Technicians", sort_order: 2 },
+        { id: FAMILY_SALES, name_ar: "المبيعات", name_en: "Sales", sort_order: 1 },
+      ];
+
+      const funnelRows: RecruiterFunnelRowInput[] = [
+        // Recruiter A / Sales: n=10 >= 5, strong performance
+        makeFunnelRow({
+          recruiter_id: RECRUITER_A,
+          family_id: FAMILY_SALES,
+          period_date: "2026-12-05",
+          registered_count: 10,
+          calls_count: 30,
+          answered_calls_count: 25,
+          interviews_scheduled_count: 10,
+          interviews_attended_count: 9,
+          accepted_count: 8,
+          contracts_signed_count: 7,
+          work_started_count: 6,
+          retained_30d_count: 5,
+          retention_matured_count: 6,
+        }),
+        // Recruiter B / Tech: n=2 < 5 -> insufficient
+        makeFunnelRow({
+          recruiter_id: RECRUITER_B,
+          family_id: FAMILY_TECH,
+          period_date: "2026-12-08",
+          registered_count: 2,
+          calls_count: 8,
+          answered_calls_count: 6,
+          interviews_scheduled_count: 2,
+          interviews_attended_count: 2,
+          accepted_count: 2,
+          contracts_signed_count: 2,
+        }),
+        // November row - outside Dec range
+        makeFunnelRow({
+          recruiter_id: RECRUITER_B,
+          family_id: FAMILY_SALES,
+          period_date: "2026-11-15",
+          registered_count: 20,
+        }),
+      ];
+
+      const filters = parseAdminAnalyticsFilters(
+        { preset: "this_month", tab: "heatmap" },
+        { now: new Date("2026-12-15T12:00:00.000Z") },
+      );
+      expect(filters.tab).toBe("heatmap");
+      expect(buildAdminAnalyticsHref(filters)).toBe("/admin/analytics?preset=this_month&tab=heatmap");
+
+      const heatmap = buildRecruiterFamilyHeatmap({
+        funnelRows,
+        profiles: profilesWithInactive,
+        jobFamilies: reversedFamilies,
+        behaviorRatings: [{ recruiter_id: RECRUITER_A, month: "2026-12-01", score: 90 }],
+        config: DEFAULT_SCORING_CONFIG,
+        filters,
+      });
+
+      // Only active recruiters (A and B) sorted by Arabic displayName; admin & inactive excluded
+      expect(heatmap.rows.map((r) => r.recruiterId)).toEqual([RECRUITER_A, RECRUITER_B]);
+      // Families sorted by sort_order (Sales=1, Tech=2)
+      expect(heatmap.columns.map((c) => c.familyId)).toEqual([FAMILY_SALES, FAMILY_TECH]);
+      expect(heatmap.hasAnyActivity).toBe(true);
+
+      const recruiterARow = heatmap.rows[0];
+      const recruiterASalesCell = recruiterARow?.cells[0];
+      expect(recruiterASalesCell).toBeDefined();
+      expect(recruiterASalesCell?.hasSufficientSample).toBe(true);
+      expect(recruiterASalesCell?.insufficientData).toBe(false);
+      expect(recruiterASalesCell?.sampleCount).toBe(10);
+      expect(recruiterASalesCell?.score).toBeTypeOf("number");
+      expect(recruiterASalesCell?.scaleStep).not.toBeNull();
+
+      // Recruiter A / Tech has n=0 -> insufficient
+      const recruiterATechCell = recruiterARow?.cells[1];
+      expect(recruiterATechCell).toMatchObject({
+        recruiterId: RECRUITER_A,
+        familyId: FAMILY_TECH,
+        sampleCount: 0,
+        hasSufficientSample: false,
+        insufficientData: true,
+        scaleStep: null,
+      });
+
+      // Recruiter B / Tech has n=2 < 5 -> insufficient and no scaleStep
+      const recruiterBTechCell = heatmap.rows[1]?.cells[1];
+      expect(recruiterBTechCell).toMatchObject({
+        recruiterId: RECRUITER_B,
+        familyId: FAMILY_TECH,
+        sampleCount: 2,
+        hasSufficientSample: false,
+        insufficientData: true,
+        scaleStep: null,
+      });
     });
   });
 });

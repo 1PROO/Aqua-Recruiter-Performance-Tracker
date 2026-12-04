@@ -53,6 +53,7 @@ const VIEWER_ALLOWED_PREFIXES = [
   "/candidates",
   "/profile",
   "/admin/analytics",
+  "/api/reports/export",
 ] as const;
 
 const RECRUITER_ALLOWED_PREFIXES = [

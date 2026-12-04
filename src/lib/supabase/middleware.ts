@@ -47,6 +47,22 @@ function isPublicRoute(pathname: string): boolean {
   return PUBLIC_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`));
 }
 
+function isApiRoute(pathname: string): boolean {
+  return pathname === "/api" || pathname.startsWith("/api/");
+}
+
+function jsonErrorWithCookies(
+  supabaseResponse: NextResponse,
+  error: string,
+  status: 401 | 403,
+): NextResponse {
+  const jsonResponse = NextResponse.json({ error }, { status });
+  supabaseResponse.cookies.getAll().forEach((cookie) => {
+    jsonResponse.cookies.set(cookie);
+  });
+  return jsonResponse;
+}
+
 function redirectWithCookies(
   request: NextRequest,
   supabaseResponse: NextResponse,
@@ -99,8 +115,12 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
 
   const { pathname } = request.nextUrl;
   const publicRoute = isPublicRoute(pathname);
+  const apiRoute = isApiRoute(pathname);
 
   if (!user && !publicRoute) {
+    if (apiRoute) {
+      return jsonErrorWithCookies(supabaseResponse, "Unauthorized", 401);
+    }
     return redirectWithCookies(request, supabaseResponse, "/login");
   }
 
@@ -121,6 +141,9 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
 
     if (!profile || !profile.is_active) {
       await supabase.auth.signOut();
+      if (apiRoute) {
+        return jsonErrorWithCookies(supabaseResponse, "Unauthorized", 401);
+      }
       return redirectWithCookies(request, supabaseResponse, "/login");
     }
 
@@ -128,6 +151,13 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
       const homeRoute = getHomeRouteForRole(profile.role);
       if (homeRoute === "/login") {
         await supabase.auth.signOut();
+      }
+      if (apiRoute) {
+        return jsonErrorWithCookies(
+          supabaseResponse,
+          homeRoute === "/login" ? "Unauthorized" : "Forbidden",
+          homeRoute === "/login" ? 401 : 403,
+        );
       }
       return redirectWithCookies(request, supabaseResponse, homeRoute);
     }

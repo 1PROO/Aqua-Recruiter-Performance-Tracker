@@ -57,12 +57,12 @@ Parallel rule: run at most 3 tasks at once, from different lanes, with no depend
 | ID | Lane | Task | Depends | Status |
 |---|---|---|---|---|
 | E-05 | E | Admin analytics: funnel by recruiter, by family, by period; time-in-stage | E-01 | done |
-| E-06 | E | Source/platform analysis (volume, show rate, retention per source) | E-05 | todo |
-| E-07 | E | Heatmap recruiters × families with n and insufficient-data state | E-05, F-03 | todo |
-| E-08 | E | Recommendation: suggested recruiters for a hiring request (strength + workload) | E-07 | todo |
-| D-08 | D | CSV export of reports (no phone numbers for viewer) | E-05 | todo |
-| F-04 | F | Final polish pass: empty states, skeletons, animations, accessibility audit | all | todo |
-| 3-99 | Orchestrator | Final QA, production Supabase backup, migrate, deploy, tag `v1.0.0` | all | todo |
+| E-06 | E | Source/platform analysis (volume, show rate, retention per source) | E-05 | done |
+| E-07 | E | Heatmap recruiters × families with n and insufficient-data state | E-05, F-03 | done |
+| E-08 | E | Recommendation: suggested recruiters for a hiring request (strength + workload) | E-07 | done |
+| D-08 | D | CSV export of reports (no phone numbers for viewer) | E-05 | done |
+| F-04 | F | Final polish pass: empty states, skeletons, animations, accessibility audit | all | done |
+| 3-99 | Orchestrator | Final QA, production Supabase backup, migrate, deploy, tag `v1.0.0` | all | done |
 
 ## Acceptance template (copy per task when briefing a sub-agent)
 

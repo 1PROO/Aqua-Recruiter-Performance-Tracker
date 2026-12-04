@@ -1,17 +1,17 @@
 # Graph Report - Aqua Recruiter Performance Tracker  (2026-12-04)
 
 ## Corpus Check
-- 309 files · ~331,120 words
+- 315 files · ~338,508 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 59 file(s) not represented in the graph (top: .csv 53, (none) 3, .example 1)
 
 ## Summary
-- 3832 nodes · 7735 edges · 200 communities (162 shown, 38 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 129 edges (avg confidence: 0.85)
+- 3917 nodes · 7986 edges · 205 communities (159 shown, 46 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 130 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2b8be0db`
+- Built from commit: `5c5f1376`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -28,7 +28,7 @@
 - candidates/actions.ts
 - validate_data.py
 - requests/actions.ts
-- next
+- isSupabaseConfigured
 - Brand Guidelines v1.0
 - [id]/page.tsx
 - Design
@@ -41,7 +41,7 @@
 - icon/generate.py
 - Typography Specifications
 - design_system.py
-- messages_ui_ar
+- settings/actions.ts
 - Logo Usage Rules
 - Component Specifications
 - html-token-validator.py
@@ -49,7 +49,7 @@
 - requests-manager.tsx
 - PRD — Aqua Recruiter Performance Tracker
 - vitest
-- test_core.py
+- TestTokenizer
 - Asset Approval Checklist
 - Logo AI Prompt Engineering
 - settings/actions.ts
@@ -67,22 +67,22 @@
 - Tailwind CSS Customization
 - react
 - logo/search.py
-- logo/core.py
+- csv
 - generate-slide.py
 - spacing
 - TestTailwindConfigGenerator
-- candidates-browser.tsx
-- test_style_taxonomy.py
+- audit-log-viewer.tsx
+- recruiter-profile-view.tsx
 - steps
 - Routing by Task Type
 - shadcn/ui Theming & Customization
 - devDependencies
-- audit-log-viewer.tsx
+- candidates-browser.tsx
 - compilerOptions
 - Asset Organization Guide
 - Primary Color Meanings
 - Core Logo Types
-- csv
+- fetch-background.py
 - color
 - TestThresholdGate
 - 3. Logo Usage
@@ -95,6 +95,7 @@
 - Design Principles
 - Design Principles
 - fontSize
+- TailwindConfigGenerator
 - DESIGN SYSTEM — Aqua Recruiter Tracker
 - user-schemas.ts
 - extract-colors.cjs
@@ -116,7 +117,6 @@
 - Tailwind Integration
 - radius
 - Layout Patterns
-- TailwindConfigGenerator
 - update.md
 - Logo Design Reference
 - Token Architecture
@@ -124,9 +124,9 @@
 - .test_node_check_parses_generated_config
 - SettingsManager
 - TestDomainDetection
-- recruiter-profile-view.tsx
-- engine.test.ts
-- unittest
+- leaderboard-view.tsx
+- search-slides.py
+- TestMetricMath
 - AGENTS.md — Operating Rules for Aqua Recruiter Performance Tracker
 - Primitive Tokens
 - embed-tokens.cjs
@@ -148,11 +148,11 @@
 - button
 - duration
 - Slide Strategies
-- recruiter-profile-view.test.tsx
+- analytics-helpers.ts
 - PROGRESS.md — Living state (edited by the orchestrator only)
 - input
 - eslint.config.mjs
-- open-requests-view.tsx
+- home-requests-helpers.ts
 - Slides Reference
 - HTML Slide Template
 - HTML Slide Template
@@ -178,51 +178,55 @@
 - ring
 - secondary-foreground
 - pending-schemas.ts
-- settings-manager.tsx
+- admin-analytics-view.tsx
 - app-shell.tsx
-- login/actions.ts
+- profile/[id]/page.tsx
 - slides-create.md
 - create.md
 - postcss.config.mjs
-- pending-queue-view.tsx
+- recruiters-manager.tsx
 - pending/actions.ts
 - badges.ts
 - TestSearchDomains
-- render-html.py
-- database.types.ts
+- argparse
+- middleware.ts
 - settings-manager.test.tsx
 - BM25
-- app/layout.tsx
-- sumWeights
+- next-intl
+- TestNativeDesktopStackFreshness
+- BM25
+- BM25
+- TestBm25CoreBehavior
+- next.config.ts
 
 ## God Nodes (most connected - your core abstractions)
-1. `cn()` - 114 edges
-2. `react` - 65 edges
-3. `next-intl` - 62 edges
+1. `cn()` - 116 edges
+2. `react` - 67 edges
+3. `next-intl` - 64 edges
 4. `TailwindConfigGenerator` - 58 edges
-5. `isSupabaseConfigured()` - 56 edges
-6. `createClient()` - 55 edges
-7. `next` - 51 edges
+5. `isSupabaseConfigured()` - 58 edges
+6. `createClient()` - 57 edges
+7. `next` - 53 edges
 8. `RequestsManager()` - 48 edges
-9. `SettingsManager()` - 39 edges
-10. `Enums` - 38 edges
+9. `CandidateStage` - 41 edges
+10. `vitest` - 40 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `renderManager()` --calls--> `RecruitersManager()`  [EXTRACTED]
-  src/components/features/admin/recruiters/recruiters-manager.test.tsx → src/components/features/admin/recruiters/recruiters-manager.tsx
-- `renderSettings()` --calls--> `SettingsManager()`  [EXTRACTED]
-  src/components/features/admin/settings/settings-manager.test.tsx → src/components/features/admin/settings/settings-manager.tsx
-- `renderShell()` --calls--> `AppShell()`  [EXTRACTED]
-  src/components/features/shell/app-shell.test.tsx → src/components/features/shell/app-shell.tsx
-- `ShellUser` --references--> `UserRole`  [EXTRACTED]
-  src/components/features/shell/app-shell.tsx → src/lib/permissions.ts
 - `TestGeneratedConfigIsValidJs` --uses--> `TailwindConfigGenerator`  [INFERRED]
   .agents/skills/ui-styling/scripts/tests/test_tailwind_config_gen.py → .agents/skills/ui-styling/scripts/tailwind_config_gen.py
+- `TestTailwindConfigGenerator` --uses--> `TailwindConfigGenerator`  [INFERRED]
+  .agents/skills/ui-styling/scripts/tests/test_tailwind_config_gen.py → .agents/skills/ui-styling/scripts/tailwind_config_gen.py
+- `SafePendingCandidateQueryRow` --references--> `CandidateStage`  [EXTRACTED]
+  src/app/(app)/admin/pending/page.tsx → src/lib/theme/theme.ts
+- `RawRequestCandidateRow` --references--> `CandidateStage`  [EXTRACTED]
+  src/app/(app)/requests/[id]/page.tsx → src/lib/theme/theme.ts
+- `RawRequestDetailRow` --references--> `Enums`  [EXTRACTED]
+  src/app/(app)/requests/[id]/page.tsx → src/types/database.types.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (200 total, 38 thin omitted)
+## Communities (205 total, 46 thin omitted)
 
 ### Community 0 - "[id]/actions.ts"
 Cohesion: 0.07
@@ -238,15 +242,15 @@ Nodes (3): main(), ShadcnInstaller, TestShadcnInstaller
 
 ### Community 3 - "index.ts"
 Cohesion: 0.06
-Nodes (40): class-variance-authority, radix-ui, Avatar(), AvatarProps, avatarVariants, getAvatarInitials(), Checkbox(), CheckboxProps (+32 more)
+Nodes (45): class-variance-authority, radix-ui, Avatar(), AvatarProps, avatarVariants, getAvatarInitials(), Badge(), BadgeProps (+37 more)
 
 ### Community 4 - "gray"
 Cohesion: 0.05
 Nodes (53): $type, $value, $type, $value, $type, $value, $type, $value (+45 more)
 
 ### Community 5 - "slide_search_core.py"
-Cohesion: 0.08
-Nodes (17): format_context(), format_result(), main(), BM25, calculate_pattern_break(), detect_domain(), get_background_config(), get_color_for_emotion() (+9 more)
+Cohesion: 0.14
+Nodes (8): calculate_pattern_break(), get_background_config(), get_color_for_emotion(), get_layout_for_goal(), _load_csv(), _load_decision_csv(), _search_csv(), should_use_full_bleed()
 
 ### Community 6 - "Tailwind CSS Utility Reference"
 Cohesion: 0.05
@@ -257,32 +261,32 @@ Cohesion: 0.08
 Nodes (39): idx_jobs_family_id, idx_jobs_is_active, idx_profiles_is_active, idx_profiles_role, public.job_families, public.jobs, public.profiles, public.settings (+31 more)
 
 ### Community 8 - "cn"
-Cohesion: 0.17
-Nodes (22): recharts, EmptyState(), ComputedFunnelStep, computeFunnelMetrics(), FunnelChart(), FunnelStep, FunnelTooltipContent(), FunnelTooltipPayloadItem (+14 more)
+Cohesion: 0.29
+Nodes (14): SelectContent(), SelectLabel(), SelectScrollDownButton(), SelectScrollUpButton(), SelectSeparator(), Table(), TableBody(), TableCaption() (+6 more)
 
 ### Community 9 - "candidates/actions.ts"
 Cohesion: 0.07
-Nodes (51): CandidateRelationJob, CandidateRelationOwner, CandidateRelationRequest, CandidateRelationSource, extractInput(), formatAuthorizedPhone(), mapCandidateRow(), RawCandidateJoinRow (+43 more)
+Nodes (51): vitest, CandidateRelationJob, CandidateRelationOwner, CandidateRelationRequest, CandidateRelationSource, extractInput(), formatAuthorizedPhone(), mapCandidateRow() (+43 more)
 
 ### Community 10 - "validate_data.py"
 Cohesion: 0.06
-Nodes (43): read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors, TestGeneratedCatalogContract, _catalog_date(), _check_app_interface_contract() (+35 more)
+Nodes (42): read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors, _catalog_date(), _check_app_interface_contract(), _check_catalog_contract() (+34 more)
 
 ### Community 11 - "requests/actions.ts"
-Cohesion: 0.10
-Nodes (32): AdminContext, changeHiringRequestStatusAction(), createHiringRequestAction(), mapValidationIssues(), MutateRequestActionResult, REQUEST_SELECT, RequestFieldKey, RequestsTranslator (+24 more)
+Cohesion: 0.06
+Nodes (39): AdminContext, MutateRequestActionResult, REQUEST_SELECT, RequestFieldKey, RequestsTranslator, messages, renderViewer(), sampleActors (+31 more)
 
-### Community 12 - "next"
-Cohesion: 0.08
-Nodes (37): nextConfig, withNextIntl, next, vitest, AdminPendingPage(), dynamic, JobJoin, ProfileJoin (+29 more)
+### Community 12 - "isSupabaseConfigured"
+Cohesion: 0.10
+Nodes (42): next, AdminAnalyticsPage(), AdminAnalyticsPageProps, dynamic, fetchServerBehaviorRatings(), SafeCandidateQueryRow, AdminAuditPage(), requireActiveAdmin() (+34 more)
 
 ### Community 13 - "Brand Guidelines v1.0"
 Cohesion: 0.05
 Nodes (37): 1. Color Palette, 2. Typography, 3. Logo Usage, 4. Voice & Tone, 5. Imagery Guidelines, 6. Design Components, Accessibility, AI Image Generation (+29 more)
 
 ### Community 14 - "[id]/page.tsx"
-Cohesion: 0.06
-Nodes (49): CallLogJoinRow, CandidateDetailRow, dynamic, EventJoinRow, JobFamilyJoin, JobJoin, ProfileJoin, RequestJoin (+41 more)
+Cohesion: 0.08
+Nodes (35): RawCandidateJoinRow, CallLogJoinRow, CandidateDetailPage(), CandidateDetailRow, dynamic, EventJoinRow, formatAuthorizedPhone(), JobFamilyJoin (+27 more)
 
 ### Community 15 - "Design"
 Cohesion: 0.06
@@ -293,8 +297,8 @@ Cohesion: 0.06
 Nodes (35): 1. Visual Communication First, 2. Minimal Text Integration, 3. Expert Craftsmanship, 4. Systematic Patterns, Analog Meditation, Approach, Canvas Boundaries, Canvas Design System (+27 more)
 
 ### Community 17 - "DesignSystemGenerator"
-Cohesion: 0.09
-Nodes (5): DesignSystemGenerator, TestReasoningMatch, read_rows(), TestLandingAndStackContract, TestReasoningContract
+Cohesion: 0.07
+Nodes (7): DesignSystemGenerator, _resolve_dial(), TestReasoningMatch, read_rows(), TestGeneratedCatalogContract, TestLandingAndStackContract, TestReasoningContract
 
 ### Community 18 - "Prerequisites"
 Cohesion: 0.06
@@ -302,7 +306,7 @@ Nodes (34): Accessibility, Available Domains, Available Stacks, Common Rules for
 
 ### Community 19 - "json"
 Cohesion: 0.07
-Nodes (15): test_sync_parses_bundled_starter_template(), build_cip_prompt(), check_logo_required(), generate_cip_set(), generate_with_nano_banana(), load_env(), load_logo_image(), main() (+7 more)
+Nodes (6): test_sync_parses_bundled_starter_template(), main(), _run(), test_flags_hardcoded_hex_sharing_line_with_token(), test_token_only_line_reports_no_violation(), TestDiagnosticsContracts
 
 ### Community 20 - "Form & Input Components"
 Cohesion: 0.06
@@ -322,11 +326,11 @@ Nodes (30): Accessibility, Base System, Best Practices, Clean & Modern, Common F
 
 ### Community 24 - "design_system.py"
 Cohesion: 0.05
-Nodes (21): ansi_ljust(), _detect_page_type(), format_ascii_box(), format_master_md(), format_page_override_md(), _generate_intelligent_overrides(), hex_to_ansi(), persist_design_system() (+13 more)
+Nodes (23): ansi_ljust(), _detect_page_type(), format_ascii_box(), format_markdown(), format_master_md(), format_page_override_md(), generate_design_system(), _generate_intelligent_overrides() (+15 more)
 
-### Community 25 - "messages_ui_ar"
-Cohesion: 0.12
-Nodes (13): messages, mockRefresh, renderQueue(), sampleQueue, messages, renderManager(), sampleProfiles, messages (+5 more)
+### Community 25 - "settings/actions.ts"
+Cohesion: 0.11
+Nodes (18): AdminContext, MutateJobFamilyResult, MutateJobResult, MutateSourceResult, SaveTargetsRulesResult, SaveWeightsResult, SettingsTranslator, BulkWeights (+10 more)
 
 ### Community 26 - "Logo Usage Rules"
 Cohesion: 0.07
@@ -345,20 +349,16 @@ Cohesion: 0.07
 Nodes (28): Accordion, Alert, ARIA Labels, Checkbox and Radio, Color Contrast, Command Palette Navigation, Component-Specific Patterns, Dialog/Modal Navigation (+20 more)
 
 ### Community 30 - "requests-manager.tsx"
-Cohesion: 0.12
-Nodes (29): computeHeadcountProgress(), normalizeAsciiDigits(), FormFieldKey, getFamilyName(), getJobTitle(), getPriorityBadgeVariant(), getStatusBadgeVariant(), RequestsManager() (+21 more)
+Cohesion: 0.11
+Nodes (24): changeHiringRequestStatusAction(), createHiringRequestAction(), mapValidationIssues(), updateHiringRequestAction(), FormFieldKey, getFamilyName(), getJobTitle(), getPriorityBadgeVariant() (+16 more)
 
 ### Community 31 - "PRD — Aqua Recruiter Performance Tracker"
 Cohesion: 0.07
 Nodes (27): 10. Non-goals (v1), 11. Phases, 12. Assumptions to confirm with the client, 13. Success criteria, 1. Purpose, 2. Users and roles, 3. Language and branding, 4.1 Decision track (who interviews and decides) (+19 more)
 
 ### Community 32 - "vitest"
-Cohesion: 0.14
-Nodes (23): fetchAuditLogsAction(), FetchAuditLogsResult, AdminAuditPage(), dynamic, AuditLogViewerProps, messages, renderViewer(), sampleActors (+15 more)
-
-### Community 33 - "test_core.py"
-Cohesion: 0.08
-Nodes (6): format_markdown(), generate_design_system(), TestBm25CoreBehavior, TestDiagnosticsContracts, TestPersistence, TestTokenizer
+Cohesion: 0.19
+Nodes (18): fetchAuditLogsAction(), FetchAuditLogsResult, dynamic, AuditLogViewerProps, AUDIT_ENTITY_FILTERS, AUDIT_PAGE_SIZE, AuditActorOption, AuditLogEntry (+10 more)
 
 ### Community 34 - "Asset Approval Checklist"
 Cohesion: 0.08
@@ -369,8 +369,8 @@ Cohesion: 0.08
 Nodes (25): Common Pitfalls, Core Prompt Structure, Detailed Brief, Eco/Sustainable, Effective Keywords by Style, Fashion Brand, Healthcare, Industry-Specific Prompts (+17 more)
 
 ### Community 36 - "settings/actions.ts"
-Cohesion: 0.08
-Nodes (43): AdminContext, MutateJobFamilyResult, MutateJobResult, MutateSourceResult, SaveTargetsRulesResult, SaveWeightsResult, SettingsTranslator, BULK_WEIGHT_KEYS (+35 more)
+Cohesion: 0.10
+Nodes (42): AdminSettingsPage(), dynamic, SettingsManagerProps, SettingsTabKey, BULK_WEIGHT_KEYS, BulkWeightKey, bulkWeightsSchema, createJobFamilySchema (+34 more)
 
 ### Community 37 - "Color Palette Management"
 Cohesion: 0.08
@@ -389,28 +389,28 @@ Cohesion: 0.08
 Nodes (24): Accessibility Patterns, Alternative: Tailwind-Only Setup, Best Practices, Common Patterns, Component Layer: shadcn/ui, Component Library Guide, Component + Styling Setup, Core Stack (+16 more)
 
 ### Community 41 - "profile-helpers.ts"
-Cohesion: 0.11
-Nodes (42): date-fns-tz, BehaviorRatingServerRow, buildLeaderboardData(), BuildLeaderboardInput, BuildLeaderboardResult, canLinkToRecruiterProfile(), countActiveMonths(), filterLeaderboardEntriesByMode() (+34 more)
+Cohesion: 0.10
+Nodes (41): date-fns-tz, BehaviorRatingServerRow, buildLeaderboardData(), BuildLeaderboardResult, canLinkToRecruiterProfile(), countActiveMonths(), filterLeaderboardEntriesByMode(), getAverageBehaviorScore() (+33 more)
 
 ### Community 42 - "RecruitersManager"
-Cohesion: 0.21
-Nodes (12): toggleUserActiveAction(), getInitials(), getRoleBadgeVariant(), RecruitersManager(), focusErrorSummary(), handleCreateOpenChange(), handleCreateSubmit(), handleResetOpenChange() (+4 more)
+Cohesion: 0.13
+Nodes (22): AdminContext, AdminTranslator, createUserAccountAction(), CreateUserActionResult, isDuplicateAuthError(), requireActiveAdmin(), resetUserPinAction(), ResetUserPinActionResult (+14 more)
 
 ### Community 43 - "theme.ts"
-Cohesion: 0.09
-Nodes (24): { mockRegisterCandidateAction, mockToastSuccess }, REQUESTS, SOURCES, Badge(), BadgeProps, badgeVariants, STAGE_ICONS, StageChip() (+16 more)
+Cohesion: 0.07
+Nodes (30): lucide-react, recharts, { mockRegisterCandidateAction, mockToastSuccess }, REQUESTS, SOURCES, Checkbox(), CheckboxProps, ComputedFunnelStep (+22 more)
 
 ### Community 44 - "Workflow"
 Cohesion: 0.08
 Nodes (23): Art Direction Styles (Reuse from Banner), Color & Contrast, Design Best Practices, HTML Design Rules, HTML Template Structure, Option A: Chrome Headless CLI (Recommended — zero dependencies), Option B: chrome-devtools skill, Option C: Playwright script (+15 more)
 
 ### Community 45 - "csv"
-Cohesion: 0.12
-Nodes (7): BM25, detect_domain(), get_cip_brief(), _load_csv(), search(), search_all(), _search_csv()
+Cohesion: 0.18
+Nodes (6): detect_domain(), get_cip_brief(), _load_csv(), search(), search_all(), _search_csv()
 
 ### Community 46 - "dependencies"
 Cohesion: 0.07
-Nodes (30): dependencies, class-variance-authority@0.7.1, clsx@2.1.1, date-fns-tz@3.2.0, @hookform/resolvers@7.0.10, libphonenumber-js@1.13.18, lucide-react@1.87.0, next@16.5.0 (+22 more)
+Nodes (29): dependencies, class-variance-authority@0.7.1, clsx@2.1.1, date-fns-tz@3.2.0, @hookform/resolvers@7.0.10, libphonenumber-js@1.13.18, lucide-react@1.87.0, next@16.5.0 (+21 more)
 
 ### Community 47 - "Design System"
 Cohesion: 0.09
@@ -421,12 +421,12 @@ Cohesion: 0.09
 Nodes (22): @apply Directive, Best Practices, Color Customization, Complete Tailwind Config, Configuration Examples, Content Configuration, Custom Color Palette, Custom Font Sizes (+14 more)
 
 ### Community 49 - "react"
-Cohesion: 0.10
-Nodes (37): lucide-react, next-intl, react, LoginForm(), CallResultForm(), handleSubmit(), resolveNextFollowupIso(), FOLLOWUP_PRESETS (+29 more)
+Cohesion: 0.19
+Nodes (17): react, InputProps, Label(), LabelProps, normalizeArabicDigits(), normalizeEgyptianPhoneInput(), PhoneInput(), handleBlur() (+9 more)
 
-### Community 51 - "logo/core.py"
-Cohesion: 0.21
-Nodes (5): detect_domain(), _load_csv(), search(), search_all(), _search_csv()
+### Community 51 - "csv"
+Cohesion: 0.07
+Nodes (10): detect_domain(), _load_csv(), search(), search_all(), _search_csv(), read_rows(), TestStyleTaxonomy, read_rows() (+2 more)
 
 ### Community 52 - "generate-slide.py"
 Cohesion: 0.13
@@ -436,13 +436,13 @@ Nodes (11): _e(), generate_chart_slide(), generate_cta_slide(), generate_deck(),
 Cohesion: 0.09
 Nodes (22): $type, $value, $type, $value, $type, $value, $type, $value (+14 more)
 
-### Community 55 - "candidates-browser.tsx"
-Cohesion: 0.14
-Nodes (13): CandidatesBrowser(), DEFAULT_FILTERS, BannerAlertState, QuickAddCandidateForm(), resolveInitialRequestId(), ButtonProps, SelectContent(), SelectItem() (+5 more)
+### Community 55 - "audit-log-viewer.tsx"
+Cohesion: 0.11
+Nodes (31): AuditLogViewer(), getEntityBadgeVariant(), getRoleBadgeVariant(), LoginForm(), CallResultDrawer(), CallResultForm(), handleSubmit(), resolveNextFollowupIso() (+23 more)
 
-### Community 56 - "test_style_taxonomy.py"
-Cohesion: 0.10
-Nodes (6): _query_wants_dark(), _resolve_color_mode(), _style_is_dark_primary(), TestModeResolution, read_rows(), TestStyleTaxonomy
+### Community 56 - "recruiter-profile-view.tsx"
+Cohesion: 0.14
+Nodes (11): formatCairoMonthLabel(), ProfileHeaderSummary, RecruiterQuickLink, BADGE_ICON_MAP, BADGE_TONE_CLASSES, formatBadgeMetric(), ProfileIdentityBlock(), RecruiterProfileView() (+3 more)
 
 ### Community 57 - "steps"
 Cohesion: 0.10
@@ -460,9 +460,9 @@ Nodes (19): Base Color Presets, Best Practices, Color Customization, Color Forma
 Cohesion: 0.09
 Nodes (30): devDependencies, jsdom@31.0.1, @playwright/test@1.65.2, prettier@3.10.2, prettier-plugin-tailwindcss@0.8.1, tailwindcss@4.3.5, @tailwindcss/postcss@4.3.5, @testing-library/react@16.3.3 (+22 more)
 
-### Community 61 - "audit-log-viewer.tsx"
-Cohesion: 0.17
-Nodes (16): AdminAuditLoading(), AdminRecruitersLoading(), AdminRequestsLoading(), CandidateDetailLoading(), CandidatesLoading(), dynamic, LoginPage(), AuditLogViewer() (+8 more)
+### Community 61 - "candidates-browser.tsx"
+Cohesion: 0.22
+Nodes (11): AdminAuditLoading(), AdminRecruitersLoading(), AdminRequestsLoading(), CandidateDetailLoading(), CandidatesLoading(), CandidatesBrowser(), DEFAULT_FILTERS, Card() (+3 more)
 
 ### Community 62 - "compilerOptions"
 Cohesion: 0.10
@@ -480,9 +480,9 @@ Nodes (18): Accessibility Considerations, Analogous, Black, Blue, Color Combinat
 Cohesion: 0.11
 Nodes (18): 1. Wordmark (Logotype), 2. Lettermark (Monogram), 3. Pictorial Mark (Brand Mark), 4. Abstract Mark, 5. Mascot, 6. Emblem, 7. Combination Mark, Aesthetic Styles (+10 more)
 
-### Community 66 - "csv"
-Cohesion: 0.07
-Nodes (11): generate_css_for_background(), get_background_image(), get_curated_images(), get_overlay_css(), get_pexels_search_url(), load_backgrounds_config(), load_brand_colors(), main() (+3 more)
+### Community 66 - "fetch-background.py"
+Cohesion: 0.16
+Nodes (9): generate_css_for_background(), get_background_image(), get_curated_images(), get_overlay_css(), get_pexels_search_url(), load_backgrounds_config(), load_brand_colors(), main() (+1 more)
 
 ### Community 67 - "color"
 Cohesion: 0.11
@@ -506,17 +506,17 @@ Nodes (17): Accent, Applying Semantic Tokens, Background & Foreground, Border & 
 
 ### Community 73 - "behavior-schemas.ts"
 Cohesion: 0.09
-Nodes (33): upsertBehaviorRatingAction(), BehaviorRatingsManager(), focusErrorSummary(), handleSubmit(), BehaviorRatingsManagerProps, getScoreProgressTone(), messages, mockPush (+25 more)
+Nodes (32): BehaviorRatingsManager(), focusErrorSummary(), handleSubmit(), BehaviorRatingsManagerProps, getScoreProgressTone(), messages, mockPush, mockRefresh (+24 more)
 
 ### Community 75 - "candidate-detail.tsx"
 Cohesion: 0.16
-Nodes (22): CandidateDetail(), CandidateDetailProps, {
+Nodes (21): CandidateDetail(), CandidateDetailProps, {
   mockLogCallAction,
   mockRecruiterTransitionAction,
   mockUpdateCandidateNameAction,
   mockRouterRefresh,
   mockToastSuccess,
-}, renderDetail(), SAMPLE_CANDIDATE, buildCandidateTimeline(), CandidateDetailData, QuickAddCandidateButton() (+14 more)
+}, renderDetail(), SAMPLE_CANDIDATE, buildCandidateTimeline(), CandidateDetailData, QuickAddCandidateButton() (+13 more)
 
 ### Community 76 - "Design Principles"
 Cohesion: 0.12
@@ -559,12 +559,12 @@ Cohesion: 0.13
 Nodes (14): AIDA (Attention-Interest-Desire-Action), Before-After-Bridge, Contrast Patterns, Copywriting Formulas, Core Formulas, Cost of Inaction, FAB (Features-Advantages-Benefits), Formula-to-Slide Mapping (+6 more)
 
 ### Community 88 - "test_design_system_mode.py"
-Cohesion: 0.09
-Nodes (10): _contrast_ratio(), _derive_dark_palette(), _filter_anti_patterns_for_mode(), _palette_is_dark(), _relative_luminance(), _select_palette_for_mode(), TestAntiPatternGating, TestEndToEndCoherence (+2 more)
+Cohesion: 0.07
+Nodes (14): _contrast_ratio(), _derive_dark_palette(), _filter_anti_patterns_for_mode(), _palette_is_dark(), _query_wants_dark(), _relative_luminance(), _resolve_color_mode(), _select_palette_for_mode() (+6 more)
 
 ### Community 90 - "scoring/index.ts"
-Cohesion: 0.17
-Nodes (35): finalizeTrackScore(), scoreTrackFunnel(), WeightedEntry, clampScore(), computeAcceptanceMetric(), computeBehaviorMetric(), computeContractsMetric(), computePercentMetric() (+27 more)
+Cohesion: 0.11
+Nodes (52): finalizeTrackScore(), scoreTrackFunnel(), WeightedEntry, clampScore(), computeAcceptanceMetric(), computeBehaviorMetric(), computeContractsMetric(), computePercentMetric() (+44 more)
 
 ### Community 92 - "request.ts"
 Cohesion: 0.23
@@ -623,20 +623,16 @@ Cohesion: 0.15
 Nodes (12): component, $type, $value, dark, semantic, $schema, $type, $value (+4 more)
 
 ### Community 108 - "SettingsManager"
+Cohesion: 0.16
+Nodes (14): toggleSourceActiveAction(), bulkWeightsToText(), getFamilyDisplayName(), getSourceDisplayName(), sanitizeNumericText(), SettingsManager(), handleFamilySubmit(), handleResetDefaultWeights() (+6 more)
+
+### Community 110 - "leaderboard-view.tsx"
 Cohesion: 0.13
-Nodes (30): buildFieldErrors(), createJobFamilyAction(), isUniqueViolation(), mapSettingsValidationMessage(), requireActiveAdmin(), revalidateSettingsDependents(), saveTargetsRulesAction(), saveWeightsAction() (+22 more)
+Nodes (13): LEADERBOARD_PERIODS, LeaderboardEntry, LeaderboardTeamSummary, BADGE_ICON_MAP, BADGE_TONE_CLASSES, formatBadgeMetric(), LeaderboardRankItem(), LeaderboardView() (+5 more)
 
-### Community 110 - "recruiter-profile-view.tsx"
-Cohesion: 0.09
-Nodes (20): LEADERBOARD_PERIODS, LeaderboardEntry, LeaderboardTeamSummary, BADGE_ICON_MAP, BADGE_TONE_CLASSES, formatBadgeMetric(), LeaderboardRankItem(), LeaderboardView() (+12 more)
-
-### Community 111 - "engine.test.ts"
-Cohesion: 0.24
-Nodes (15): DEFAULT_BULK_WEIGHTS, DEFAULT_CLAIM_WINDOW_DAYS, DEFAULT_LEADERBOARD_MODE, DEFAULT_RETENTION_DAYS, DEFAULT_SCORE_TARGETS, DEFAULT_SINGLE_WEIGHTS, isPlainObject(), parseBulkWeights() (+7 more)
-
-### Community 112 - "unittest"
-Cohesion: 0.09
-Nodes (5): TestFixtureValidation, TestMetricMath, read_rows(), TestTextLayoutDataContracts, TestTextLayoutRetrieval
+### Community 111 - "search-slides.py"
+Cohesion: 0.18
+Nodes (8): format_context(), format_result(), main(), detect_domain(), get_typography_for_slide(), search(), search_all(), search_with_context()
 
 ### Community 113 - "AGENTS.md — Operating Rules for Aqua Recruiter Performance Tracker"
 Cohesion: 0.15
@@ -668,7 +664,7 @@ Nodes (12): scripts, build, db:types, dev, format, format:check, lint, start (+4
 
 ### Community 120 - "isSupabaseConfigured"
 Cohesion: 0.12
-Nodes (37): requireActiveAdmin(), AdminBehaviorRatingsPage(), AdminSettingsPage(), dynamic, fetchCandidateFilterOptions(), fetchQuickAddOptions(), searchCandidatesAction(), CandidateDetailPage() (+29 more)
+Nodes (32): fetchCandidateFilterOptions(), fetchQuickAddOptions(), searchCandidatesAction(), CandidatesPage(), dynamic, HomePage(), dynamic, JobFamilyJoin (+24 more)
 
 ### Community 121 - "STACK — Aqua Recruiter Tracker"
 Cohesion: 0.17
@@ -718,9 +714,9 @@ Nodes (10): fast, normal, slow, $type, $value, $type, $value, duration (+2 more)
 Cohesion: 0.20
 Nodes (9): Common Structures, Duarte Sparkline Pattern, Matching Strategy to Context, Product Demo (6 slides), Sales Pitch (9 slides), Search Commands, Slide Strategies, Strategy Selection (+1 more)
 
-### Community 136 - "recruiter-profile-view.test.tsx"
-Cohesion: 0.12
-Nodes (9): FIXED_NOW, BehaviorRatingDetailInput, JobFamilyRowInput, ProfileSummaryInput, RecruiterFunnelRowInput, FAMILIES, FIXED_NOW, TARGET_PROFILE (+1 more)
+### Community 136 - "analytics-helpers.ts"
+Cohesion: 0.06
+Nodes (43): buildSampleData(), FAMILIES, makeFunnelRow(), mockRefresh, mockReplace, PROFILES, ADMIN_ANALYTICS_PRESETS, ADMIN_ANALYTICS_TABS (+35 more)
 
 ### Community 137 - "PROGRESS.md — Living state (edited by the orchestrator only)"
 Cohesion: 0.22
@@ -734,9 +730,9 @@ Nodes (8): padding-x, input, $type, $value, focus-ring, padding-x, $type, $value
 Cohesion: 0.25
 Nodes (7): eslintConfig, eslint@9.39.5, eslint-config-next@16.5.0, eslint-config-prettier@10.1.9, eslint, eslint-config-next, eslint-config-prettier
 
-### Community 140 - "open-requests-view.tsx"
-Cohesion: 0.12
-Nodes (22): QuickAddRequestOption, QuickAddSourceOption, computeRequestProgress(), filterHiringRequests(), OpenRequestItem, RequestCandidateItem, DEFAULT_FILTERS, getPriorityBadgeVariant() (+14 more)
+### Community 140 - "home-requests-helpers.ts"
+Cohesion: 0.08
+Nodes (37): dynamic, JobJoin, RawCallFollowupQueryRow, RequestJoin, QuickAddRequestOption, QuickAddSourceOption, ACTIVE_PIPELINE_CANDIDATE_STAGES, computeCairoDayBounds() (+29 more)
 
 ### Community 141 - "Slides Reference"
 Cohesion: 0.29
@@ -831,70 +827,66 @@ Cohesion: 0.67
 Nodes (3): secondary-foreground, $type, $value
 
 ### Community 167 - "pending-schemas.ts"
-Cohesion: 0.14
-Nodes (23): ADMIN_PENDING_TARGET_STAGES, basePendingConfirmationObject, BULK_CONFIRM_MAX_COUNT, BulkConfirmPendingParsed, bulkConfirmPendingSchema, cairoDateToOccurredAtIso(), computeCairoDaysElapsed(), ConfirmPendingParsed (+15 more)
+Cohesion: 0.09
+Nodes (32): ACTION_ICONS, DrawerTargetState, PendingQueueViewProps, TAB_ICONS, ADMIN_PENDING_TARGET_STAGES, basePendingConfirmationObject, BULK_CONFIRM_MAX_COUNT, BulkConfirmPendingParsed (+24 more)
 
-### Community 168 - "settings-manager.tsx"
-Cohesion: 0.17
-Nodes (11): sanitizeNumericText(), SettingsManagerProps, SettingsTabKey, JOB_LEVELS, JobCatalogItem, JobFamilyItem, normalizeAsciiDigits(), parseIntegerInput() (+3 more)
+### Community 168 - "admin-analytics-view.tsx"
+Cohesion: 0.11
+Nodes (12): AdminAnalyticsView(), handleClearFilters(), handleDateRangeChange(), navigateWithFilters(), AdminAnalyticsViewProps, toDateRangeValue(), AdminAnalyticsTab, AdminFamilyBreakdownRow (+4 more)
 
 ### Community 169 - "app-shell.tsx"
-Cohesion: 0.23
-Nodes (13): AppShell(), AppShellProps, getInitials(), getRoleBadgeVariant(), NAV_ICONS, ShellUser, getMobilePrimaryTabs(), getNavItemsForRole() (+5 more)
+Cohesion: 0.24
+Nodes (10): AppShell(), getInitials(), getRoleBadgeVariant(), renderShell(), getMobilePrimaryTabs(), getNavItemsForRole(), isNavItemActive(), NavIconKey (+2 more)
 
-### Community 170 - "login/actions.ts"
-Cohesion: 0.25
-Nodes (12): zod@4.6.7, zod, signInAction(), SignInState, getLockoutWindowStartIso(), isLockoutExceeded(), LOCKOUT_MAX_FAILURES, LOCKOUT_WINDOW_MINUTES (+4 more)
+### Community 170 - "profile/[id]/page.tsx"
+Cohesion: 0.13
+Nodes (22): zod@4.6.7, zod, dynamic, fetchServerBehaviorRatings(), LeaderboardPage(), LeaderboardPageProps, dynamic, fetchServerBehaviorRatings() (+14 more)
 
-### Community 185 - "pending-queue-view.tsx"
+### Community 185 - "recruiters-manager.tsx"
 Cohesion: 0.12
-Nodes (13): ACTION_ICONS, DrawerTargetState, PendingQueueViewProps, TAB_ICONS, GroupedPendingQueue, PENDING_QUEUE_TABS, PendingActionDefinition, PendingActionKey (+5 more)
+Nodes (12): RatingFieldKey, BEHAVIOR_NOTE_MAX_LENGTH, CreateFieldKey, RoleFilter, StatusFilter, computeRequestProgress(), DEFAULT_FILTERS, getPriorityBadgeVariant() (+4 more)
 
 ### Community 186 - "pending/actions.ts"
-Cohesion: 0.10
-Nodes (21): AdminContext, bulkConfirmPendingAction(), BulkConfirmPendingActionResult, confirmPendingAction(), ConfirmPendingActionResult, isRpcSuccess(), mapValidationIssues(), PendingFieldKey (+13 more)
+Cohesion: 0.09
+Nodes (25): AdminContext, bulkConfirmPendingAction(), BulkConfirmPendingActionResult, confirmPendingAction(), ConfirmPendingActionResult, isRpcSuccess(), mapValidationIssues(), PendingFieldKey (+17 more)
 
 ### Community 187 - "badges.ts"
 Cohesion: 0.25
 Nodes (10): awardMaxMetric(), computeBestRetentionAwards(), computeMonthlyBadges(), MONTHLY_BADGE_IDS, MonthlyBadgeInputEntry, normalizeMinSample(), sortByRecruiterId(), toSafeCount() (+2 more)
 
-### Community 189 - "render-html.py"
-Cohesion: 0.23
-Nodes (4): generate_html(), get_deliverable_info(), get_image_base64(), main()
-
-### Community 190 - "database.types.ts"
+### Community 189 - "argparse"
 Cohesion: 0.08
-Nodes (32): @supabase/ssr, AdminContext, AdminTranslator, createUserAccountAction(), CreateUserActionResult, isDuplicateAuthError(), requireActiveAdmin(), resetUserPinAction() (+24 more)
+Nodes (14): build_cip_prompt(), check_logo_required(), generate_cip_set(), generate_with_nano_banana(), load_env(), load_logo_image(), main(), generate_html() (+6 more)
+
+### Community 190 - "middleware.ts"
+Cohesion: 0.11
+Nodes (18): @supabase/ssr@0.12.7, @supabase/ssr, isPublicRoute(), isValidSupabaseConfig(), PUBLIC_ROUTES, redirectWithCookies(), CookieSetter, { createServerClientMock, getUserMock, signOutMock, maybeSingleMock, eqMock, selectMock } (+10 more)
 
 ### Community 192 - "settings-manager.test.tsx"
+Cohesion: 0.13
+Nodes (22): buildFieldErrors(), createJobFamilyAction(), isUniqueViolation(), mapSettingsValidationMessage(), requireActiveAdmin(), revalidateSettingsDependents(), saveTargetsRulesAction(), saveWeightsAction() (+14 more)
+
+### Community 194 - "next-intl"
 Cohesion: 0.17
-Nodes (7): messages, mockRefresh, renderSettings(), sampleFamilies, sampleJobs, sampleSources, DEFAULT_SYSTEM_SETTINGS
-
-### Community 194 - "app/layout.tsx"
-Cohesion: 0.40
-Nodes (4): ibmPlexSansArabic, metadata, RootLayout(), AppToaster()
-
-### Community 195 - "sumWeights"
-Cohesion: 0.67
-Nodes (3): bulkWeightsSchema, singleWeightsSchema, sumWeights()
+Nodes (14): next-intl, dynamic, LoginPage(), ibmPlexSansArabic, metadata, RootLayout(), LocaleSwitcher(), handleToggle() (+6 more)
 
 ## Knowledge Gaps
-- **38 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **46 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next` connect `next` to `[id]/actions.ts`, `candidates/actions.ts`, `requests/actions.ts`, `open-requests-view.tsx`, `[id]/page.tsx`, `requests-manager.tsx`, `vitest`, `settings/actions.ts`, `settings-manager.tsx`, `app-shell.tsx`, `login/actions.ts`, `dependencies`, `react`, `candidates-browser.tsx`, `pending-queue-view.tsx`, `pending/actions.ts`, `devDependencies`, `audit-log-viewer.tsx`, `database.types.ts`, `app/layout.tsx`, `candidate-detail.tsx`, `request.ts`, `recruiter-profile-view.tsx`, `isSupabaseConfigured`?**
-  _High betweenness centrality (0.015) - this node is a cross-community bridge._
+- **Why does `next-intl` connect `next-intl` to `[id]/actions.ts`, `index.ts`, `analytics-helpers.ts`, `candidates/actions.ts`, `cn`, `requests/actions.ts`, `isSupabaseConfigured`, `home-requests-helpers.ts`, `settings/actions.ts`, `requests-manager.tsx`, `vitest`, `settings/actions.ts`, `pending-schemas.ts`, `admin-analytics-view.tsx`, `profile-helpers.ts`, `RecruitersManager`, `profile/[id]/page.tsx`, `theme.ts`, `dependencies`, `react`, `audit-log-viewer.tsx`, `recruiter-profile-view.tsx`, `recruiters-manager.tsx`, `pending/actions.ts`, `devDependencies`, `candidates-browser.tsx`, `settings-manager.test.tsx`, `behavior-schemas.ts`, `candidate-detail.tsx`, `next.config.ts`, `request.ts`, `leaderboard-view.tsx`?**
+  _High betweenness centrality (0.012) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `TailwindConfigGenerator` (e.g. with `TestGeneratedConfigIsValidJs` and `TestTailwindConfigGenerator`) actually correct?**
   _`TailwindConfigGenerator` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Should `[id]/actions.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.07211538461538461 - nodes in this community are weakly interconnected._
-- **Why does `next-intl` connect `react` to `[id]/actions.ts`, `index.ts`, `recruiter-profile-view.test.tsx`, `candidates/actions.ts`, `cn`, `requests/actions.ts`, `next`, `open-requests-view.tsx`, `[id]/page.tsx`, `messages_ui_ar`, `requests-manager.tsx`, `vitest`, `settings/actions.ts`, `settings-manager.tsx`, `app-shell.tsx`, `login/actions.ts`, `theme.ts`, `dependencies`, `candidates-browser.tsx`, `pending-queue-view.tsx`, `pending/actions.ts`, `devDependencies`, `audit-log-viewer.tsx`, `database.types.ts`, `settings-manager.test.tsx`, `app/layout.tsx`, `behavior-schemas.ts`, `candidate-detail.tsx`, `request.ts`, `recruiter-profile-view.tsx`?**
-  _High betweenness centrality (0.014) - this node is a cross-community bridge._
+- **Why does `cn()` connect `cn` to `index.ts`, `candidates/actions.ts`, `requests-manager.tsx`, `settings/actions.ts`, `pending-schemas.ts`, `admin-analytics-view.tsx`, `app-shell.tsx`, `RecruitersManager`, `theme.ts`, `react`, `audit-log-viewer.tsx`, `recruiter-profile-view.tsx`, `recruiters-manager.tsx`, `pending/actions.ts`, `candidates-browser.tsx`, `next-intl`, `candidate-detail.tsx`, `SettingsManager`, `leaderboard-view.tsx`?**
+  _High betweenness centrality (0.012) - this node is a cross-community bridge._
 - **Should `scripts/core.py` be split into smaller, more focused modules?**
   _Cohesion score 0.05563093622795115 - nodes in this community are weakly interconnected._
-- **Why does `cn()` connect `cn` to `index.ts`, `settings-manager.tsx`, `app-shell.tsx`, `RecruitersManager`, `candidate-detail.tsx`, `SettingsManager`, `open-requests-view.tsx`, `recruiter-profile-view.tsx`, `theme.ts`, `react`, `candidates-browser.tsx`, `pending-queue-view.tsx`, `pending/actions.ts`, `audit-log-viewer.tsx`, `requests-manager.tsx`?**
-  _High betweenness centrality (0.013) - this node is a cross-community bridge._
+- **Why does `next` connect `isSupabaseConfigured` to `[id]/actions.ts`, `candidates/actions.ts`, `requests/actions.ts`, `home-requests-helpers.ts`, `[id]/page.tsx`, `settings/actions.ts`, `requests-manager.tsx`, `vitest`, `settings/actions.ts`, `pending-schemas.ts`, `admin-analytics-view.tsx`, `RecruitersManager`, `profile/[id]/page.tsx`, `dependencies`, `audit-log-viewer.tsx`, `recruiter-profile-view.tsx`, `recruiters-manager.tsx`, `pending/actions.ts`, `devDependencies`, `candidates-browser.tsx`, `middleware.ts`, `next-intl`, `candidate-detail.tsx`, `next.config.ts`, `request.ts`, `leaderboard-view.tsx`, `isSupabaseConfigured`?**
+  _High betweenness centrality (0.009) - this node is a cross-community bridge._
 - **Should `ShadcnInstaller` be split into smaller, more focused modules?**
   _Cohesion score 0.053555750658472345 - nodes in this community are weakly interconnected._

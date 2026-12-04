@@ -3,9 +3,11 @@
 import * as React from "react";
 import {
   AlertCircle,
+  ArrowUpRight,
   Briefcase,
   CheckCircle2,
   Layers,
+  Palette,
   Pencil,
   Plus,
   RefreshCw,
@@ -16,10 +18,12 @@ import {
   Target,
   X,
 } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import {
   createJobFamilyAction,
+  saveOperationalTargetsAction,
   saveTargetsRulesAction,
   saveWeightsAction,
   toggleJobActiveAction,
@@ -68,6 +72,7 @@ import {
   LEADERBOARD_MODES,
   normalizeAsciiDigits,
   parseIntegerInput,
+  saveOperationalTargetsSchema,
   saveTargetsRulesSchema,
   saveWeightsSchema,
   SINGLE_WEIGHT_KEYS,
@@ -90,6 +95,7 @@ import {
 } from "./settings-schemas";
 
 export interface SettingsManagerProps {
+  isDeveloper?: boolean;
   initialSettings: SystemSettingsData;
   initialFamilies: JobFamilyItem[];
   initialJobs: JobCatalogItem[];
@@ -159,6 +165,7 @@ function getSourceDisplayName(
  * 4) Candidate sources editor
  */
 export function SettingsManager({
+  isDeveloper = false,
   initialSettings,
   initialFamilies,
   initialJobs,
@@ -170,7 +177,9 @@ export function SettingsManager({
   const locale = useLocale();
   const router = useRouter();
 
-  const [activeTab, setActiveTab] = React.useState<SettingsTabKey>("weights");
+  const [activeTab, setActiveTab] = React.useState<SettingsTabKey>("targets");
+  const resolvedActiveTab: SettingsTabKey =
+    !isDeveloper && activeTab === "weights" ? "targets" : activeTab;
 
   // Sync props
   const [prevProps, setPrevProps] = React.useState({
@@ -216,6 +225,12 @@ export function SettingsManager({
   const [targetsError, setTargetsError] = React.useState<string | null>(null);
   const [targetsFieldErrors, setTargetsFieldErrors] = React.useState<Record<string, string>>({});
   const [savingTargets, setSavingTargets] = React.useState(false);
+
+  const [advancedRulesError, setAdvancedRulesError] = React.useState<string | null>(null);
+  const [advancedRulesFieldErrors, setAdvancedRulesFieldErrors] = React.useState<
+    Record<string, string>
+  >({});
+  const [savingAdvancedRules, setSavingAdvancedRules] = React.useState(false);
 
   // Tab 3: Catalog state
   const [families, setFamilies] = React.useState<JobFamilyItem[]>(() =>
@@ -460,10 +475,54 @@ export function SettingsManager({
     setWeightsError(null);
   }
 
-  // Handlers: Tab 2 (Targets & Rules)
-  async function handleTargetsSubmit(event: React.FormEvent<HTMLFormElement>) {
+  // Handlers: Operational Targets (Admin + Developer)
+  async function handleOperationalTargetsSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (savingTargets) {
+      return;
+    }
+
+    const payload = {
+      monthly_leads: parseIntegerInput(monthlyLeadsText),
+      monthly_calls: parseIntegerInput(monthlyCallsText),
+      claim_window_days: parseIntegerInput(claimWindowText),
+    };
+
+    const parsed = saveOperationalTargetsSchema.safeParse(payload);
+    if (!parsed.success) {
+      setTargetsFieldErrors(mapIssuesToRecord(parsed.error.issues));
+      setTargetsError(t("validation.summaryTitle"));
+      return;
+    }
+
+    setTargetsFieldErrors({});
+    setTargetsError(null);
+    setSavingTargets(true);
+
+    try {
+      const result = await saveOperationalTargetsAction(parsed.data);
+      if (!result.ok) {
+        setTargetsFieldErrors(result.fieldErrors ?? {});
+        setTargetsError(result.error);
+        return;
+      }
+
+      setMonthlyLeadsText(String(result.monthly_leads));
+      setMonthlyCallsText(String(result.monthly_calls));
+      setClaimWindowText(String(result.claim_window_days));
+      toast.success(t("toasts.targetsSaved"));
+      router.refresh();
+    } catch {
+      setTargetsError(t("errors.saveTargetsFailed"));
+    } finally {
+      setSavingTargets(false);
+    }
+  }
+
+  // Handlers: Advanced Scoring Thresholds & Rules (Developer only)
+  async function handleTargetsSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (savingAdvancedRules) {
       return;
     }
 
@@ -481,20 +540,20 @@ export function SettingsManager({
 
     const parsed = saveTargetsRulesSchema.safeParse(payload);
     if (!parsed.success) {
-      setTargetsFieldErrors(mapIssuesToRecord(parsed.error.issues));
-      setTargetsError(t("validation.summaryTitle"));
+      setAdvancedRulesFieldErrors(mapIssuesToRecord(parsed.error.issues));
+      setAdvancedRulesError(t("validation.summaryTitle"));
       return;
     }
 
-    setTargetsFieldErrors({});
-    setTargetsError(null);
-    setSavingTargets(true);
+    setAdvancedRulesFieldErrors({});
+    setAdvancedRulesError(null);
+    setSavingAdvancedRules(true);
 
     try {
       const result = await saveTargetsRulesAction(parsed.data);
       if (!result.ok) {
-        setTargetsFieldErrors(result.fieldErrors ?? {});
-        setTargetsError(result.error);
+        setAdvancedRulesFieldErrors(result.fieldErrors ?? {});
+        setAdvancedRulesError(result.error);
         return;
       }
 
@@ -508,9 +567,9 @@ export function SettingsManager({
       toast.success(t("toasts.targetsSaved"));
       router.refresh();
     } catch {
-      setTargetsError(t("errors.saveTargetsFailed"));
+      setAdvancedRulesError(t("errors.saveTargetsFailed"));
     } finally {
-      setSavingTargets(false);
+      setSavingAdvancedRules(false);
     }
   }
 
@@ -825,14 +884,38 @@ export function SettingsManager({
   const singleSumValid = singleSum === 100;
   const weightsErrorList = Object.entries(weightsFieldErrors);
   const targetsErrorList = Object.entries(targetsFieldErrors);
+  const advancedRulesErrorList = Object.entries(advancedRulesFieldErrors);
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
       {/* Header */}
       <div className="flex flex-col gap-1">
         <h1 className="text-text text-xl font-bold tracking-tight sm:text-2xl">{t("title")}</h1>
-        <p className="text-text-muted text-sm leading-relaxed">{t("subtitle")}</p>
+        <p className="text-text-muted text-sm leading-relaxed">
+          {isDeveloper ? t("subtitleDeveloper") : t("subtitle")}
+        </p>
       </div>
+
+      {/* Preferences Link Card */}
+      <Card>
+        <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+          <div className="flex min-w-0 items-center gap-3">
+            <Palette className="text-brand-600 h-5 w-5 shrink-0" aria-hidden="true" />
+            <div className="flex min-w-0 flex-col gap-0.5">
+              <p className="text-text text-sm font-semibold">{t("preferencesCard.title")}</p>
+              <p className="text-text-muted text-xs leading-relaxed">
+                {t("preferencesCard.description")}
+              </p>
+            </div>
+          </div>
+          <Button asChild variant="secondary" size="sm" className="min-h-11 w-full shrink-0 sm:w-auto">
+            <Link href="/preferences">
+              <span>{t("preferencesCard.action")}</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </Button>
+        </CardContent>
+      </Card>
 
       {/* Load error alert */}
       {loadError && (
@@ -860,17 +943,13 @@ export function SettingsManager({
         </div>
       )}
 
-      {/* 4 Settings Tabs */}
+      {/* Settings Tabs (3 operational tabs for admin; 4th advanced tab for developer) */}
       <Tabs
-        value={activeTab}
+        value={resolvedActiveTab}
         onValueChange={(value) => setActiveTab(value as SettingsTabKey)}
         dir={locale === "en" ? "ltr" : "rtl"}
       >
         <TabsList aria-label={t("tabs.tablistLabel")} className="w-full justify-start sm:w-auto">
-          <TabsTrigger value="weights">
-            <Sliders className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>{t("tabs.weights")}</span>
-          </TabsTrigger>
           <TabsTrigger value="targets">
             <Target className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{t("tabs.targets")}</span>
@@ -883,156 +962,21 @@ export function SettingsManager({
             <Share2 className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{t("tabs.sources")}</span>
           </TabsTrigger>
+          {isDeveloper && (
+            <TabsTrigger value="weights">
+              <Sliders className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{t("tabs.weights")}</span>
+            </TabsTrigger>
+          )}
         </TabsList>
 
-        {/* Tab 1: Scoring Weights */}
-        <TabsContent value="weights" className="mt-2">
-          <form onSubmit={handleWeightsSubmit} noValidate className="flex min-w-0 flex-col gap-6">
-            {weightsError && (
-              <div
-                role="alert"
-                className="border-danger/30 bg-danger-bg text-danger flex flex-col gap-1.5 rounded-lg border p-4 text-sm"
-              >
-                <div className="flex items-center gap-2 font-semibold">
-                  <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{weightsError}</span>
-                </div>
-                {weightsErrorList.length > 0 && (
-                  <ul className="list-disc space-y-1 ps-5 text-xs">
-                    {weightsErrorList.map(([key, message]) => (
-                      <li key={key}>{message}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            )}
-
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-              {/* Bulk Weights Card */}
-              <Card>
-                <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="flex flex-col gap-1">
-                    <CardTitle>{t("weights.bulkTitle")}</CardTitle>
-                    <CardDescription>{t("weights.bulkDescription")}</CardDescription>
-                  </div>
-                  <Badge
-                    variant={bulkSumValid ? "success" : "danger"}
-                    className="shrink-0 tabular-nums"
-                    data-testid="bulk-weights-total"
-                  >
-                    {bulkSumValid ? (
-                      <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    ) : (
-                      <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                    )}
-                    <span>{t("weights.totalLabel", { total: bulkSum })}</span>
-                  </Badge>
-                </CardHeader>
-                <CardContent className="flex flex-col gap-4">
-                  {!bulkSumValid && (
-                    <p className="text-danger text-xs font-medium">{t("weights.sumInvalid")}</p>
-                  )}
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    {BULK_WEIGHT_KEYS.map((key) => {
-                      const fieldPath = `bulk.${key}`;
-                      return (
-                        <Input
-                          key={key}
-                          id={`weight-bulk-${key}`}
-                          type="text"
-                          inputMode="numeric"
-                          dir="ltr"
-                          className="text-start tabular-nums"
-                          label={t(`weights.bulkFields.${key}`)}
-                          helperText={t("weights.helper")}
-                          value={bulkText[key]}
-                          onChange={(event) => {
-                            const cleaned = sanitizeNumericText(event.target.value);
-                            setBulkText((prev) => ({ ...prev, [key]: cleaned }));
-                          }}
-                          disabled={savingWeights}
-                          required
-                          error={weightsFieldErrors[fieldPath]}
-                        />
-                      );
-                    })}
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Single Weights Card */}
-              <Card>
-                <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="flex flex-col gap-1">
-                    <CardTitle>{t("weights.singleTitle")}</CardTitle>
-                    <CardDescription>{t("weights.singleDescription")}</CardDescription>
-                  </div>
-                  <Badge
-                    variant={singleSumValid ? "success" : "danger"}
-                    className="shrink-0 tabular-nums"
-                    data-testid="single-weights-total"
-                  >
-                    {singleSumValid ? (
-                      <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    ) : (
-                      <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                    )}
-                    <span>{t("weights.totalLabel", { total: singleSum })}</span>
-                  </Badge>
-                </CardHeader>
-                <CardContent className="flex flex-col gap-4">
-                  {!singleSumValid && (
-                    <p className="text-danger text-xs font-medium">{t("weights.sumInvalid")}</p>
-                  )}
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    {SINGLE_WEIGHT_KEYS.map((key) => {
-                      const fieldPath = `single.${key}`;
-                      return (
-                        <Input
-                          key={key}
-                          id={`weight-single-${key}`}
-                          type="text"
-                          inputMode="numeric"
-                          dir="ltr"
-                          className="text-start tabular-nums"
-                          label={t(`weights.singleFields.${key}`)}
-                          helperText={t("weights.helper")}
-                          value={singleText[key]}
-                          onChange={(event) => {
-                            const cleaned = sanitizeNumericText(event.target.value);
-                            setSingleText((prev) => ({ ...prev, [key]: cleaned }));
-                          }}
-                          disabled={savingWeights}
-                          required
-                          error={weightsFieldErrors[fieldPath]}
-                        />
-                      );
-                    })}
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-end gap-3">
-              <Button
-                type="button"
-                variant="secondary"
-                disabled={savingWeights}
-                onClick={handleResetDefaultWeights}
-              >
-                <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                <span>{t("weights.resetDefaults")}</span>
-              </Button>
-              <Button type="submit" variant="primary" loading={savingWeights}>
-                <span>{savingWeights ? t("weights.saving") : t("weights.saveButton")}</span>
-              </Button>
-            </div>
-          </form>
-        </TabsContent>
-
-        {/* Tab 2: Targets & Rules */}
+        {/* Tab 1: Operational Targets */}
         <TabsContent value="targets" className="mt-2">
-          <form onSubmit={handleTargetsSubmit} noValidate className="flex min-w-0 flex-col gap-6">
+          <form
+            onSubmit={handleOperationalTargetsSubmit}
+            noValidate
+            className="flex min-w-0 flex-col gap-6"
+          >
             {targetsError && (
               <div
                 role="alert"
@@ -1052,41 +996,237 @@ export function SettingsManager({
               </div>
             )}
 
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <Card>
+              <CardHeader>
+                <CardTitle>{t("targets.targetsTitle")}</CardTitle>
+                <CardDescription>{t("targets.targetsDescription")}</CardDescription>
+              </CardHeader>
+              <CardContent className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                <Input
+                  id="target-monthly-leads"
+                  type="text"
+                  inputMode="numeric"
+                  dir="ltr"
+                  className="text-start tabular-nums"
+                  label={t("targets.monthlyLeadsLabel")}
+                  helperText={t("targets.monthlyLeadsHelper")}
+                  value={monthlyLeadsText}
+                  onChange={(event) => setMonthlyLeadsText(sanitizeNumericText(event.target.value))}
+                  disabled={savingTargets}
+                  required
+                  error={targetsFieldErrors.monthly_leads}
+                />
+                <Input
+                  id="target-monthly-calls"
+                  type="text"
+                  inputMode="numeric"
+                  dir="ltr"
+                  className="text-start tabular-nums"
+                  label={t("targets.monthlyCallsLabel")}
+                  helperText={t("targets.monthlyCallsHelper")}
+                  value={monthlyCallsText}
+                  onChange={(event) => setMonthlyCallsText(sanitizeNumericText(event.target.value))}
+                  disabled={savingTargets}
+                  required
+                  error={targetsFieldErrors.monthly_calls}
+                />
+                <Input
+                  id="rule-claim-window"
+                  type="text"
+                  inputMode="numeric"
+                  dir="ltr"
+                  className="text-start tabular-nums"
+                  label={t("targets.claimWindowDaysLabel")}
+                  helperText={t("targets.claimWindowDaysHelper")}
+                  value={claimWindowText}
+                  onChange={(event) => setClaimWindowText(sanitizeNumericText(event.target.value))}
+                  disabled={savingTargets}
+                  required
+                  error={targetsFieldErrors.claim_window_days}
+                />
+              </CardContent>
+            </Card>
+
+            <div className="flex justify-end">
+              <Button type="submit" variant="primary" loading={savingTargets}>
+                <span>{savingTargets ? t("targets.saving") : t("targets.saveButton")}</span>
+              </Button>
+            </div>
+          </form>
+        </TabsContent>
+
+        {/* Tab 4 (Developer only): Scoring Weights & Advanced Thresholds */}
+        {isDeveloper && (
+          <TabsContent value="weights" className="mt-2 flex flex-col gap-8">
+            <form onSubmit={handleWeightsSubmit} noValidate className="flex min-w-0 flex-col gap-6">
+              {weightsError && (
+                <div
+                  role="alert"
+                  className="border-danger/30 bg-danger-bg text-danger flex flex-col gap-1.5 rounded-lg border p-4 text-sm"
+                >
+                  <div className="flex items-center gap-2 font-semibold">
+                    <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{weightsError}</span>
+                  </div>
+                  {weightsErrorList.length > 0 && (
+                    <ul className="list-disc space-y-1 ps-5 text-xs">
+                      {weightsErrorList.map(([key, message]) => (
+                        <li key={key}>{message}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                {/* Bulk Weights Card */}
+                <Card>
+                  <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="flex flex-col gap-1">
+                      <CardTitle>{t("weights.bulkTitle")}</CardTitle>
+                      <CardDescription>{t("weights.bulkDescription")}</CardDescription>
+                    </div>
+                    <Badge
+                      variant={bulkSumValid ? "success" : "danger"}
+                      className="shrink-0 tabular-nums"
+                      data-testid="bulk-weights-total"
+                    >
+                      {bulkSumValid ? (
+                        <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      ) : (
+                        <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                      )}
+                      <span>{t("weights.totalLabel", { total: bulkSum })}</span>
+                    </Badge>
+                  </CardHeader>
+                  <CardContent className="flex flex-col gap-4">
+                    {!bulkSumValid && (
+                      <p className="text-danger text-xs font-medium">{t("weights.sumInvalid")}</p>
+                    )}
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      {BULK_WEIGHT_KEYS.map((key) => {
+                        const fieldPath = `bulk.${key}`;
+                        return (
+                          <Input
+                            key={key}
+                            id={`weight-bulk-${key}`}
+                            type="text"
+                            inputMode="numeric"
+                            dir="ltr"
+                            className="text-start tabular-nums"
+                            label={t(`weights.bulkFields.${key}`)}
+                            helperText={t("weights.helper")}
+                            value={bulkText[key]}
+                            onChange={(event) => {
+                              const cleaned = sanitizeNumericText(event.target.value);
+                              setBulkText((prev) => ({ ...prev, [key]: cleaned }));
+                            }}
+                            disabled={savingWeights}
+                            required
+                            error={weightsFieldErrors[fieldPath]}
+                          />
+                        );
+                      })}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Single Weights Card */}
+                <Card>
+                  <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="flex flex-col gap-1">
+                      <CardTitle>{t("weights.singleTitle")}</CardTitle>
+                      <CardDescription>{t("weights.singleDescription")}</CardDescription>
+                    </div>
+                    <Badge
+                      variant={singleSumValid ? "success" : "danger"}
+                      className="shrink-0 tabular-nums"
+                      data-testid="single-weights-total"
+                    >
+                      {singleSumValid ? (
+                        <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      ) : (
+                        <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                      )}
+                      <span>{t("weights.totalLabel", { total: singleSum })}</span>
+                    </Badge>
+                  </CardHeader>
+                  <CardContent className="flex flex-col gap-4">
+                    {!singleSumValid && (
+                      <p className="text-danger text-xs font-medium">{t("weights.sumInvalid")}</p>
+                    )}
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      {SINGLE_WEIGHT_KEYS.map((key) => {
+                        const fieldPath = `single.${key}`;
+                        return (
+                          <Input
+                            key={key}
+                            id={`weight-single-${key}`}
+                            type="text"
+                            inputMode="numeric"
+                            dir="ltr"
+                            className="text-start tabular-nums"
+                            label={t(`weights.singleFields.${key}`)}
+                            helperText={t("weights.helper")}
+                            value={singleText[key]}
+                            onChange={(event) => {
+                              const cleaned = sanitizeNumericText(event.target.value);
+                              setSingleText((prev) => ({ ...prev, [key]: cleaned }));
+                            }}
+                            disabled={savingWeights}
+                            required
+                            error={weightsFieldErrors[fieldPath]}
+                          />
+                        );
+                      })}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-end gap-3">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  disabled={savingWeights}
+                  onClick={handleResetDefaultWeights}
+                >
+                  <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                  <span>{t("weights.resetDefaults")}</span>
+                </Button>
+                <Button type="submit" variant="primary" loading={savingWeights}>
+                  <span>{savingWeights ? t("weights.saving") : t("weights.saveButton")}</span>
+                </Button>
+              </div>
+            </form>
+
+            {/* Advanced Thresholds & Leaderboard Rules (Developer only) */}
+            <form onSubmit={handleTargetsSubmit} noValidate className="flex min-w-0 flex-col gap-6">
+              {advancedRulesError && (
+                <div
+                  role="alert"
+                  className="border-danger/30 bg-danger-bg text-danger flex flex-col gap-1.5 rounded-lg border p-4 text-sm"
+                >
+                  <div className="flex items-center gap-2 font-semibold">
+                    <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{advancedRulesError}</span>
+                  </div>
+                  {advancedRulesErrorList.length > 0 && (
+                    <ul className="list-disc space-y-1 ps-5 text-xs">
+                      {advancedRulesErrorList.map(([key, message]) => (
+                        <li key={key}>{message}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
+
               <Card>
                 <CardHeader>
-                  <CardTitle>{t("targets.targetsTitle")}</CardTitle>
-                  <CardDescription>{t("targets.targetsDescription")}</CardDescription>
+                  <CardTitle>{t("targets.rulesTitle")}</CardTitle>
+                  <CardDescription>{t("targets.rulesDescription")}</CardDescription>
                 </CardHeader>
-                <CardContent className="flex flex-col gap-4">
-                  <Input
-                    id="target-monthly-leads"
-                    type="text"
-                    inputMode="numeric"
-                    dir="ltr"
-                    className="text-start tabular-nums"
-                    label={t("targets.monthlyLeadsLabel")}
-                    helperText={t("targets.monthlyLeadsHelper")}
-                    value={monthlyLeadsText}
-                    onChange={(event) => setMonthlyLeadsText(sanitizeNumericText(event.target.value))}
-                    disabled={savingTargets}
-                    required
-                    error={targetsFieldErrors["score_targets.monthly_leads"]}
-                  />
-                  <Input
-                    id="target-monthly-calls"
-                    type="text"
-                    inputMode="numeric"
-                    dir="ltr"
-                    className="text-start tabular-nums"
-                    label={t("targets.monthlyCallsLabel")}
-                    helperText={t("targets.monthlyCallsHelper")}
-                    value={monthlyCallsText}
-                    onChange={(event) => setMonthlyCallsText(sanitizeNumericText(event.target.value))}
-                    disabled={savingTargets}
-                    required
-                    error={targetsFieldErrors["score_targets.monthly_calls"]}
-                  />
+                <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <Input
                     id="target-speed-days"
                     type="text"
@@ -1097,19 +1237,10 @@ export function SettingsManager({
                     helperText={t("targets.speedDaysSingleHelper")}
                     value={speedDaysText}
                     onChange={(event) => setSpeedDaysText(sanitizeNumericText(event.target.value))}
-                    disabled={savingTargets}
+                    disabled={savingAdvancedRules}
                     required
-                    error={targetsFieldErrors["score_targets.speed_days_single"]}
+                    error={advancedRulesFieldErrors["score_targets.speed_days_single"]}
                   />
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <CardTitle>{t("targets.rulesTitle")}</CardTitle>
-                  <CardDescription>{t("targets.rulesDescription")}</CardDescription>
-                </CardHeader>
-                <CardContent className="flex flex-col gap-4">
                   <Input
                     id="rule-min-sample"
                     type="text"
@@ -1120,23 +1251,9 @@ export function SettingsManager({
                     helperText={t("targets.minSampleHelper")}
                     value={minSampleText}
                     onChange={(event) => setMinSampleText(sanitizeNumericText(event.target.value))}
-                    disabled={savingTargets}
+                    disabled={savingAdvancedRules}
                     required
-                    error={targetsFieldErrors.min_sample}
-                  />
-                  <Input
-                    id="rule-claim-window"
-                    type="text"
-                    inputMode="numeric"
-                    dir="ltr"
-                    className="text-start tabular-nums"
-                    label={t("targets.claimWindowDaysLabel")}
-                    helperText={t("targets.claimWindowDaysHelper")}
-                    value={claimWindowText}
-                    onChange={(event) => setClaimWindowText(sanitizeNumericText(event.target.value))}
-                    disabled={savingTargets}
-                    required
-                    error={targetsFieldErrors.claim_window_days}
+                    error={advancedRulesFieldErrors.min_sample}
                   />
                   <Input
                     id="rule-retention-days"
@@ -1150,9 +1267,9 @@ export function SettingsManager({
                     onChange={(event) =>
                       setRetentionDaysText(sanitizeNumericText(event.target.value))
                     }
-                    disabled={savingTargets}
+                    disabled={savingAdvancedRules}
                     required
-                    error={targetsFieldErrors.retention_days}
+                    error={advancedRulesFieldErrors.retention_days}
                   />
 
                   <div className="flex min-w-0 flex-col gap-1.5">
@@ -1162,7 +1279,7 @@ export function SettingsManager({
                     <Select
                       value={leaderboardMode}
                       onValueChange={(value) => setLeaderboardMode(value as LeaderboardMode)}
-                      disabled={savingTargets}
+                      disabled={savingAdvancedRules}
                     >
                       <SelectTrigger id="rule-leaderboard-mode">
                         <SelectValue />
@@ -1178,23 +1295,25 @@ export function SettingsManager({
                     <p className="text-text-muted text-xs leading-relaxed">
                       {t("targets.leaderboardModeHelper")}
                     </p>
-                    {targetsFieldErrors.leaderboard_mode && (
+                    {advancedRulesFieldErrors.leaderboard_mode && (
                       <p role="alert" className="text-danger text-xs font-medium">
-                        {targetsFieldErrors.leaderboard_mode}
+                        {advancedRulesFieldErrors.leaderboard_mode}
                       </p>
                     )}
                   </div>
                 </CardContent>
               </Card>
-            </div>
 
-            <div className="flex justify-end">
-              <Button type="submit" variant="primary" loading={savingTargets}>
-                <span>{savingTargets ? t("targets.saving") : t("targets.saveButton")}</span>
-              </Button>
-            </div>
-          </form>
-        </TabsContent>
+              <div className="flex justify-end">
+                <Button type="submit" variant="primary" loading={savingAdvancedRules}>
+                  <span>
+                    {savingAdvancedRules ? t("targets.saving") : t("targets.saveAdvancedButton")}
+                  </span>
+                </Button>
+              </div>
+            </form>
+          </TabsContent>
+        )}
 
         {/* Tab 3: Job Families & Jobs Catalog */}
         <TabsContent value="catalog" className="mt-2 flex flex-col gap-6">

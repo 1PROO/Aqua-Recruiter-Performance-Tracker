@@ -101,11 +101,13 @@ export interface ProfileBehaviorCard {
   ratedAt: string;
 }
 
+export type ProfileRole = Database["public"]["Enums"]["user_role"];
+
 export interface ProfileHeaderSummary {
   id: string;
   username: string;
   displayName: string;
-  role: UserRole;
+  role: ProfileRole;
   avatarUrl: string | null;
   isActive: boolean;
   createdAt: string;
@@ -121,7 +123,7 @@ export interface BuildRecruiterProfileInput {
   config: ScoringConfig;
   period: LeaderboardPeriod;
   currentUserId: string;
-  currentUserRole: UserRole;
+  currentUserRole: ProfileRole;
   now?: Date;
 }
 
@@ -436,13 +438,16 @@ export function buildRecruiterProfileData(
     return a.nameAr.localeCompare(b.nameAr, "ar");
   });
 
+  const effectiveLeaderboardRole: UserRole =
+    currentUserRole === "developer" ? "admin" : currentUserRole;
+
   const leaderboardResult = buildLeaderboardData({
     rows: leaderboardRows,
     behaviorRatings: teamBehaviorRatings,
     config,
     period,
     currentUserId,
-    currentUserRole,
+    currentUserRole: effectiveLeaderboardRole,
     now,
   });
 

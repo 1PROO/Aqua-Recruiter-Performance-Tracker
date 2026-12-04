@@ -10,7 +10,6 @@ import {
   type BulkConfirmPendingInput,
   type ConfirmPendingInput,
 } from "@/components/features/admin/pending/pending-schemas";
-import { canAccessAdmin } from "@/lib/permissions";
 import { isSupabaseConfigured } from "@/lib/supabase/middleware";
 import { createClient } from "@/lib/supabase/server";
 import type { CandidateStage } from "@/lib/theme/theme";
@@ -79,7 +78,12 @@ async function requireActiveAdmin(t: PendingTranslator): Promise<AdminContext> {
       .eq("id", user.id)
       .maybeSingle();
 
-    if (profileError || !profile || !profile.is_active || !canAccessAdmin(profile.role)) {
+    if (
+      profileError ||
+      !profile ||
+      !profile.is_active ||
+      (profile.role !== "admin" && profile.role !== "developer")
+    ) {
       return { ok: false, error: t("errors.unauthorized") };
     }
 

@@ -38,7 +38,6 @@ import {
   Skeleton,
 } from "@/components/ui";
 import { formatCairoDateTime } from "@/lib/dates";
-import type { UserRole } from "@/lib/permissions";
 import {
   AUDIT_ENTITY_FILTERS,
   AUDIT_PAGE_SIZE,
@@ -57,8 +56,12 @@ export interface AuditLogViewerProps {
   loadError?: boolean;
 }
 
-function getRoleBadgeVariant(role: UserRole): "brand" | "info" | "accent" {
+type AppRole = "developer" | "admin" | "viewer" | "recruiter";
+
+function getRoleBadgeVariant(role: AppRole): "warning" | "brand" | "info" | "accent" {
   switch (role) {
+    case "developer":
+      return "warning";
     case "admin":
       return "brand";
     case "viewer":
@@ -92,6 +95,7 @@ export function AuditLogViewer({
   loadError = false,
 }: AuditLogViewerProps) {
   const t = useTranslations("admin.audit");
+  const tRoles = useTranslations("admin.roles");
   const tCommon = useTranslations("common");
   const locale = useLocale();
   const router = useRouter();
@@ -407,7 +411,7 @@ export function AuditLogViewer({
                         </span>
                         {entry.actor && (
                           <Badge variant={getRoleBadgeVariant(entry.actor.role)}>
-                            {tCommon(`roles.${entry.actor.role}`)}
+                            {tRoles(entry.actor.role)}
                           </Badge>
                         )}
                       </div>
@@ -479,7 +483,7 @@ export function AuditLogViewer({
                             </span>
                             {entry.actor && (
                               <Badge variant={getRoleBadgeVariant(entry.actor.role)}>
-                                {tCommon(`roles.${entry.actor.role}`)}
+                                {tRoles(entry.actor.role)}
                               </Badge>
                             )}
                           </div>

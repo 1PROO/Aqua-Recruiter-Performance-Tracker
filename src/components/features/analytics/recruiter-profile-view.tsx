@@ -16,7 +16,6 @@ import {
   PhoneCall,
   RefreshCw,
   ShieldCheck,
-  Sparkles,
   TrendingUp,
   UserCheck,
   Users,
@@ -42,9 +41,9 @@ import {
   type TrendPoint,
 } from "@/components/ui";
 import { formatCairoDate, type DateLocale } from "@/lib/dates";
-import type { UserRole } from "@/lib/permissions";
 import type { MonthlyBadgeAward, MonthlyBadgeId } from "@/lib/scoring";
 import { cn } from "@/lib/utils";
+import type { Database } from "@/types/database.types";
 import { LEADERBOARD_PERIODS } from "./leaderboard-helpers";
 import {
   formatCairoMonthLabel,
@@ -76,10 +75,14 @@ const BADGE_TONE_CLASSES: Record<MonthlyBadgeId, string> = {
   call_champion: "bg-info-bg text-info",
 };
 
-const ROLE_BADGE_VARIANT: Record<UserRole, "brand" | "info" | "accent"> = {
+const ROLE_BADGE_VARIANT: Record<
+  Database["public"]["Enums"]["user_role"],
+  "brand" | "info" | "accent" | "neutral"
+> = {
   admin: "brand",
   viewer: "info",
   recruiter: "accent",
+  developer: "neutral",
 };
 
 function resolveScoreProgressTone(score: number): NonNullable<ProgressBarProps["tone"]> {
@@ -423,7 +426,7 @@ export function RecruiterProfileView({
             >
               <div className="flex min-w-0 flex-col gap-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Sparkles className="text-brand-600 h-4 w-4 shrink-0" aria-hidden="true" />
+                  <Award className="text-brand-600 h-4 w-4 shrink-0" aria-hidden="true" />
                   <span className="text-text text-sm font-semibold">
                     {t("profile.behaviorCard.title")}
                   </span>

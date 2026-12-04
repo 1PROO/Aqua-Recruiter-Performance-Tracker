@@ -33,3 +33,6 @@ supabase/.branches
 graphify-out/.graphify_*
 graphify-out/cache/
 graphify-out/graph.html
+
+# local external audit skill
+.agents/skills/unslop-anything/

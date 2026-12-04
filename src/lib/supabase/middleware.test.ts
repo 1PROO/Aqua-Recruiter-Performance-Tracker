@@ -189,7 +189,7 @@ describe("supabase middleware route guards", () => {
     expect(eqMock).toHaveBeenCalledWith("id", "rec-1");
   });
 
-  it("allows admin on /admin/pending", async () => {
+  it("allows admin on /admin/pending and redirects admin away from /admin/audit to /admin/pending", async () => {
     getUserMock.mockResolvedValue({ data: { user: { id: "admin-1" } } });
     maybeSingleMock.mockResolvedValue({
       data: { role: "admin" satisfies UserRole, is_active: true },
@@ -200,6 +200,39 @@ describe("supabase middleware route guards", () => {
 
     expect(response.status).toBe(200);
     expect(response.headers.get("location")).toBeNull();
+
+    const auditResponse = await updateSession(makeRequest("/admin/audit"));
+    expect(auditResponse.status).toBe(307);
+    expect(new URL(auditResponse.headers.get("location") ?? "").pathname).toBe("/admin/pending");
+  });
+
+  it("allows developer on /admin/audit, /admin/pending, /home, and /preferences", async () => {
+    getUserMock.mockResolvedValue({ data: { user: { id: "dev-1" } } });
+    maybeSingleMock.mockResolvedValue({
+      data: { role: "developer" satisfies UserRole, is_active: true },
+      error: null,
+    });
+
+    for (const path of ["/admin/audit", "/admin/pending", "/home", "/preferences"]) {
+      const response = await updateSession(makeRequest(path));
+      expect(response.status).toBe(200);
+      expect(response.headers.get("location")).toBeNull();
+    }
+  });
+
+  it("allows all active roles on /preferences", async () => {
+    const roles: UserRole[] = ["developer", "admin", "viewer", "recruiter"];
+    for (const role of roles) {
+      getUserMock.mockResolvedValue({ data: { user: { id: `user-${role}` } } });
+      maybeSingleMock.mockResolvedValueOnce({
+        data: { role, is_active: true },
+        error: null,
+      });
+
+      const response = await updateSession(makeRequest("/preferences"));
+      expect(response.status).toBe(200);
+      expect(response.headers.get("location")).toBeNull();
+    }
   });
 
   it("returns 401 JSON for unauthenticated requests to /api/reports/export", async () => {

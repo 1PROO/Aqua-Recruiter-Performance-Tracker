@@ -78,7 +78,11 @@ export default async function RecruiterProfilePage({
     .eq("id", user.id)
     .maybeSingle();
 
-  if (!callerProfile || !callerProfile.is_active || !isValidRole(callerProfile.role)) {
+  if (
+    !callerProfile ||
+    !callerProfile.is_active ||
+    (callerProfile.role !== "developer" && !isValidRole(callerProfile.role))
+  ) {
     redirect("/login");
   }
 
@@ -101,7 +105,10 @@ export default async function RecruiterProfilePage({
     .eq("id", targetId)
     .maybeSingle();
 
-  if (!targetProfile || !isValidRole(targetProfile.role)) {
+  if (
+    !targetProfile ||
+    (targetProfile.role !== "developer" && !isValidRole(targetProfile.role))
+  ) {
     notFound();
   }
 

@@ -502,16 +502,14 @@ export function AdminAnalyticsView({
   return (
     <div className="flex min-w-0 flex-col gap-6">
       {/* Page Header */}
-      <div className="flex min-w-0 items-start gap-3">
-        <span className="bg-brand-100 text-brand-700 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg">
-          <BarChart3 className="h-5 w-5" aria-hidden="true" />
-        </span>
-        <div className="flex min-w-0 flex-col gap-1">
+      <div className="flex min-w-0 flex-col gap-1">
+        <div className="flex min-w-0 items-center gap-2">
+          <BarChart3 className="text-brand-600 h-5 w-5 shrink-0" aria-hidden="true" />
           <h1 className="text-text text-xl leading-snug font-semibold sm:text-2xl">
             {t("admin.title")}
           </h1>
-          <p className="text-text-muted text-sm leading-relaxed">{t("admin.subtitle")}</p>
         </div>
+        <p className="text-text-muted text-sm leading-relaxed">{t("admin.subtitle")}</p>
       </div>
 
       {/* Filters Card */}
@@ -775,24 +773,22 @@ export function AdminAnalyticsView({
                     className="border-warning bg-warning-bg/35"
                   >
                     <CardContent className="flex min-w-0 flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
-                      <div className="flex min-w-0 items-center gap-3">
-                        <span className="bg-warning-bg text-warning inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg">
-                          <AlertTriangle className="h-5 w-5" aria-hidden="true" />
-                        </span>
-                        <div className="flex min-w-0 flex-col gap-1">
+                      <div className="flex min-w-0 flex-col gap-1">
+                        <div className="flex items-center gap-1.5">
+                          <AlertTriangle className="text-warning h-4 w-4 shrink-0" aria-hidden="true" />
                           <span className="text-warning text-xs font-semibold">
                             {t("admin.timeInStage.bottleneckLabel")}
                           </span>
-                          <div className="flex flex-wrap items-center gap-2">
-                            <StageChip stage={bottleneckItem.stage} />
-                            <span className="text-text text-sm font-medium tabular-nums">
-                              {t("admin.timeInStage.bottleneckSummary", {
-                                avg: bottleneckItem.avgDays,
-                                median: bottleneckItem.medianDays,
-                                count: bottleneckItem.sampleCount,
-                              })}
-                            </span>
-                          </div>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <StageChip stage={bottleneckItem.stage} />
+                          <span className="text-text text-sm font-medium tabular-nums">
+                            {t("admin.timeInStage.bottleneckSummary", {
+                              avg: bottleneckItem.avgDays,
+                              median: bottleneckItem.medianDays,
+                              count: bottleneckItem.sampleCount,
+                            })}
+                          </span>
                         </div>
                       </div>
 

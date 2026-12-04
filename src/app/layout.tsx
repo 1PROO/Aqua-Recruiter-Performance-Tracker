@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import type { ReactNode } from "react";
 import { AppToaster } from "@/components/ui";
+import { getServerTheme } from "@/lib/theme/theme-server";
 import "./globals.css";
 
 const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
@@ -16,16 +17,26 @@ const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
 export const metadata: Metadata = {
   title: "أكوا — متابعة أداء التوظيف",
   description: "نظام متابعة أداء فريق التوظيف — أكوا تكنولوجي إنترناشيونال",
+  icons: { icon: "/brand/aqua-icon.png" },
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const locale = await getLocale();
-  const messages = await getMessages();
+  const [locale, messages, theme] = await Promise.all([
+    getLocale(),
+    getMessages(),
+    getServerTheme(),
+  ]);
   const dir = locale === "ar" ? "rtl" : "ltr";
 
   return (
-    <html lang={locale} dir={dir} className={ibmPlexSansArabic.variable}>
-      <body className="bg-bg text-text min-h-dvh overflow-x-hidden font-sans antialiased">
+    <html
+      lang={locale}
+      dir={dir}
+      data-theme={theme}
+      className={ibmPlexSansArabic.variable}
+      suppressHydrationWarning
+    >
+      <body className="bg-bg text-text min-h-dvh overflow-x-clip font-sans antialiased">
         <NextIntlClientProvider messages={messages} locale={locale}>
           {children}
           <AppToaster />

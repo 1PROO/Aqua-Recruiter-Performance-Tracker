@@ -420,11 +420,11 @@ describe("RecruiterProfileView (E-02)", () => {
       screen.getByRole("heading", { name: analyticsAr.analytics.profile.trend.title }),
     ).toBeTruthy();
 
-    // Strongest Job Families with ProgressBar vs بيانات غير كافية + n=3
+    // Strongest Job Families with ProgressBar vs بيانات غير كافية + 3 مرشح
     const familiesCard = screen.getByTestId("job-families-card");
     expect(within(familiesCard).getByRole("progressbar")).toBeTruthy();
     expect(within(familiesCard).getByText("بيانات غير كافية")).toBeTruthy();
-    expect(within(familiesCard).getByText("n=3")).toBeTruthy();
+    expect(within(familiesCard).getByText("3 مرشح")).toBeTruthy();
 
     // Monthly badges
     const badgesCard = screen.getByTestId("monthly-badges-card");
@@ -461,6 +461,35 @@ describe("RecruiterProfileView (E-02)", () => {
     expect(screen.getByText(analyticsAr.analytics.profile.switcher.title)).toBeTruthy();
     const recruiterLink = screen.getByRole("link", { name: /سارة محمود/ });
     expect(recruiterLink.getAttribute("href")).toBe(`/profile/${TARGET_PROFILE.id}`);
+  });
+
+  it("renders developer profile cleanly with developer role badge and active recruiters switcher", () => {
+    renderWithIntl(
+      <RecruiterProfileView
+        data={null}
+        nonRecruiterProfile={{
+          id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+          username: "dev.user",
+          displayName: "طارق المطور",
+          role: "developer",
+          avatarUrl: null,
+          isActive: true,
+          createdAt: "2026-05-01T10:00:00.000Z",
+        }}
+        activeRecruiters={[
+          {
+            id: TARGET_PROFILE.id,
+            username: TARGET_PROFILE.username,
+            displayName: TARGET_PROFILE.display_name,
+            avatarUrl: null,
+          },
+        ]}
+      />,
+    );
+
+    expect(screen.getByText("طارق المطور")).toBeTruthy();
+    expect(screen.getByText(analyticsAr.analytics.profile.roles.developer)).toBeTruthy();
+    expect(screen.getByText(analyticsAr.analytics.profile.switcher.title)).toBeTruthy();
   });
 
   it("renders error state cleanly when loadError is true", () => {

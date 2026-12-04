@@ -1,28 +1,30 @@
 import { describe, expect, it } from "vitest";
 import {
+  canActorManageRole,
   createUserSchema,
   normalizePinDigits,
   resetUserPinSchema,
   sortProfilesByStatusAndDate,
   toggleUserActiveSchema,
+  updateUserSchema,
   type AdminUserProfile,
 } from "./user-schemas";
 
 const VALID_UUID = "11111111-1111-4111-8111-111111111111";
 
 describe("admin user schemas", () => {
-  it("normalizes Arabic-Indic and Eastern Arabic PIN digits", () => {
+  it("normalizes Arabic-Indic and Eastern Arabic digits while preserving letters and symbols", () => {
     expect(normalizePinDigits("١٢٣٤٥٦")).toBe("123456");
     expect(normalizePinDigits("۱۲۳۴۵۶")).toBe("123456");
-    expect(normalizePinDigits("12٣4۵6")).toBe("123456");
+    expect(normalizePinDigits("Aqua@١٢٣!")).toBe("Aqua@123!");
   });
 
-  it("validates and normalizes createUserSchema inputs", () => {
+  it("validates and normalizes createUserSchema inputs including alphanumeric passwords", () => {
     const result = createUserSchema.safeParse({
       username: "  Sara.Mahmoud_1 ",
       displayName: "  سارة محمود  ",
       role: "recruiter",
-      pin: " ١٢٣٤٥٦ ",
+      pin: " Aqua@١٢٣ ",
     });
 
     expect(result.success).toBe(true);
@@ -31,24 +33,32 @@ describe("admin user schemas", () => {
         username: "sara.mahmoud_1",
         displayName: "سارة محمود",
         role: "recruiter",
-        pin: "123456",
+        pin: "Aqua@123",
       });
     }
   });
 
-  it("accepts all three roles and longer numeric PINs", () => {
-    for (const role of ["recruiter", "viewer", "admin"] as const) {
+  it("accepts all four roles and passwords from 6 to 72 characters", () => {
+    for (const role of ["recruiter", "viewer", "admin", "developer"] as const) {
       const result = createUserSchema.safeParse({
         username: "user-01",
         displayName: "Test User",
         role,
-        pin: "12345678",
+        pin: "Pass!123",
       });
       expect(result.success).toBe(true);
     }
+
+    const maxLen = createUserSchema.safeParse({
+      username: "user-02",
+      displayName: "Max Password",
+      role: "developer",
+      pin: "A".repeat(72),
+    });
+    expect(maxLen.success).toBe(true);
   });
 
-  it("rejects invalid usernames, display names, roles, and PINs", () => {
+  it("rejects invalid usernames, display names, roles, and passwords outside 6-72 chars", () => {
     const badUsername = createUserSchema.safeParse({
       username: "ab",
       displayName: "Valid Name",
@@ -98,18 +108,34 @@ describe("admin user schemas", () => {
       expect(badRole.error.issues[0]?.message).toBe("roleInvalid");
     }
 
-    for (const badPin of ["", "12345", "12345a", "abcdef"]) {
+    for (const badPassword of ["", "12345", "     ", "A".repeat(73)]) {
       const res = createUserSchema.safeParse({
         username: "sara.m",
         displayName: "سارة محمود",
         role: "recruiter",
-        pin: badPin,
+        pin: badPassword,
       });
       expect(res.success).toBe(false);
       if (!res.success) {
         expect(res.error.issues[0]?.message).toBe("pinInvalid");
       }
     }
+  });
+
+  it("validates updateUserSchema and role management hierarchy", () => {
+    const valid = updateUserSchema.safeParse({
+      userId: VALID_UUID,
+      displayName: "أحمد علي",
+      role: "admin",
+    });
+    expect(valid.success).toBe(true);
+
+    expect(canActorManageRole("developer", "developer")).toBe(true);
+    expect(canActorManageRole("developer", "admin")).toBe(true);
+    expect(canActorManageRole("admin", "recruiter")).toBe(true);
+    expect(canActorManageRole("admin", "viewer")).toBe(true);
+    expect(canActorManageRole("admin", "admin")).toBe(false);
+    expect(canActorManageRole("admin", "developer")).toBe(false);
   });
 
   it("validates toggleUserActiveSchema", () => {
@@ -124,11 +150,11 @@ describe("admin user schemas", () => {
     }
   });
 
-  it("validates resetUserPinSchema with Arabic numeral normalization", () => {
-    const res = resetUserPinSchema.safeParse({ userId: VALID_UUID, pin: "٩٨٧٦٥٤" });
+  it("validates resetUserPinSchema with alphanumeric passwords and Arabic numeral normalization", () => {
+    const res = resetUserPinSchema.safeParse({ userId: VALID_UUID, pin: "Aqua#٩٨٧" });
     expect(res.success).toBe(true);
     if (res.success) {
-      expect(res.data.pin).toBe("987654");
+      expect(res.data.pin).toBe("Aqua#987");
     }
 
     const badPin = resetUserPinSchema.safeParse({ userId: VALID_UUID, pin: "1234" });

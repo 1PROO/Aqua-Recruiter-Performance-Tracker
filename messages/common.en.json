@@ -17,6 +17,7 @@
     "stubNote": "Dashboard shell and role routing will be completed in the next step.",
     "openMenu": "Open menu",
     "menuTitle": "Menu",
+    "more": "More",
     "primaryNav": "Primary navigation",
     "sidebarNav": "Sidebar navigation",
     "language": {
@@ -25,6 +26,7 @@
       "switchTo": "Switch language"
     },
     "roles": {
+      "developer": "Developer",
       "admin": "Admin",
       "viewer": "Owner (Read-only)",
       "recruiter": "Recruiter"
@@ -41,7 +43,26 @@
       "adminRecruiters": "Recruiters",
       "adminAnalytics": "Analytics",
       "adminSettings": "Settings",
-      "adminAudit": "Audit Log"
+      "adminAudit": "Audit Log",
+      "preferences": "Theme & Language"
+    },
+    "preferences": {
+      "title": "Theme & Language",
+      "subtitle": "Customize your preferred interface language and color appearance",
+      "languageTitle": "Interface Language",
+      "languageDescription": "Choose the display language and layout direction",
+      "arabicLabel": "العربية",
+      "arabicDescription": "Right-to-left (RTL) layout",
+      "englishLabel": "English",
+      "englishDescription": "Left-to-right (LTR) layout",
+      "themeTitle": "Color Theme",
+      "themeDescription": "Switch between light and dark appearance",
+      "lightLabel": "Light Mode",
+      "lightDescription": "Bright, high-contrast daytime appearance",
+      "darkLabel": "Dark Mode",
+      "darkDescription": "Low-glare dark appearance for low-light environments",
+      "activeBadge": "Active",
+      "savedToast": "Preference saved"
     }
   }
 }

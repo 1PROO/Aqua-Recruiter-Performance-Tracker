@@ -6,11 +6,23 @@ import {
   type AuditLogEntry,
 } from "@/components/features/admin/audit/audit-schemas";
 import { AuditLogViewer } from "@/components/features/admin/audit/audit-log-viewer";
-import { canAccessAdmin, getHomeRouteForRole } from "@/lib/permissions";
 import { isSupabaseConfigured } from "@/lib/supabase/middleware";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
+
+function resolveNonDeveloperRedirect(role: string): string {
+  switch (role) {
+    case "admin":
+      return "/admin/pending";
+    case "viewer":
+      return "/leaderboard";
+    case "recruiter":
+      return "/home";
+    default:
+      return "/login";
+  }
+}
 
 export default async function AdminAuditPage() {
   if (!isSupabaseConfigured()) {
@@ -36,8 +48,8 @@ export default async function AdminAuditPage() {
     redirect("/login");
   }
 
-  if (!canAccessAdmin(profile.role)) {
-    redirect(getHomeRouteForRole(profile?.role));
+  if (profile.role !== "developer") {
+    redirect(resolveNonDeveloperRedirect(profile.role));
   }
 
   const [auditResult, actorsResult] = await Promise.all([

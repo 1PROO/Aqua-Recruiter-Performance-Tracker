@@ -1,7 +1,7 @@
 # PROGRESS.md — Living state (edited by the orchestrator only)
 
 ## Current phase
-Phase 3 — Analytics & Polish COMPLETE (released as `v1.0.0` on `main`; `43` test files + all 3 SQL suites passing locally; production cloud deploy awaits linked Supabase/Vercel env)
+Phase 4 — v1.1 Production Polish, `developer` Super-Admin, Dark Mode & Cloud Delivery COMPLETE (`v1.1.0`: `43` unit test files / `294` tests passing under `TZ=UTC`, all `4` Postgres SQL suites passing, full Playwright Chrome E2E verification passing; ready for Cloud Supabase + Vercel + `aqua.codro.me` deployment)
 
 ## Decisions log
 - 2026-12-03: Internal tool for Aqua Technology International; single company, not multi-tenant.
@@ -16,6 +16,8 @@ Phase 3 — Analytics & Polish COMPLETE (released as `v1.0.0` on `main`; `43` te
 - 2026-12-03: Using Tailwind CSS v4 CSS-first `@theme inline` tokens in `src/app/globals.css` (no `tailwind.config.*`), Next.js 16 `src/proxy.ts` convention instead of deprecated `middleware.ts`, and `typescript@5.9.3` (required `<6.1.0` by `eslint-config-next@16.5.0`).
 - 2026-12-03: Configured `.npmrc` (`network-concurrency=4`, `prefer-offline=true`) and `pnpm-workspace.yaml` (`allowBuilds` for `@parcel/watcher`, `@swc/core`) for fast local/worktree installs.
 - 2026-12-04: Retired persistent Swarm in favor of quota-efficient ephemeral Flash subagents (`aqua_worker` / `aqua_qa` via `Model: "flash"`), installed Graphify (`3391` nodes, `6259` edges), and updated `AGENTS.md`.
+- 2026-12-04: Added dedicated `developer` super-admin role (`1PROO` / `Admin@12345`) with exclusive access to `/admin/audit`, advanced formula weights/thresholds, and full password/account management across all roles; kept `admin` as recruiter operations manager with simplified settings and recruiter/viewer scope.
+- 2026-12-04: Added Light/Dark theme + Language `/preferences` page for all accounts, moved mobile navigation drawer trigger to bottom tab bar (`المزيد`), locked desktop sidebar height cleanly without outer scroll, split `/admin/pending` into 5 distinct stages (`قرار المدير`, `توقيع العقد`, `حضور التدريب`, `بدء العمل`, `استحقاق 30 يوم`) with downstream state updates, and removed statistical `n=`/`مؤقت` jargon.
 
 ## Open assumptions (see PRD §12)
 Attendance entry for recruiter-track, 14-day claim window, behavior rating cadence, leaderboard visibility, week start Saturday.
@@ -51,9 +53,10 @@ Attendance entry for recruiter-track, 14-day claim window, behavior rating caden
 - `v0.1.0`: Phase 1 MVP complete — Auth & AppShell (`B-01`..`B-02`), Supabase schema/RLS/RPCs/demo seed (`A-01`..`A-05`), UI primitives (`F-01`..`F-02`), Admin recruiters/requests/audit/pending queue & confirmations (`D-01`..`D-05`, merge `b221a98`), Recruiter quick-add/candidates/detail/interviews/open requests/home (`C-01`..`C-06`, merge `679b228`), Graphify & Flash subagent workflow (`083432d`, graph sync `b7b127f`) (`2026-12-04`).
 - `v0.2.0`: Phase 2 Scoring, Profiles & Leaderboard complete — Scoring views & `behavior_ratings` (`A-06`), UI batch 2 (`F-03`), Pure scoring engine (`E-01`), Viewer route guards (`B-03`, merge `210b1e4`), Admin Settings (`D-06`, merge `51e4bf4`), Monthly Behavior Rating (`D-07`), Monthly Badges & Leaderboard (`/leaderboard`, `E-04`/`E-03`, merge `0f762ad`), Recruiter Profile (`/profile/[id]`, `E-02`, merge `2b8be0d`) (`2026-12-04`).
 - `v1.0.0`: Phase 3 Analytics, Recommendations, CSV Export & Final Polish complete — Admin/Viewer Analytics Funnel & Time-in-Stage (`E-05`), Source/Platform Analysis & Recruiters × Families Heatmap (`E-06`/`E-07`, merge `0a0061e`), Phone-safe CSV Export (`/api/reports/export`, `D-08`, merge `3543e1a`), Viewer `/api/reports/export` route guard (`B-04`), Recommendation Engine + Analytics CSV wiring (`E-08`, merge `ad9b400`), Admin Requests Recommendations UI (`D-09`), Final Polish & Codebase Design/Privacy/A11y Audit Suite (`F-04`) (`2026-12-04`).
+- `v1.1.0`: Phase 4 Polish & Cloud Delivery — Dark mode & `/preferences` (`F-05`/`B-05`), `developer` role & audit/settings isolation (`A-07`/`D-10`), 5-tab `/admin/pending` flow (`D-10`), `TZ=UTC` Cairo date CI fix (`B-05`), jargon cleanup & `unslop-anything` fixes (`E-09`/`P-01`), React #418 SSR hydration fixes (`P-02`/`P-03`) (`2026-12-04`).
 
 ## Known issues
-- Production cloud deployment (dedicated Supabase project + Vercel hosting) is deferred until Ahmed links/provisions production credentials; all features, SQL suites, builds, and demo seed are running and verified on local Supabase + Next.js production server (`http://localhost:3000` / Tailscale `http://100.70.15.49:3000`).
+- None blocking. Local Supabase (`127.0.0.1:54321`) + Next.js production server (`http://localhost:3000` / Tailscale `http://100.70.15.49:3000`) runs with seeded demo data + `1PROO`; Cloud Supabase (`aqua-recruiter-tracker`) & Vercel (`aqua.codro.me`) remain clean without demo data for client handoff.
 
 ## Notes for next session
-All v1 phases (`Phase 0`, `Phase 1`, `Phase 2`, `Phase 3`) are complete and tagged `v1.0.0`. Next optional milestones: create dedicated production Supabase project, push migrations, set Vercel env vars, and optionally install Playwright browser binaries (`pnpm exec playwright install chromium`) for automated E2E browser runs.
+All v1.1 enhancements and CI/E2E checks are complete on `main` (`v1.1.0`). Use `1PROO` / `Admin@12345` on production (`https://aqua.codro.me`) to create clean operational `admin` and `recruiter` accounts.

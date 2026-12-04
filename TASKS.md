@@ -64,6 +64,18 @@ Parallel rule: run at most 3 tasks at once, from different lanes, with no depend
 | F-04 | F | Final polish pass: empty states, skeletons, animations, accessibility audit | all | done |
 | 3-99 | Orchestrator | Final QA, production Supabase backup, migrate, deploy, tag `v1.0.0` | all | done |
 
+## Phase 4 — v1.1 Polish, Developer Super-Admin, Dark Mode & Cloud Delivery
+
+| ID | Lane | Task | Depends | Status |
+|---|---|---|---|---|
+| F-05 | F | Dark mode CSS tokens, `PinInput` alphanumeric mode, focus-within polish | `v1.0.0` | done |
+| A-07 | A | `developer` role enum, RLS, audit lockdown, RPC updates, `1PROO` seed & SQL suite | `v1.0.0` | done |
+| B-05 | B | `TZ=UTC` Cairo date fix, `developer` guards, `/preferences` (Dark/Lang), fixed desktop sidebar, mobile bottom `المزيد` drawer, login polish | `F-05`, `A-07` | done |
+| D-10 | D | 5-tab `/admin/pending` flow + downstream transition fix, developer-only `/admin/audit` & advanced weights, role hierarchy in `/admin/recruiters` | `F-05`, `A-07` | done |
+| E-09 | E | Remove `n=`/`Provisional`/`مؤقت` jargon, exclude `developer` from rankings, unslop analytics & leaderboard | `F-05`, `A-07` | done |
+| P-01..P-03 | B/F | `/preferences` loading skeleton, React #418 SSR hydration fixes (`html` + Recharts `useSyncExternalStore`), icon metadata | `B-05`, `D-10`, `E-09` | done |
+| 4-99 | Orchestrator | Full CI/Playwright E2E pass, release `v1.1.0`, clean Cloud Supabase (`1PROO` only), Vercel + `aqua.codro.me` live | all Phase 4 | done |
+
 ## Acceptance template (copy per task when briefing a sub-agent)
 
 ```

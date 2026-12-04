@@ -1,8 +1,14 @@
 {
   "admin": {
+    "roles": {
+      "developer": "Developer",
+      "admin": "Admin",
+      "viewer": "Owner (Read-only)",
+      "recruiter": "Recruiter"
+    },
     "recruiters": {
       "title": "Team & Accounts",
-      "subtitle": "Create recruiter and viewer accounts, assign roles, and reset PINs.",
+      "subtitle": "Create and manage team accounts, assign roles, and set passwords.",
       "createButton": "Add user",
       "behaviorButton": "Monthly Behavior",
       "stats": {
@@ -36,7 +42,9 @@
         "you": "You"
       },
       "actions": {
-        "resetPin": "Reset PIN",
+        "editUser": "Edit",
+        "editUserLabel": "Edit {name}",
+        "resetPin": "Reset password",
         "activateLabel": "Activate {name}",
         "deactivateLabel": "Deactivate {name}",
         "selfDeactivateNote": "You cannot deactivate your own account"
@@ -54,7 +62,7 @@
       },
       "createDrawer": {
         "title": "Create New Account",
-        "description": "Create an account with a PIN of at least 6 digits. The user can sign in immediately.",
+        "description": "Create an account with a password of at least 6 characters. The user can sign in immediately.",
         "displayNameLabel": "Display name",
         "displayNamePlaceholder": "e.g. Sara Mahmoud",
         "usernameLabel": "Username",
@@ -63,17 +71,23 @@
         "roleLabel": "Role",
         "rolePlaceholder": "Select role",
         "roleHelper": "Recruiters manage only their own candidates; Viewers have read-only access without phone numbers.",
-        "pinLabel": "PIN",
-        "pinHelper": "At least 6 digits (Arabic or Western digits accepted)",
+        "pinLabel": "Password",
+        "pinHelper": "At least 6 characters (letters, digits, or symbols; max 72)",
         "submit": "Create account",
         "submitting": "Creating..."
       },
+      "editDrawer": {
+        "title": "Edit Account Details",
+        "description": "Update display name or role for {name} (@{username})",
+        "submit": "Save changes",
+        "submitting": "Saving..."
+      },
       "resetDrawer": {
-        "title": "Reset User PIN",
-        "description": "Set a new PIN for {name} (@{username})",
-        "pinLabel": "New PIN",
-        "pinHelper": "At least 6 digits. The new PIN takes effect immediately.",
-        "submit": "Save new PIN",
+        "title": "Reset User Password",
+        "description": "Set a new password for {name} (@{username})",
+        "pinLabel": "New password",
+        "pinHelper": "At least 6 characters. The new password takes effect immediately.",
+        "submit": "Save new password",
         "submitting": "Updating..."
       },
       "validation": {
@@ -81,24 +95,27 @@
         "usernameInvalid": "Username must be 3–32 lowercase letters, digits, or (. _ -)",
         "displayNameInvalid": "Display name must be between 2 and 80 characters",
         "roleInvalid": "Please select a valid role",
-        "pinInvalid": "PIN must be at least 6 digits",
+        "pinInvalid": "Password must be between 6 and 72 characters",
         "userIdInvalid": "Invalid user identifier"
       },
       "toasts": {
         "created": "Created account for {name}",
+        "updated": "Updated account for {name}",
         "activated": "Activated {name}",
         "deactivated": "Deactivated {name}",
-        "pinReset": "Updated PIN for {name}"
+        "pinReset": "Updated password for {name}"
       },
       "errors": {
         "unauthorized": "You are not authorized to perform this action",
         "serviceUnavailable": "User management service is not configured",
         "usernameTaken": "This username is already taken",
         "createFailed": "Could not create user account. Please try again.",
+        "updateFailed": "Could not update user account",
         "toggleFailed": "Could not update account status",
-        "cannotDeactivateSelf": "You cannot deactivate your own active admin account",
+        "cannotDeactivateSelf": "You cannot deactivate your own active account",
+        "cannotChangeOwnRole": "You cannot change your own role",
         "userNotFound": "User not found",
-        "resetPinFailed": "Could not reset PIN"
+        "resetPinFailed": "Could not reset password"
       }
     },
     "requests": {
@@ -251,8 +268,9 @@
       },
       "actionsMap": {
         "user_create": "User Account Created",
+        "user_update": "User Account Updated",
         "user_toggle_active": "User Status Changed",
-        "user_reset_pin": "User PIN Reset",
+        "user_reset_pin": "User Password Reset",
         "request_create": "Hiring Request Opened",
         "request_update": "Hiring Request Updated",
         "request_status_change": "Hiring Request Status Changed",
@@ -308,14 +326,16 @@
       "stats": {
         "awaitingManager": "Manager decision",
         "awaitingContract": "Contract signing",
-        "awaitingTrainingWork": "Training & work start",
+        "awaitingTraining": "Training",
+        "awaitingWorkStart": "Work start",
         "retentionDue": "30-day retention due"
       },
       "tabs": {
         "tablistLabel": "Pending queue groups",
         "awaiting_manager": "Awaiting Manager",
         "awaiting_contract": "Awaiting Contract",
-        "awaiting_training_work": "Training & Work Start",
+        "awaiting_training": "Awaiting Training",
+        "awaiting_work_start": "Work Start",
         "retention_due": "30-Day Retention Due"
       },
       "filters": {
@@ -381,8 +401,10 @@
         "awaiting_manager_description": "Candidates sent to department managers by recruiters will appear here.",
         "awaiting_contract_title": "No candidates awaiting contract signing",
         "awaiting_contract_description": "Accepted candidates without confirmed contracts will appear here.",
-        "awaiting_training_work_title": "No candidates awaiting training or work start",
-        "awaiting_training_work_description": "Contracted or trained candidates who have not started work yet will appear here.",
+        "awaiting_training_title": "No candidates awaiting training",
+        "awaiting_training_description": "Candidates who signed the contract and have not attended training yet will appear here.",
+        "awaiting_work_start_title": "No candidates awaiting work start",
+        "awaiting_work_start_description": "Candidates who attended training and have not started work yet will appear here.",
         "retention_due_title": "No 30-day retention checks due right now",
         "retention_due_description": "Employees who reach 30 days after work start will appear here for retention confirmation.",
         "filteredTitle": "No matching candidates",
@@ -404,7 +426,9 @@
       },
       "toasts": {
         "confirmedSingle": "Confirmed \"{action}\" for {name}",
+        "confirmedSingleMoved": "Confirmed \"{action}\" for {name} — moved to {tab}",
         "confirmedBulk": "Confirmed \"{action}\" for {count} candidates",
+        "confirmedBulkMoved": "Confirmed \"{action}\" for {count} candidates — moved to {tab}",
         "partialBulk": "Confirmed {confirmed} candidates; {failed} could not be updated because their stage changed"
       },
       "errors": {
@@ -418,11 +442,17 @@
     },
     "settings": {
       "title": "System Settings & Catalog",
-      "subtitle": "Configure scoring weights, monthly targets, duplicate/retention rules, and the jobs & sources catalog.",
+      "subtitle": "Manage monthly targets, candidate claim window, and the jobs & sources catalog.",
+      "subtitleDeveloper": "Configure targets, scoring formula weights, calculation rules, and the jobs & sources catalog.",
+      "preferencesCard": {
+        "title": "Appearance & Language",
+        "description": "Switch interface language (Arabic or English) and theme mode.",
+        "action": "Open preferences"
+      },
       "tabs": {
         "tablistLabel": "Settings sections",
-        "weights": "Scoring Weights",
-        "targets": "Targets & Rules",
+        "weights": "Scoring Formula",
+        "targets": "Targets & Protection",
         "catalog": "Families & Jobs",
         "sources": "Sources"
       },
@@ -461,18 +491,18 @@
         "saving": "Saving..."
       },
       "targets": {
-        "targetsTitle": "Monthly Targets & Speed",
-        "targetsDescription": "Benchmark targets used to normalize each recruiter's monthly KPIs.",
+        "targetsTitle": "Monthly Targets & Candidate Protection",
+        "targetsDescription": "Set monthly recruiter targets and candidate phone claim protection.",
         "rulesTitle": "Scoring & Governance Rules",
-        "rulesDescription": "Configure minimum sample size, duplicate claim window, retention days, and leaderboard visibility.",
+        "rulesDescription": "Configure minimum candidates for rating, single-hire speed target, retention days, and leaderboard visibility.",
         "monthlyLeadsLabel": "Monthly leads target",
         "monthlyLeadsHelper": "Registered candidates per month for 100% score (1 or more)",
         "monthlyCallsLabel": "Monthly calls target",
         "monthlyCallsHelper": "Logged calls per month for 100% score (1 or more)",
         "speedDaysSingleLabel": "Single-hire speed target (days)",
         "speedDaysSingleHelper": "Target days from registration to work start (1 or more)",
-        "minSampleLabel": "Minimum sample size",
-        "minSampleHelper": "Minimum candidates per cell before displaying a score (1 to 100)",
+        "minSampleLabel": "Minimum candidates for rating",
+        "minSampleHelper": "Minimum candidates in a job family before showing a rating (1 to 100)",
         "claimWindowDaysLabel": "Duplicate claim window (days)",
         "claimWindowDaysHelper": "Days a candidate phone stays claimed by the owning recruiter (0 to 365)",
         "retentionDaysLabel": "Retention check window (days)",
@@ -483,7 +513,8 @@
           "full": "Full team ranking",
           "top3_me": "Top 3 + my position only"
         },
-        "saveButton": "Save Targets & Rules",
+        "saveButton": "Save Settings",
+        "saveAdvancedButton": "Save Calculation Rules",
         "saving": "Saving..."
       },
       "catalog": {
@@ -595,7 +626,7 @@
         "monthlyLeadsInvalid": "Monthly leads target must be a whole number of 1 or more",
         "monthlyCallsInvalid": "Monthly calls target must be a whole number of 1 or more",
         "speedDaysInvalid": "Speed target days must be a whole number of 1 or more",
-        "minSampleInvalid": "Minimum sample must be between 1 and 100",
+        "minSampleInvalid": "Minimum candidates for rating must be between 1 and 100",
         "claimWindowDaysInvalid": "Claim window must be between 0 and 365 days",
         "retentionDaysInvalid": "Retention window must be between 1 and 365 days",
         "leaderboardModeInvalid": "Invalid leaderboard mode",

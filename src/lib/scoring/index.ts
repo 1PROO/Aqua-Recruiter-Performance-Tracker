@@ -28,6 +28,15 @@ export {
 
 export { computeRecruiterScore, scoreTrackFunnel } from "./engine";
 
+export {
+  computeMonthlyBadges,
+  getBadgesForRecruiter,
+  MONTHLY_BADGE_IDS,
+  type MonthlyBadgeAward,
+  type MonthlyBadgeId,
+  type MonthlyBadgeInputEntry,
+} from "./badges";
+
 export type {
   BulkMetricKey,
   BulkWeights,

@@ -19,7 +19,12 @@ import {
   type FunnelCounts,
   type ScoringConfig,
 } from "@/lib/scoring";
-import { CANDIDATE_STAGES, type CandidateStage } from "@/lib/theme/theme";
+import {
+  CANDIDATE_STAGES,
+  HEATMAP_SCALE,
+  type CandidateStage,
+  type HeatmapStep,
+} from "@/lib/theme/theme";
 import type { Database } from "@/types/database.types";
 import {
   normalizeMonthKey,
@@ -39,7 +44,7 @@ export const ADMIN_ANALYTICS_PRESETS: readonly DateRangePreset[] = [
   "custom",
 ] as const;
 
-export const ADMIN_ANALYTICS_TABS = ["funnel", "timeInStage", "sources"] as const;
+export const ADMIN_ANALYTICS_TABS = ["funnel", "timeInStage", "sources", "heatmap"] as const;
 export type AdminAnalyticsTab = (typeof ADMIN_ANALYTICS_TABS)[number];
 
 export interface AdminAnalyticsFilters {
@@ -147,6 +152,46 @@ export interface BuildSourceAnalysisResult {
   totalRegistered: number;
   topVolumeSource: AdminSourceAnalysisRow | null;
   bestRetentionSource: AdminSourceAnalysisRow | null;
+}
+
+export interface RecruiterFamilyHeatmapCell {
+  recruiterId: string;
+  familyId: string;
+  score: number | null;
+  sampleCount: number;
+  hasSufficientSample: boolean;
+  isProvisional: boolean;
+  insufficientData: boolean;
+  scaleStep: HeatmapStep | null;
+}
+
+export interface RecruiterFamilyHeatmapRow {
+  recruiterId: string;
+  displayName: string;
+  cells: RecruiterFamilyHeatmapCell[];
+}
+
+export interface RecruiterFamilyHeatmapColumn {
+  familyId: string;
+  nameAr: string;
+  nameEn: string;
+  sortOrder: number;
+}
+
+export interface BuildRecruiterFamilyHeatmapInput {
+  funnelRows: readonly RecruiterFunnelRowInput[];
+  profiles: readonly AdminProfileRowInput[];
+  jobFamilies: readonly JobFamilyRowInput[];
+  behaviorRatings?: readonly BehaviorRatingServerRow[];
+  config: ScoringConfig;
+  filters: Pick<AdminAnalyticsFilters, "fromDateStr" | "toDateStr" | "recruiterId" | "familyId">;
+}
+
+export interface BuildRecruiterFamilyHeatmapResult {
+  minSample: number;
+  rows: RecruiterFamilyHeatmapRow[];
+  columns: RecruiterFamilyHeatmapColumn[];
+  hasAnyActivity: boolean;
 }
 
 export interface AdminRateSummary {
@@ -260,6 +305,7 @@ export interface BuildAdminAnalyticsResult {
   familyBreakdown: AdminFamilyBreakdownRow[];
   timeInStage: StageDurationsResult;
   sourceAnalysis: BuildSourceAnalysisResult;
+  heatmap: BuildRecruiterFamilyHeatmapResult;
 }
 
 function firstParam(raw?: string | string[] | null): string | null {
@@ -993,6 +1039,139 @@ export function buildSourceAnalysis(input: BuildSourceAnalysisInput): BuildSourc
 }
 
 /**
+ * Maps a numeric 0–100 score to its matching `HEATMAP_SCALE.steps` entry.
+ */
+export function matchHeatmapScaleStep(score: number): HeatmapStep | null {
+  if (!Number.isFinite(score)) {
+    return null;
+  }
+  const rounded = Math.min(100, Math.max(0, Math.round(score)));
+  return (
+    HEATMAP_SCALE.steps.find((step) => rounded >= step.minScore && rounded <= step.maxScore) ??
+    null
+  );
+}
+
+/**
+ * Builds the Recruiters × Job Families performance heatmap matrix using
+ * `computeRecruiterScore` (combining `scoreTrackFunnel` for bulk & single tracks)
+ * and `HEATMAP_SCALE`, marking cells below `config.minSample` as insufficient data.
+ */
+export function buildRecruiterFamilyHeatmap(
+  input: BuildRecruiterFamilyHeatmapInput,
+): BuildRecruiterFamilyHeatmapResult {
+  const {
+    funnelRows,
+    profiles,
+    jobFamilies,
+    behaviorRatings = [],
+    config,
+    filters,
+  } = input;
+
+  const activeRecruiters = profiles
+    .filter((profile) => profile.role === "recruiter" && profile.is_active)
+    .filter((profile) => filters.recruiterId === "all" || profile.id === filters.recruiterId)
+    .sort((a, b) => a.display_name.localeCompare(b.display_name, "ar"));
+
+  const columns: RecruiterFamilyHeatmapColumn[] = [...jobFamilies]
+    .sort((a, b) => a.sort_order - b.sort_order)
+    .filter((family) => filters.familyId === "all" || family.id === filters.familyId)
+    .map((family) => ({
+      familyId: family.id,
+      nameAr: family.name_ar,
+      nameEn: family.name_en,
+      sortOrder: family.sort_order,
+    }));
+
+  const rowsByCellKey = new Map<string, RecruiterFunnelRowInput[]>();
+  for (const row of funnelRows) {
+    if (!row.recruiter_id || !row.family_id) {
+      continue;
+    }
+    if (filters.fromDateStr && (!row.period_date || row.period_date < filters.fromDateStr)) {
+      continue;
+    }
+    if (filters.toDateStr && (!row.period_date || row.period_date > filters.toDateStr)) {
+      continue;
+    }
+    if (filters.recruiterId !== "all" && row.recruiter_id !== filters.recruiterId) {
+      continue;
+    }
+    if (filters.familyId !== "all" && row.family_id !== filters.familyId) {
+      continue;
+    }
+    const key = `${row.recruiter_id}:${row.family_id}`;
+    const bucket = rowsByCellKey.get(key);
+    if (bucket) {
+      bucket.push(row);
+    } else {
+      rowsByCellKey.set(key, [row]);
+    }
+  }
+
+  let hasAnyActivity = false;
+
+  const rows: RecruiterFamilyHeatmapRow[] = activeRecruiters.map((recruiter) => {
+    const behaviorScore = resolveRecruiterBehaviorScoreForRange(
+      behaviorRatings,
+      recruiter.id,
+      filters.fromDateStr,
+      filters.toDateStr,
+    );
+
+    const cells: RecruiterFamilyHeatmapCell[] = columns.map((column) => {
+      const cellRows = rowsByCellKey.get(`${recruiter.id}:${column.familyId}`) ?? [];
+      const { bulk, single } = splitFunnelRowsByTrack(cellRows);
+      const periodMonths = cellRows.length > 0 ? countDistinctActiveMonths(cellRows) : 1;
+
+      const scoreResult = computeRecruiterScore({
+        bulkCounts: bulk,
+        singleCounts: single,
+        behaviorScore,
+        config,
+        periodMonths,
+      });
+
+      if (hasFunnelActivity(scoreResult.totalCounts)) {
+        hasAnyActivity = true;
+      }
+
+      const insufficientData =
+        !scoreResult.hasSufficientSample || scoreResult.score === null;
+      const scaleStep =
+        !insufficientData && scoreResult.score !== null
+          ? matchHeatmapScaleStep(scoreResult.score)
+          : null;
+
+      return {
+        recruiterId: recruiter.id,
+        familyId: column.familyId,
+        score: scoreResult.score,
+        sampleCount: scoreResult.sampleCount,
+        hasSufficientSample: scoreResult.hasSufficientSample,
+        isProvisional: scoreResult.isProvisional,
+        insufficientData,
+        scaleStep,
+      };
+    });
+
+    return {
+      recruiterId: recruiter.id,
+      displayName: recruiter.display_name,
+      cells,
+    };
+  });
+
+  return {
+    minSample: config.minSample,
+    rows,
+    columns,
+    hasAnyActivity,
+  };
+}
+
+/**
  * Builds the complete Admin & Viewer analytics dataset (KPIs, FunnelChart,
  * recruiter breakdown, job family breakdown with min-sample flags, and
  * time-in-stage durations) strictly from phone-free aggregate/safe inputs.
@@ -1286,6 +1465,15 @@ export function buildAdminAnalyticsData(
     now,
   });
 
+  const heatmap = buildRecruiterFamilyHeatmap({
+    funnelRows,
+    profiles,
+    jobFamilies,
+    behaviorRatings,
+    config,
+    filters,
+  });
+
   return {
     filters,
     minSample: config.minSample,
@@ -1298,6 +1486,7 @@ export function buildAdminAnalyticsData(
     familyBreakdown,
     timeInStage,
     sourceAnalysis,
+    heatmap,
   };
 }
 

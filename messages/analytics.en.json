@@ -172,7 +172,8 @@
         "label": "Analytics sections",
         "funnel": "Funnel Analytics",
         "timeInStage": "Time in Stage",
-        "sources": "Sources & Platforms"
+        "sources": "Sources & Platforms",
+        "heatmap": "Performance Heatmap"
       },
       "kpis": {
         "sectionLabel": "Key Conversion Metrics",
@@ -280,6 +281,26 @@
         "insufficientSample": "Small sample",
         "emptyTitle": "No source data for the selected period and filters",
         "emptyDescription": "Try expanding the date range or selecting another recruiter or job family."
+      },
+      "heatmap": {
+        "title": "Recruiters × Job Families Heatmap",
+        "subtitle": "Recruiter score inside each job family for the selected period (minimum sample n={minSample})",
+        "gridLabel": "Recruiters by job families performance heatmap",
+        "recruiterColumn": "Recruiter",
+        "cellValue": "{score} · n={count}",
+        "cellInsufficient": "Insufficient data · n={count}",
+        "legendLabel": "Score color scale legend",
+        "legendRange": "{label} ({min}–{max})",
+        "legendInsufficient": "Insufficient data (< {minSample})",
+        "steps": {
+          "danger": "Low",
+          "warning": "Below avg",
+          "neutral": "Average",
+          "mint": "Good",
+          "success": "Strong"
+        },
+        "emptyTitle": "No heatmap data available",
+        "emptyDescription": "Active recruiters and job families are needed to render the heatmap."
       },
       "errorTitle": "Unable to load analytics",
       "errorDescription": "A temporary issue prevented loading analytics data. Please try again.",

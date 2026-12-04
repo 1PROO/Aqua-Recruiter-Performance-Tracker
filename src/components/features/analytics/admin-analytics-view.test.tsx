@@ -377,6 +377,49 @@ describe("AdminAnalyticsView (E-05)", () => {
     expect(within(sourcesCard).getAllByRole("progressbar").length).toBeGreaterThanOrEqual(4);
   });
 
+  it("switches to Heatmap tab and renders accessible grid, recruiter profile links, scale steps, insufficient cells, and legend (E-07)", () => {
+    const data = buildSampleData();
+    renderWithIntl(<AdminAnalyticsView data={data} />);
+
+    const heatmapTab = screen.getByRole("tab", {
+      name: analyticsAr.analytics.admin.tabs.heatmap,
+    });
+    fireEvent.mouseDown(heatmapTab, { button: 0 });
+    fireEvent.click(heatmapTab);
+
+    const heatmapCard = screen.getByTestId("recruiter-family-heatmap-card");
+    const grid = within(heatmapCard).getByRole("grid");
+    expect(grid).toBeTruthy();
+
+    // Recruiter name links cleanly to /profile/:id
+    const saraLink = within(grid).getByRole("link", { name: "سارة محمود" });
+    expect(saraLink.getAttribute("href")).toBe(`/profile/${RECRUITER_A}`);
+
+    // Legend renders all 5 steps + insufficient data box
+    const legend = within(heatmapCard).getByTestId("heatmap-legend");
+    expect(within(legend).getByText(/ضعيف/)).toBeTruthy();
+    expect(within(legend).getByText(/ممتاز/)).toBeTruthy();
+    expect(within(legend).getByText(/بيانات غير كافية/)).toBeTruthy();
+
+    // Sufficient cell (Recruiter A x Sales, n=12 >= 5) prints score · n=12 and scale class
+    const sufficientCell = heatmapCard.querySelector(
+      `[data-heatmap-cell="${RECRUITER_A}:${FAMILY_SALES}"]`,
+    );
+    expect(sufficientCell).toBeTruthy();
+    expect(sufficientCell?.getAttribute("data-insufficient")).toBe("false");
+    expect(sufficientCell?.textContent).toMatch(/^\d+ · n=12$/);
+    expect(sufficientCell?.className).not.toContain("heatmap-insufficient");
+
+    // Insufficient cell (Recruiter B x Tech, n=3 < 5) uses .heatmap-insufficient and explicit text
+    const insufficientCell = heatmapCard.querySelector(
+      `[data-heatmap-cell="${RECRUITER_B}:${FAMILY_TECH}"]`,
+    );
+    expect(insufficientCell).toBeTruthy();
+    expect(insufficientCell?.getAttribute("data-insufficient")).toBe("true");
+    expect(insufficientCell?.textContent).toBe("بيانات غير كافية · n=3");
+    expect(insufficientCell?.className).toContain("heatmap-insufficient");
+  });
+
   it("renders empty states when there is no funnel or transition data", () => {
     const filters = parseAdminAnalyticsFilters(
       { preset: "this_month" },
@@ -384,8 +427,8 @@ describe("AdminAnalyticsView (E-05)", () => {
     );
     const emptyData = buildAdminAnalyticsData({
       funnelRows: [],
-      profiles: PROFILES,
-      jobFamilies: FAMILIES,
+      profiles: [],
+      jobFamilies: [],
       config: DEFAULT_SCORING_CONFIG,
       filters,
       events: [],
@@ -408,6 +451,13 @@ describe("AdminAnalyticsView (E-05)", () => {
     fireEvent.mouseDown(sourcesTab, { button: 0 });
     fireEvent.click(sourcesTab);
     expect(screen.getByText(analyticsAr.analytics.admin.sources.emptyTitle)).toBeTruthy();
+
+    const heatmapTab = screen.getByRole("tab", {
+      name: analyticsAr.analytics.admin.tabs.heatmap,
+    });
+    fireEvent.mouseDown(heatmapTab, { button: 0 });
+    fireEvent.click(heatmapTab);
+    expect(screen.getByText(analyticsAr.analytics.admin.heatmap.emptyTitle)).toBeTruthy();
   });
 
   it("renders error alert with retry action when loadError is true", () => {

@@ -13,6 +13,7 @@ import {
   FileCheck2,
   Filter,
   GitBranch,
+  LayoutGrid,
   PhoneCall,
   RefreshCw,
   RotateCcw,
@@ -55,6 +56,7 @@ import {
   type TableColumn,
 } from "@/components/ui";
 import type { DateLocale } from "@/lib/dates";
+import { HEATMAP_SCALE } from "@/lib/theme/theme";
 import { cn } from "@/lib/utils";
 import {
   ADMIN_ANALYTICS_TABS,
@@ -105,6 +107,7 @@ export function AdminAnalyticsView({ data, loadError = false }: AdminAnalyticsVi
     familyBreakdown,
     timeInStage,
     sourceAnalysis,
+    heatmap,
   } = data;
 
   const [activeTab, setActiveTab] = React.useState<AdminAnalyticsTab>(filters.tab);
@@ -622,6 +625,10 @@ export function AdminAnalyticsView({ data, loadError = false }: AdminAnalyticsVi
               <Share2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{t("admin.tabs.sources")}</span>
             </TabsTrigger>
+            <TabsTrigger value="heatmap">
+              <LayoutGrid className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{t("admin.tabs.heatmap")}</span>
+            </TabsTrigger>
           </TabsList>
 
           {/* Tab 1: Funnel Analytics */}
@@ -951,6 +958,145 @@ export function AdminAnalyticsView({ data, loadError = false }: AdminAnalyticsVi
                   </CardContent>
                 </Card>
               </>
+            )}
+          </TabsContent>
+
+          {/* Tab 4: Recruiters x Job Families Heatmap */}
+          <TabsContent value="heatmap" className="flex min-w-0 flex-col gap-6">
+            {heatmap.rows.length === 0 || heatmap.columns.length === 0 ? (
+              <EmptyState
+                icon={LayoutGrid}
+                title={t("admin.heatmap.emptyTitle")}
+                description={t("admin.heatmap.emptyDescription")}
+              />
+            ) : (
+              <Card data-testid="recruiter-family-heatmap-card">
+                <CardHeader>
+                  <div className="flex items-center gap-2">
+                    <LayoutGrid className="text-brand-600 h-5 w-5 shrink-0" aria-hidden="true" />
+                    <CardTitle>{t("admin.heatmap.title")}</CardTitle>
+                  </div>
+                  <CardDescription>
+                    {t("admin.heatmap.subtitle", { minSample: heatmap.minSample })}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="flex min-w-0 flex-col gap-4">
+                  {/* Heatmap Scale Legend */}
+                  <div
+                    role="region"
+                    aria-label={t("admin.heatmap.legendLabel")}
+                    data-testid="heatmap-legend"
+                    className="flex min-w-0 flex-wrap items-center gap-2"
+                  >
+                    {HEATMAP_SCALE.steps.map((step) => (
+                      <span
+                        key={step.id}
+                        className={cn(
+                          "border-border/60 inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-medium tabular-nums",
+                          step.bgClass,
+                          step.textClass,
+                        )}
+                      >
+                        {t("admin.heatmap.legendRange", {
+                          label: t(`admin.heatmap.steps.${step.id}`),
+                          min: step.minScore,
+                          max: step.maxScore,
+                        })}
+                      </span>
+                    ))}
+                    <span
+                      className={cn(
+                        "border-border/60 inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-medium tabular-nums",
+                        HEATMAP_SCALE.insufficientData.className,
+                      )}
+                    >
+                      {t("admin.heatmap.legendInsufficient", {
+                        minSample: heatmap.minSample,
+                      })}
+                    </span>
+                  </div>
+
+                  {/* Accessible Heatmap Grid */}
+                  <div className="border-border bg-surface shadow-card overflow-x-auto rounded-lg border">
+                    <table
+                      role="grid"
+                      aria-label={t("admin.heatmap.gridLabel")}
+                      className="w-full border-collapse text-start text-sm"
+                    >
+                      <thead className="bg-surface-subtle border-border border-b">
+                        <tr>
+                          <th
+                            scope="col"
+                            className="bg-surface-subtle border-border text-text-muted sticky start-0 z-20 border-e px-4 py-3 text-start text-xs font-semibold whitespace-nowrap"
+                          >
+                            {t("admin.heatmap.recruiterColumn")}
+                          </th>
+                          {heatmap.columns.map((column) => (
+                            <th
+                              key={column.familyId}
+                              scope="col"
+                              className="text-text-muted px-3 py-3 text-center text-xs font-semibold whitespace-nowrap"
+                            >
+                              {dateLocale === "en" ? column.nameEn : column.nameAr}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-border bg-surface divide-y">
+                        {heatmap.rows.map((row) => (
+                          <tr key={row.recruiterId}>
+                            <th
+                              scope="row"
+                              className="bg-surface border-border sticky start-0 z-10 border-e px-4 py-2 text-start font-semibold whitespace-nowrap"
+                            >
+                              <Link
+                                href={`/profile/${row.recruiterId}`}
+                                className="text-brand-700 hover:text-brand-600 focus-visible:outline-brand-600 inline-flex min-h-11 items-center underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2"
+                              >
+                                {row.displayName}
+                              </Link>
+                            </th>
+                            {row.cells.map((cell) => {
+                              const isSufficient =
+                                cell.hasSufficientSample &&
+                                cell.score !== null &&
+                                cell.scaleStep !== null;
+                              return (
+                                <td key={cell.familyId} className="p-2 text-center align-middle">
+                                  <div
+                                    data-heatmap-cell={`${cell.recruiterId}:${cell.familyId}`}
+                                    data-insufficient={isSufficient ? "false" : "true"}
+                                    data-scale-step={
+                                      isSufficient && cell.scaleStep
+                                        ? cell.scaleStep.id
+                                        : "insufficient"
+                                    }
+                                    className={cn(
+                                      "border-border/60 inline-flex min-h-11 min-w-28 items-center justify-center rounded-md border px-3 py-2 text-xs font-semibold whitespace-nowrap tabular-nums",
+                                      isSufficient && cell.scaleStep
+                                        ? cn(cell.scaleStep.bgClass, cell.scaleStep.textClass)
+                                        : HEATMAP_SCALE.insufficientData.className,
+                                    )}
+                                  >
+                                    {isSufficient && cell.score !== null
+                                      ? t("admin.heatmap.cellValue", {
+                                          score: cell.score,
+                                          count: cell.sampleCount,
+                                        })
+                                      : t("admin.heatmap.cellInsufficient", {
+                                          count: cell.sampleCount,
+                                        })}
+                                  </div>
+                                </td>
+                              );
+                            })}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </CardContent>
+              </Card>
             )}
           </TabsContent>
         </Tabs>

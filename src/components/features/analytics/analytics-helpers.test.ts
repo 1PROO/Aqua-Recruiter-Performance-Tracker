@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_SCORING_CONFIG } from "@/lib/scoring";
 import {
+  ADMIN_ANALYTICS_TABS,
   buildAdminAnalyticsData,
   buildAdminAnalyticsHref,
+  buildRecruiterFamilyHeatmap,
   buildSourceAnalysis,
   computeStageDurations,
+  matchHeatmapScaleStep,
   parseAdminAnalyticsFilters,
   type AdminAnalyticsEventInput,
   type AdminEmploymentRowInput,
@@ -678,6 +681,128 @@ describe("analytics-helpers (E-05)", () => {
       expect(emptyResult.sources).toEqual([]);
       expect(emptyResult.topVolumeSource).toBeNull();
       expect(emptyResult.bestRetentionSource).toBeNull();
+    });
+  });
+
+  describe("buildRecruiterFamilyHeatmap (E-07)", () => {
+    const INACTIVE_RECRUITER = "44444444-4444-4444-8444-444444444444";
+
+    it("exposes all 4 analytics tabs and maps all 5 HEATMAP_SCALE bands", () => {
+      expect(ADMIN_ANALYTICS_TABS).toEqual(["funnel", "timeInStage", "sources", "heatmap"]);
+      expect(matchHeatmapScaleStep(20)?.id).toBe("danger");
+      expect(matchHeatmapScaleStep(45)?.id).toBe("warning");
+      expect(matchHeatmapScaleStep(60)?.id).toBe("neutral");
+      expect(matchHeatmapScaleStep(78)?.id).toBe("mint");
+      expect(matchHeatmapScaleStep(92)?.id).toBe("success");
+    });
+
+    it("computes per-cell score, sample size, scaleStep for >= minSample, and marks < minSample as insufficient", () => {
+      const profilesWithInactive: AdminProfileRowInput[] = [
+        ...PROFILES,
+        {
+          id: INACTIVE_RECRUITER,
+          display_name: "غير نشط",
+          role: "recruiter",
+          is_active: false,
+        },
+      ];
+
+      const reversedFamilies: JobFamilyRowInput[] = [
+        { id: FAMILY_TECH, name_ar: "الفنيين", name_en: "Technicians", sort_order: 2 },
+        { id: FAMILY_SALES, name_ar: "المبيعات", name_en: "Sales", sort_order: 1 },
+      ];
+
+      const funnelRows: RecruiterFunnelRowInput[] = [
+        // Recruiter A / Sales: n=10 >= 5, strong performance
+        makeFunnelRow({
+          recruiter_id: RECRUITER_A,
+          family_id: FAMILY_SALES,
+          period_date: "2026-12-05",
+          registered_count: 10,
+          calls_count: 30,
+          answered_calls_count: 25,
+          interviews_scheduled_count: 10,
+          interviews_attended_count: 9,
+          accepted_count: 8,
+          contracts_signed_count: 7,
+          work_started_count: 6,
+          retained_30d_count: 5,
+          retention_matured_count: 6,
+        }),
+        // Recruiter B / Tech: n=2 < 5 -> insufficient
+        makeFunnelRow({
+          recruiter_id: RECRUITER_B,
+          family_id: FAMILY_TECH,
+          period_date: "2026-12-08",
+          registered_count: 2,
+          calls_count: 8,
+          answered_calls_count: 6,
+          interviews_scheduled_count: 2,
+          interviews_attended_count: 2,
+          accepted_count: 2,
+          contracts_signed_count: 2,
+        }),
+        // November row - outside Dec range
+        makeFunnelRow({
+          recruiter_id: RECRUITER_B,
+          family_id: FAMILY_SALES,
+          period_date: "2026-11-15",
+          registered_count: 20,
+        }),
+      ];
+
+      const filters = parseAdminAnalyticsFilters(
+        { preset: "this_month", tab: "heatmap" },
+        { now: new Date("2026-12-15T12:00:00.000Z") },
+      );
+      expect(filters.tab).toBe("heatmap");
+      expect(buildAdminAnalyticsHref(filters)).toBe("/admin/analytics?preset=this_month&tab=heatmap");
+
+      const heatmap = buildRecruiterFamilyHeatmap({
+        funnelRows,
+        profiles: profilesWithInactive,
+        jobFamilies: reversedFamilies,
+        behaviorRatings: [{ recruiter_id: RECRUITER_A, month: "2026-12-01", score: 90 }],
+        config: DEFAULT_SCORING_CONFIG,
+        filters,
+      });
+
+      // Only active recruiters (A and B) sorted by Arabic displayName; admin & inactive excluded
+      expect(heatmap.rows.map((r) => r.recruiterId)).toEqual([RECRUITER_A, RECRUITER_B]);
+      // Families sorted by sort_order (Sales=1, Tech=2)
+      expect(heatmap.columns.map((c) => c.familyId)).toEqual([FAMILY_SALES, FAMILY_TECH]);
+      expect(heatmap.hasAnyActivity).toBe(true);
+
+      const recruiterARow = heatmap.rows[0];
+      const recruiterASalesCell = recruiterARow?.cells[0];
+      expect(recruiterASalesCell).toBeDefined();
+      expect(recruiterASalesCell?.hasSufficientSample).toBe(true);
+      expect(recruiterASalesCell?.insufficientData).toBe(false);
+      expect(recruiterASalesCell?.sampleCount).toBe(10);
+      expect(recruiterASalesCell?.score).toBeTypeOf("number");
+      expect(recruiterASalesCell?.scaleStep).not.toBeNull();
+
+      // Recruiter A / Tech has n=0 -> insufficient
+      const recruiterATechCell = recruiterARow?.cells[1];
+      expect(recruiterATechCell).toMatchObject({
+        recruiterId: RECRUITER_A,
+        familyId: FAMILY_TECH,
+        sampleCount: 0,
+        hasSufficientSample: false,
+        insufficientData: true,
+        scaleStep: null,
+      });
+
+      // Recruiter B / Tech has n=2 < 5 -> insufficient and no scaleStep
+      const recruiterBTechCell = heatmap.rows[1]?.cells[1];
+      expect(recruiterBTechCell).toMatchObject({
+        recruiterId: RECRUITER_B,
+        familyId: FAMILY_TECH,
+        sampleCount: 2,
+        hasSufficientSample: false,
+        insufficientData: true,
+        scaleStep: null,
+      });
     });
   });
 });

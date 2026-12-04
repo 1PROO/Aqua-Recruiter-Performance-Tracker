@@ -265,10 +265,10 @@ describe("RequestsManager", () => {
       ),
     ).toBeTruthy();
     expect(within(drawerRecommendations).getByText("سارة محمود")).toBeTruthy();
-    expect(within(drawerRecommendations).getByText("n=14")).toBeTruthy();
+    expect(within(drawerRecommendations).getByText("14 مرشح")).toBeTruthy();
     expect(within(drawerRecommendations).getByText("مرشحون نشطون: 4")).toBeTruthy();
     expect(within(drawerRecommendations).getByText("كريم عادل")).toBeTruthy();
-    expect(within(drawerRecommendations).getByText("بيانات غير كافية · n=3")).toBeTruthy();
+    expect(within(drawerRecommendations).getByText("تقييم أولي (3 مرشح)")).toBeTruthy();
 
     // Switch selected job in the Radix Select to Accountant (Collection & Finance family)
     const jobTrigger = document.getElementById("request-job");
@@ -284,7 +284,7 @@ describe("RequestsManager", () => {
       ),
     ).toBeTruthy();
     expect(within(updatedDrawerRecommendations).getByText("ندى حسن")).toBeTruthy();
-    expect(within(updatedDrawerRecommendations).getByText("n=9")).toBeTruthy();
+    expect(within(updatedDrawerRecommendations).getByText("9 مرشح")).toBeTruthy();
     expect(within(updatedDrawerRecommendations).getByText("مرشحون نشطون: 1")).toBeTruthy();
     expect(within(updatedDrawerRecommendations).queryByText("سارة محمود")).toBeNull();
   });
@@ -305,7 +305,7 @@ describe("RequestsManager", () => {
 
     const card = screen.getByTestId("recruiter-recommendation-card");
     expect(within(card).getByText("أخصائيو التوظيف المقترحون · الصيانة والتركيبات")).toBeTruthy();
-    expect(within(card).getByText("n=14")).toBeTruthy();
+    expect(within(card).getByText("14 مرشح")).toBeTruthy();
     expect(within(card).getByText("مرشحون نشطون: 4")).toBeTruthy();
 
     fireEvent.click(toggleButtons[0]!);

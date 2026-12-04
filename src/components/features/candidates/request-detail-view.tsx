@@ -193,7 +193,7 @@ export function RequestDetailView({
             >
               <div
                 className={cn(
-                  "h-full rounded-pill transition-all duration-200",
+                  "h-full rounded-pill transition-[width] duration-200",
                   progress.isComplete ? "bg-success" : "bg-brand-600",
                 )}
                 style={{ width: `${progress.percent}%` }}

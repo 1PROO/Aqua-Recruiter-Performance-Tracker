@@ -121,9 +121,7 @@ export function PreferencesView({ initialTheme }: PreferencesViewProps) {
         <Card className="min-w-0">
           <CardHeader>
             <div className="flex items-center gap-2.5">
-              <div className="bg-brand-50 text-brand-600 flex h-10 w-10 shrink-0 items-center justify-center rounded-md">
-                <Languages className="h-5 w-5" aria-hidden="true" />
-              </div>
+              <Languages className="h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
               <div className="min-w-0">
                 <CardTitle>{t("languageTitle")}</CardTitle>
                 <CardDescription>{t("languageDescription")}</CardDescription>
@@ -167,13 +165,11 @@ export function PreferencesView({ initialTheme }: PreferencesViewProps) {
         <Card className="min-w-0">
           <CardHeader>
             <div className="flex items-center gap-2.5">
-              <div className="bg-brand-50 text-brand-600 flex h-10 w-10 shrink-0 items-center justify-center rounded-md">
-                {activeTheme === "dark" ? (
-                  <Moon className="h-5 w-5" aria-hidden="true" />
-                ) : (
-                  <Sun className="h-5 w-5" aria-hidden="true" />
-                )}
-              </div>
+              {activeTheme === "dark" ? (
+                <Moon className="h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
+              ) : (
+                <Sun className="h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
+              )}
               <div className="min-w-0">
                 <CardTitle>{t("themeTitle")}</CardTitle>
                 <CardDescription>{t("themeDescription")}</CardDescription>

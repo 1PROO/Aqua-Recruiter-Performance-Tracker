@@ -7,8 +7,9 @@ import { cn } from "@/lib/utils";
 const buttonVariants = cva(
   [
     "inline-flex items-center justify-center gap-2 rounded-md font-medium select-none",
-    "cursor-pointer transition-colors duration-150",
-    "disabled:pointer-events-none disabled:opacity-50",
+    "cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]",
+    "focus-visible:outline-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2",
+    "disabled:cursor-not-allowed disabled:opacity-50",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
   ].join(" "),
   {
@@ -33,6 +34,16 @@ const buttonVariants = cva(
         variant: "icon",
         size: "default",
         className: "h-11 w-11 min-h-11 min-w-11 p-0",
+      },
+      {
+        variant: "icon",
+        size: "sm",
+        className: "h-11 w-11 min-h-11 min-w-11 p-0",
+      },
+      {
+        variant: "icon",
+        size: "lg",
+        className: "h-12 w-12 min-h-12 min-w-12 p-0",
       },
     ],
     defaultVariants: {
@@ -73,7 +84,7 @@ export function Button({
         aria-disabled={isDisabled || undefined}
         className={cn(
           buttonVariants({ variant, size }),
-          isDisabled && "pointer-events-none opacity-50",
+          isDisabled && "pointer-events-none cursor-not-allowed opacity-50",
           className,
         )}
         {...props}

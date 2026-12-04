@@ -76,6 +76,9 @@
 
   --font-sans: var(--font-ibm-plex-arabic), Tahoma, system-ui, sans-serif;
 
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+
   --shadow-card: var(--shadow-card);
   --shadow-popover: var(--shadow-popover);
 
@@ -86,14 +89,14 @@
 }
 
 @layer base {
-  html {
-    background-color: var(--bg);
-    color: var(--text);
-  }
-
+  html,
   body {
     background-color: var(--bg);
     color: var(--text);
+    overflow-x: clip;
+  }
+
+  body {
     font-family: var(--font-sans);
   }
 
@@ -101,6 +104,12 @@
     outline: 2px solid var(--brand-600);
     outline-offset: 2px;
   }
+}
+
+.transition-ui {
+  transition-property: color, background-color, border-color, opacity, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
 
 .tabular-nums {

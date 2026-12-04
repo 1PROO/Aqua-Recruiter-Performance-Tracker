@@ -7,7 +7,7 @@ export function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="skeleton"
       aria-hidden="true"
-      className={cn("bg-surface-subtle animate-pulse rounded-md", className)}
+      className={cn("bg-surface-subtle max-w-full min-w-0 animate-pulse rounded-md", className)}
       {...props}
     />
   );

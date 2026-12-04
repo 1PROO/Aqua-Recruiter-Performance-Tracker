@@ -40,22 +40,32 @@ export function EmptyState({
   return (
     <div
       data-slot="empty-state"
+      role="status"
       className={cn(
-        "border-border-strong bg-surface flex min-w-0 flex-col items-center justify-center gap-3 rounded-lg border border-dashed px-6 py-10 text-center",
+        "border-border-strong bg-surface flex min-w-0 flex-col items-center justify-center gap-3 rounded-lg border border-dashed px-4 py-8 text-center sm:px-6 sm:py-10",
         className,
       )}
     >
-      <div className="rounded-pill bg-brand-50 text-brand-600 flex h-12 w-12 items-center justify-center">
+      <div
+        aria-hidden="true"
+        className="rounded-pill bg-brand-50 text-brand-600 flex h-12 w-12 shrink-0 items-center justify-center"
+      >
         <Icon className="h-6 w-6" aria-hidden="true" />
       </div>
-      <div className="flex max-w-sm min-w-0 flex-col gap-1">
-        <h3 className="text-text text-base font-semibold">{resolvedTitle}</h3>
-        {description && <p className="text-text-muted text-sm leading-relaxed">{description}</p>}
+      <div className="flex w-full max-w-sm min-w-0 flex-col gap-1.5">
+        <h3 className="text-text min-w-0 text-base leading-snug font-semibold break-words">
+          {resolvedTitle}
+        </h3>
+        {description && (
+          <p className="text-text-muted min-w-0 text-sm leading-relaxed break-words">
+            {description}
+          </p>
+        )}
       </div>
       {action ? (
-        <div className="pt-1">{action}</div>
+        <div className="min-w-0 pt-1">{action}</div>
       ) : onAction ? (
-        <div className="pt-1">
+        <div className="min-w-0 pt-1">
           <Button variant="primary" onClick={onAction}>
             {resolvedActionLabel}
           </Button>

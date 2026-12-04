@@ -61,7 +61,7 @@ describe("AppShell", () => {
     expect(screen.getByText("أخصائي توظيف")).toBeTruthy();
     expect(screen.getAllByRole("link", { name: "الرئيسية" }).length).toBeGreaterThan(0);
     expect(screen.getAllByRole("link", { name: "المرشحون" }).length).toBeGreaterThan(0);
-    expect(screen.getAllByRole("link", { name: "المظهر واللغة" }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: commonAr.common.nav.preferences }).length).toBeGreaterThan(0);
     expect(screen.queryByRole("link", { name: "قائمة الانتظار" })).toBeNull();
     expect(screen.queryByText(commonAr.common.viewerReadOnlyBadge)).toBeNull();
 
@@ -109,6 +109,6 @@ describe("AppShell", () => {
     renderShell("developer");
     expect(screen.getByText("المطور")).toBeTruthy();
     expect(screen.getAllByRole("link", { name: "سجل المراجعة" }).length).toBeGreaterThan(0);
-    expect(screen.getAllByRole("link", { name: "المظهر واللغة" }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: commonAr.common.nav.preferences }).length).toBeGreaterThan(0);
   });
 });

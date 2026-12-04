@@ -137,6 +137,10 @@ function FunnelTooltipContent({
   );
 }
 
+const emptySubscribe = () => () => {};
+const getCanMeasureResize = () => typeof ResizeObserver !== "undefined";
+const getServerCanMeasureResize = () => false;
+
 /**
  * Sequential pipeline funnel visualization pairing a Recharts BarChart (dir="ltr" SVG axes)
  * with an accessible breakdown list showing raw counts, denominator conversion %, and sharpest drop-off badge.
@@ -151,7 +155,11 @@ export function FunnelChart({
   className,
 }: FunnelChartProps) {
   const t = useTranslations("ui");
-  const canMeasureResize = typeof ResizeObserver !== "undefined";
+  const canMeasureResize = React.useSyncExternalStore(
+    emptySubscribe,
+    getCanMeasureResize,
+    getServerCanMeasureResize,
+  );
 
   if (loading) {
     return (

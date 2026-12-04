@@ -2,6 +2,8 @@
 @import "tw-animate-css";
 
 :root {
+  color-scheme: light;
+
   /* Brand Blues */
   --brand-700: #0b50a2;
   --brand-600: #0067b2;
@@ -42,6 +44,47 @@
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-pill: 9999px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Brand Blues */
+  --brand-700: #4cc5f0;
+  --brand-600: #27b3e7;
+  --brand-500: #38bdf8;
+  --brand-400: #67d3f5;
+  --brand-100: #183a59;
+  --brand-50: #132d46;
+
+  /* Brand Leaf-Green Accent */
+  --accent-700: #d8f3c3;
+  --accent-600: #8ed15d;
+  --accent-500: #7bc247;
+  --accent-100: #1a3514;
+
+  /* Surfaces & Neutrals */
+  --bg: #0b1622;
+  --surface: #112233;
+  --surface-subtle: #182e44;
+  --border: #25405c;
+  --border-strong: #375a7e;
+  --text: #eaf4fb;
+  --text-muted: #9bb5c9;
+
+  /* Semantic Status Pairs */
+  --success: #4ade80;
+  --success-bg: #133524;
+  --warning: #fbbf24;
+  --warning-bg: #3b2809;
+  --danger: #f87171;
+  --danger-bg: #3b1416;
+  --info: #38bdf8;
+  --info-bg: #0f2c44;
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px 0 rgb(2 8 15 / 0.35);
+  --shadow-popover: 0 8px 24px -4px rgb(2 8 15 / 0.55);
 }
 
 @theme inline {

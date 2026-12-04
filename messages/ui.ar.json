@@ -13,12 +13,12 @@
     "search": "بحث",
     "filter": "تصفية",
     "clearFilters": "مسح التصفية",
-    "insufficientData": "بيانات غير كافية",
+    "insufficientData": "العدد قليل لسه",
     "phoneCountryCode": "+20",
     "phoneCountryLabel": "مصر (+20)",
     "phoneHint": "أدخل رقم الموبايل المصري مثل 01012345678",
     "phoneInvalid": "رقم الموبايل غير صحيح",
-    "pinHint": "أدخل رمز PIN من 6 أرقام",
+    "pinHint": "أدخل كلمة المرور أو رمز PIN (6 أحرف أو أرقام على الأقل)",
     "showPin": "إظهار رمز PIN",
     "hidePin": "إخفاء رمز PIN",
     "selectPlaceholder": "اختر...",
@@ -69,7 +69,7 @@
       },
       "rank": {
         "you": "أنت",
-        "provisional": "مؤقت",
+        "provisional": "تقييم أولي",
         "scoreUnit": "نقطة"
       },
       "funnel": {

@@ -8,6 +8,10 @@ export const BRAND = {
   website: "https://aqua-waterfilter.com",
 } as const;
 
+export type AppThemeMode = "light" | "dark";
+
+export const THEME_COOKIE = "aqua_theme";
+
 export const THEME_COLORS = {
   brand700: "#0B50A2",
   brand600: "#0067B2",

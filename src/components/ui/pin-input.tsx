@@ -9,13 +9,13 @@ import { normalizeArabicDigits } from "./phone-input";
 
 export interface PinInputProps extends Omit<
   React.ComponentProps<"input">,
-  "type" | "value" | "defaultValue" | "onChange" | "maxLength"
+  "type" | "value" | "defaultValue" | "onChange"
 > {
-  /** Controlled 6-digit PIN string. */
+  /** Controlled PIN or password string. */
   value?: string;
-  /** Uncontrolled initial PIN string. */
+  /** Uncontrolled initial PIN or password string. */
   defaultValue?: string;
-  /** Called with sanitized numeric PIN string (up to 6 ASCII digits). */
+  /** Called with sanitized PIN/password string. */
   onChange?: (value: string) => void;
   /** Visible field label. */
   label?: string;
@@ -23,19 +23,29 @@ export interface PinInputProps extends Omit<
   helperText?: string;
   /** Validation error message. */
   error?: string;
-  /** PIN length (defaults to 6). */
+  /** Numeric PIN length (defaults to 6 when allowAlphanumeric is false). */
   length?: number;
+  /** Allow letters and symbols alongside digits (password mode). */
+  allowAlphanumeric?: boolean;
+  /** Maximum character length (defaults to `length` when numeric, or `72` when alphanumeric). */
+  maxLength?: number;
   /** Optional className for outer wrapper. */
   containerClassName?: string;
 }
 
-function sanitizePin(raw: string, length: number): string {
-  return normalizeArabicDigits(raw).replace(/\D/g, "").slice(0, length);
+const DEFAULT_ALPHANUMERIC_MAX_LENGTH = 72;
+
+function sanitizePin(raw: string, maxLength: number, allowAlphanumeric: boolean): string {
+  const normalized = normalizeArabicDigits(raw);
+  if (allowAlphanumeric) {
+    return normalized.slice(0, maxLength);
+  }
+  return normalized.replace(/\D/g, "").slice(0, maxLength);
 }
 
 /**
- * 6-digit numeric PIN input with password-manager support, paste sanitization,
- * and accessible visibility toggle.
+ * Numeric PIN (or optional alphanumeric password) input with password-manager support,
+ * paste sanitization, and accessible visibility toggle.
  */
 export function PinInput({
   className,
@@ -49,6 +59,8 @@ export function PinInput({
   helperText,
   error,
   length = 6,
+  allowAlphanumeric = false,
+  maxLength,
   required,
   disabled,
   autoComplete = "current-password",
@@ -62,11 +74,17 @@ export function PinInput({
   const inputId = id ?? generatedId;
   const helperId = `${inputId}-helper`;
   const errorId = `${inputId}-error`;
+  const resolvedMaxLength =
+    maxLength ?? (allowAlphanumeric ? DEFAULT_ALPHANUMERIC_MAX_LENGTH : length);
 
   const [revealed, setRevealed] = React.useState(false);
   const isControlled = value !== undefined;
-  const [internalValue, setInternalValue] = React.useState(() => sanitizePin(defaultValue, length));
-  const currentValue = isControlled ? sanitizePin(value, length) : internalValue;
+  const [internalValue, setInternalValue] = React.useState(() =>
+    sanitizePin(defaultValue, resolvedMaxLength, allowAlphanumeric),
+  );
+  const currentValue = isControlled
+    ? sanitizePin(value, resolvedMaxLength, allowAlphanumeric)
+    : internalValue;
 
   const resolvedHelper = helperText === undefined ? t("pinHint") : helperText;
   const describedBy =
@@ -75,7 +93,7 @@ export function PinInput({
       .join(" ") || undefined;
 
   function commitValue(nextRaw: string) {
-    const next = sanitizePin(nextRaw, length);
+    const next = sanitizePin(nextRaw, resolvedMaxLength, allowAlphanumeric);
     if (!isControlled) {
       setInternalValue(next);
     }
@@ -105,19 +123,19 @@ export function PinInput({
       <div
         className={cn(
           "bg-surface shadow-card flex min-h-11 w-full min-w-0 items-center rounded-md border transition-colors duration-150",
-          "border-border-strong focus-within:border-brand-600 focus-within:outline-brand-600 focus-within:outline-2 focus-within:outline-offset-0",
+          "border-border-strong focus-within:border-brand-600 focus-within:ring-2 focus-within:ring-brand-600/20",
           "hover:border-brand-500",
           disabled && "bg-surface-subtle cursor-not-allowed opacity-60",
-          error && "border-danger focus-within:border-danger focus-within:outline-danger",
+          error && "border-danger focus-within:border-danger focus-within:ring-danger/20",
         )}
       >
         <input
           id={inputId}
           type={revealed ? "text" : "password"}
           dir="ltr"
-          inputMode="numeric"
-          pattern="[0-9]*"
-          maxLength={length}
+          inputMode={allowAlphanumeric ? "text" : "numeric"}
+          pattern={allowAlphanumeric ? undefined : "[0-9]*"}
+          maxLength={resolvedMaxLength}
           autoComplete={autoComplete}
           required={required}
           disabled={disabled}
@@ -129,8 +147,9 @@ export function PinInput({
           aria-describedby={describedBy}
           data-slot="pin-input"
           className={cn(
-            "text-text min-h-11 w-full min-w-0 rounded-s-md bg-transparent px-3 py-2 text-start text-base tracking-[0.2em] tabular-nums",
-            "placeholder:text-text-muted placeholder:tracking-normal focus:outline-none disabled:cursor-not-allowed",
+            "text-text min-h-11 w-full min-w-0 rounded-s-md bg-transparent px-3 py-2 text-start text-base tabular-nums",
+            !allowAlphanumeric && "tracking-[0.2em]",
+            "placeholder:text-text-muted placeholder:tracking-normal focus-visible:outline-none disabled:cursor-not-allowed",
             className,
           )}
           {...props}

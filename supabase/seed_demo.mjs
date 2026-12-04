@@ -43,6 +43,17 @@ function addDaysIso(iso, days) {
   return new Date(new Date(iso).getTime() + days * DAY_MS).toISOString();
 }
 
+function cairoMonthStart(monthsAgo = 0) {
+  const ym = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Cairo",
+    year: "numeric",
+    month: "2-digit",
+  }).format(new Date());
+  const [yearStr, monthStr] = ym.split("-");
+  const d = new Date(Date.UTC(Number(yearStr), Number(monthStr) - 1 - monthsAgo, 1));
+  return d.toISOString().slice(0, 10);
+}
+
 const DEMO_USERS = [
   { username: "admin", display_name: "أحمد — مدير النظام", role: "admin" },
   { username: "owner", display_name: "الإدارة العليا", role: "viewer" },
@@ -836,6 +847,61 @@ async function seedDemoCandidates(profileMap, requestMap, sourcesByName) {
   return { insertedCount, skippedCount: demoPhones.length - insertedCount };
 }
 
+const DEMO_BEHAVIOR_RATINGS = [
+  {
+    username: "sara",
+    monthsAgo: 0,
+    score: 92,
+    note: "التزام ممتاز بالمواعيد ودقة في متابعة المرشحين",
+  },
+  {
+    username: "omar",
+    monthsAgo: 0,
+    score: 86,
+    note: "تواصل فعال وسرعة في فرز طلبات التحصيل والصيانة",
+  },
+  {
+    username: "nadia",
+    monthsAgo: 0,
+    score: 89,
+    note: "تنظيم جيد لملفات مديري الأقسام وتقارير دقيقة",
+  },
+  {
+    username: "sara",
+    monthsAgo: 1,
+    score: 88,
+    note: "أداء مستقر ومتابعة يومية منتظمة",
+  },
+  {
+    username: "omar",
+    monthsAgo: 1,
+    score: 82,
+    note: "تطور ملحوظ في معدل الحضور للمقابلات",
+  },
+  {
+    username: "nadia",
+    monthsAgo: 1,
+    score: 85,
+    note: "انضباط مهني وتعاون مع فريق الإدارة",
+  },
+];
+
+async function seedBehaviorRatings(profileMap, adminId) {
+  const rows = DEMO_BEHAVIOR_RATINGS.map((r) => ({
+    recruiter_id: profileMap.get(r.username).id,
+    month: cairoMonthStart(r.monthsAgo),
+    score: r.score,
+    note: r.note,
+    rated_by: adminId,
+  }));
+
+  const { error } = await supabase
+    .from("behavior_ratings")
+    .upsert(rows, { onConflict: "recruiter_id,month" });
+  if (error) throw error;
+  return rows.length;
+}
+
 async function main() {
   const profileMap = await ensureDemoUsers();
   const { jobsByTitle, sourcesByName } = await ensureCatalogMaps();
@@ -846,9 +912,10 @@ async function main() {
     requestMap,
     sourcesByName,
   );
+  const ratingsCount = await seedBehaviorRatings(profileMap, adminId);
 
   console.info(
-    `Demo seed complete: users=${profileMap.size}, requests=${requestMap.size}, candidates_inserted=${insertedCount}, candidates_skipped=${skippedCount}`,
+    `Demo seed complete: users=${profileMap.size}, requests=${requestMap.size}, candidates_inserted=${insertedCount}, candidates_skipped=${skippedCount}, behavior_ratings=${ratingsCount}`,
   );
 }
 

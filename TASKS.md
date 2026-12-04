@@ -74,7 +74,8 @@ Parallel rule: run at most 3 tasks at once, from different lanes, with no depend
 | D-10 | D | 5-tab `/admin/pending` flow + downstream transition fix, developer-only `/admin/audit` & advanced weights, role hierarchy in `/admin/recruiters` | `F-05`, `A-07` | done |
 | E-09 | E | Remove `n=`/`Provisional`/`مؤقت` jargon, exclude `developer` from rankings, unslop analytics & leaderboard | `F-05`, `A-07` | done |
 | P-01..P-03 | B/F | `/preferences` loading skeleton, React #418 SSR hydration fixes (`html` + Recharts `useSyncExternalStore`), icon metadata | `B-05`, `D-10`, `E-09` | done |
-| 4-99 | Orchestrator | Full CI/Playwright E2E pass, release `v1.1.0`, clean Cloud Supabase (`1PROO` only), Vercel + `aqua.codro.me` live | all Phase 4 | done |
+| B-06 | B | Full PWA (`manifest.ts`, `sw.js`, 192/512/maskable/apple-touch icons, `proxy.ts` bypass) + `/preferences` 1-click Install & iPhone Safari guide | `P-03` | done |
+| 4-99 | Orchestrator | Full CI/Playwright E2E pass, release `v1.1.0`/`v1.1.1`, clean Cloud Supabase (`1PROO` only), Vercel + `aqua.codro.me` live | all Phase 4 | done |
 
 ## Acceptance template (copy per task when briefing a sub-agent)
 
